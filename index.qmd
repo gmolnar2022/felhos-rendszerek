@@ -1,0 +1,24 @@
+---
+title: "Felhős rendszerek"
+---
+
+::: {.hero}
+**Gyakorlati bevezetés a felhőszolgáltatások világába**
+
+Két oktatási alkalom, két felhőplatform. A cél, hogy önállóan tudj egyszerű felhős erőforrásokat létrehozni, alkalmazásokat futtatni, adatokat tárolni és a költségeket ellenőrizni. Programozási előképzettség nem szükséges az alapfeladatokhoz.
+:::
+
+| Alkalom | Platform | Tartalom |
+|---|---|---|
+| 1. | [Microsoft Azure](azure/index.qmd) | Virtuális gép, hálózat, web, objektumtárolás, monitorozás; Git és Docker kiegészítés |
+| 2. | [Amazon Web Services](aws/index.qmd) | AWS – előkészítés alatt |
+
+## Munkamódszer
+
+- Az **A blokk** az órai alapfeladatokat tartalmazza; a **B blokk** gyorsabban haladóknak, illetve otthoni gyakorlásra szolgál.
+- A feladatoknál mindig jelöljük, melyik felületen dolgozunk. A kódblokkok másolhatók; a hosszabb kódok letölthetők.
+- Saját fiókot és saját virtuális gépet használj. Ha nem tudsz erőforrást létrehozni, szólj az oktatónak.
+- Csak fiktív adatokat használj, jelszót és hozzáférési tokent ne ossz meg.
+- A felhőben a használaton kívüli erőforrásokat állítsd le, a már nem szükségeseket töröld.
+
+[Azure alapfeladatok →](azure/alapfeladatok.qmd)

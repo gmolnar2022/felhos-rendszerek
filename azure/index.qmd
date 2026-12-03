@@ -1,0 +1,35 @@
+---
+title: "Microsoft Azure – gyakorlat"
+sidebar: azure
+---
+
+::: {.hero}
+A gyakorlat során egy képzeletbeli vállalkozás felhős informatikai környezetét építjük fel: weboldalt üzemeltetünk, értékesítési adatokat tárolunk és feldolgozunk, majd opcionálisan konténeres alkalmazást indítunk.
+:::
+
+![Az Azure-gyakorlat felépítése](../images/azure-architecture.svg){width=95%}
+
+## A gyakorlat két része
+
+| A – [Alapfeladatok](alapfeladatok.qmd) | B – [Kiegészítő feladatok](kiegeszito-feladatok.qmd) |
+|---|---|
+| Azure for Students, DevTest Labs | Bash-jelentés |
+| Debian virtuális gép, NSG, SSH | Git és GitHub |
+| Nginx weboldal | Docker és saját image |
+| Blob Storage, SAS, üzleti adatok | Docker Compose: Coffee Shop + Redis |
+| Monitorozás, költségkezelés | Konténerhálózat, tartós tárolás |
+
+Becsült aktív munka: A blokk 115–140 perc, B blokk 70–90 perc. A regisztráció és erőforrások létrehozása változó idejű; a B blokk otthon is befejezhető.
+
+## Szükséges eszközök
+
+Windows PowerShell (vagy más SSH-kliens), böngésző, internetkapcsolat, jogosult Azure-előfizetés, a B blokkhoz GitHub-fiók. A Linux és a Docker a felhős gépen fut, helyben nem kell telepíteni őket.
+
+## Letölthető fájlok
+
+- [Értékesítési adatok (sales.csv)](../files/azure/sales.csv)
+- [Cloud Business weboldal (HTML-forrás ZIP-ben)](../files/azure/cloud-business.zip)
+- [Üzleti jelentés (report.sh)](../files/azure/report.sh)
+- [Coffee Shop projekt (ZIP)](../files/azure/coffee-shop.zip)
+
+[Alapfeladatok indítása →](alapfeladatok.qmd)

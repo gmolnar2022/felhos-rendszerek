@@ -1,0 +1,358 @@
+---
+title: "A – Azure alapfeladatok"
+sidebar: azure
+---
+
+::: {.hero}
+**Cél:** egy saját felhős üzleti környezet létrehozása a virtuális géptől az adattárolásig. A feladatok egymásra épülnek. Az A blokk elvégzéséhez nem kell programozni.
+:::
+
+::: {.callout-important}
+A parancsokat a jelölt környezetben futtasd. A `SAJAT_IP`, `FELHASZNALO` és `EGYEDI_NEV` helyőrzőket a saját adataidra kell cserélni. Titkos jelszót, SAS-linket ne küldj be és ne helyezz képernyőképre.
+:::
+
+## A01 – Azure for Students
+
+**Platform:** böngésző.
+
+**Cél:** saját előfizetés aktiválása. Az előfizetés a felhőbeli erőforrások és a számlázás kerete.
+
+1. Nyisd meg az [Azure for Students](https://azure.microsoft.com/en-us/free/students/) oldalt. Ellenőrizd a jogosultsági feltételeket: a szolgáltatás hallgatói státuszhoz és további feltételekhez kötött. Az ajánlat jogosultság esetén bankkártya nélkül aktiválható.
+2. Jelentkezz be, és végezd el a szükséges hallgatói ellenőrzést.
+3. Nyisd meg az [Azure Portalt](https://portal.azure.com/). Keresd a **Subscriptions (Előfizetések)** szolgáltatást.
+4. Ellenőrizd, hogy az Azure for Students előfizetés aktív-e.
+
+::: {.callout-note}
+Ha nem vagy jogosult, az előfizetés nem aktív, vagy kapacitási/policy hibát kapsz, jelezd az oktatónak. Ne válts automatikusan fizetős előfizetésre. Az oktató tartalék VM-et biztosíthat a rendelkezésre álló kapacitás függvényében; ebben az esetben az előfizetéshez kötött feladatokat az oktatóval egyeztesd.
+:::
+
+**Ellenőrzés:** aktív előfizetés vagy egyeztetett tartalékmegoldás.
+
+## A02 – A portál és az ingyenes szolgáltatások
+
+**Platform:** Azure Portal.
+
+A kereső segítségével nyisd meg a Resource groups, Virtual machines és Storage accounts szolgáltatást. Keresd meg az előfizetésed Free services (Ingyenes szolgáltatások) részét, ha elérhető. Vizsgáld meg az ott megjelenő VM- és tárolási kereteket.
+
+Az ingyenes keret feltételes: függ az ajánlattól, a VM-mérettől, a régiótól, a felhasználási időtől és a lemez típusától. A Standard publikus IP és a lemez külön költséget okozhat. Az Azure for Students kredit nem azonos a díjmentes használattal.
+
+**Ellenőrzés:** meg tudod különböztetni az előfizetést, az erőforráscsoportot és az egyes erőforrásokat.
+
+## A03 – DevTest Lab létrehozása
+
+**Platform:** Azure Portal.
+
+**Cél:** olyan labor létrehozása, ahol a virtuális gépek kezelésére és automatikus leállítására közös beállításokat alkalmazhatunk.
+
+1. Keresd meg a **DevTest Labs** szolgáltatást, majd válaszd a Create (Létrehozás) gombot.
+2. Az alábbi értékeket használd, ha elérhetők:
+
+| Beállítás | Érték |
+|---|---|
+| Subscription | Azure for Students |
+| Resource group | új: `cloud-lab-rg` |
+| Lab name | `cloud-lab` (ha foglalt, egyedi név) |
+| Location | Canada Central (vagy engedélyezett, oktatóval egyeztetett régió) |
+| Virtual network | alapértelmezett új hálózat |
+| Auto-shutdown | Enabled, 23:00, Budapest időzóna |
+
+3. Review + create → Create. Várd meg a sikeres telepítést.
+4. A laborban **Configuration and policies → Auto-shutdown**: ellenőrizd az időpontot és az időzónát. Az Auto-start maradjon kikapcsolva.
+
+**Ellenőrzés:** megnyitható a labor; automatikus leállítása be van állítva. A DevTest Labs maga nem jelent külön szolgáltatási díjat, de a benne létrehozott erőforrások igen.
+
+[Microsoft Learn: labor létrehozása](https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-create-lab)
+
+## A04 – Alhálózati hálózatbiztonság (NSG)
+
+**Platform:** Azure Portal.
+
+A Network Security Group (NSG) szabályozza, milyen hálózati forgalom juthat el a gépekhez. A Standard publikus IP-hez a bejövő kapcsolatot engedélyezni kell. Az alhálózati NSG szabályai az abban lévő VM-ekre is vonatkoznak.
+
+1. A labor **Configuration and policies → Virtual networks** részén azonosítsd a labor hálózatát (pl. `Dtlcloud-lab`). A portál Virtual networks keresőjéből is megnyithatod.
+2. A hálózat **Subnets (Alhálózatok)** részén keresd a labor alhálózatát (pl. `Dtlcloud-labSubnet`). Ellenőrizd, van-e hozzárendelt NSG.
+3. Ha nincs, hozz létre egyet a **Network security groups → Create** felületen `cloud-lab-nsg` néven, ugyanabban a régióban. Ha van, azt szerkeszd; ne cseréld le indokolatlanul.
+4. Az NSG **Inbound security rules → Add** részében hozz létre szabályokat:
+
+| Név | Forrás | Célport | Protokoll | Művelet | Prioritás* |
+|---|---|---:|---|---|---:|
+| Allow-SSH | saját publikus IPv4 /32 | 22 | TCP | Allow | 1000 |
+| Allow-HTTP | saját publikus IPv4 /32 | 80 | TCP | Allow | 1010 |
+| Allow-Docker | saját publikus IPv4 /32 | 8080 | TCP | Allow | 1020 |
+
+Minden szabály forrásportja `*`, célja Any. *Szabad prioritást használj, és ellenőrizd, nincs-e előrébb tiltó szabály. A forrásnál az aktuális nyilvános klienscímet add meg (My IP address, ha van ilyen lehetőség). Ha változik a kliens címe, frissítsd a szabályt. Az oktató eltérő hozzáférési kört is megadhat. Ne engedélyezd a jelszavas SSH-t az egész internet felől.
+
+5. Az új NSG **Subnets → Associate** részén válaszd ki a labor hálózatát és alhálózatát. Az alhálózat oldalán ellenőrizd a társítást.
+
+**Ellenőrzés:** a megfelelő subnethez tartozik az NSG, a három TCP-port szerepel a szabályok között. Ha a gép NIC-jén külön NSG is van, annak is át kell engednie a forgalmat.
+
+## A05 – Linux virtuális gép
+
+**Platform:** Azure Portal → DevTest Labs → saját labor → My virtual machines → Add.
+
+A virtuális gép saját operációs rendszerrel futó, távolról elérhető számítógép.
+
+| Beállítás | A tesztelt konfiguráció |
+|---|---|
+| VM name | `linux-vm` |
+| Base | Debian 13 Trixie – x64 Gen2 |
+| Size | `Standard_B2ats_v2` (2 vCPU, 1 GiB RAM) |
+| User name | saját, egyszerű Linux-felhasználónév |
+| Authentication type | Password (erős, egyedi jelszó) |
+| Save as default password | ne jelöld be |
+| OS disk | Standard HDD, ha ez az egyetlen elérhető opció |
+| Security type | Trusted Launch, alapértelmezett Secure Boot és vTPM |
+| Artifacts | nincs |
+| IP address | Public |
+| Make this machine claimable | No |
+| Number of instances | 1 |
+
+A hálózat és alhálózat a labor saját hálózata legyen. Ha a méret/régió nem választható, az oktatóval egyeztess; ne válassz indokolatlanul drága gépet.
+
+Hozd létre a gépet, majd várd meg a Running állapotot. Az Overview (Áttekintés) oldalon keresd a publikus IP-t és az SSH-parancsot. A VM külön automatikus erőforráscsoportban is megjelenhet.
+
+**Ellenőrzés:** Running állapot, publikus IP-cím, SSH-parancs. Telepítési hiba esetén nézd meg az Activity log vagy Deployments részleteit, ne indíts sok párhuzamos új telepítést.
+
+## A06 – SSH-kapcsolat
+
+**Platform:** saját számítógép, PowerShell.
+
+```powershell
+ssh -V
+Test-NetConnection SAJAT_IP -Port 22
+ssh FELHASZNALO@SAJAT_IP
+```
+
+A DevTest Labs által megadott pontos SSH-parancsot használd. Első kapcsolódáskor ellenőrizd a gép azonosítóját, majd fogadd el, ha megfelelő. A jelszó beírásakor a karakterek nem látszanak.
+
+| Hiba | Első ellenőrzés |
+|---|---|
+| Connection timed out | VM fut-e, IP helyes-e, subnet/NIC NSG, kliens publikus címe |
+| Connection refused | SSH port és szolgáltatás |
+| Permission denied | felhasználónév, jelszó vagy hitelesítési mód |
+
+`ssh -v FELHASZNALO@SAJAT_IP` részletes hibakereséshez használható. Ha megosztott IP-t kaptál, a port is eltérhet; a feladat saját publikus IP-t feltételez.
+
+**Ellenőrzés:** Debian parancssorban vagy, a `whoami` a saját Linux-felhasználónevedet írja ki.
+
+## A07 – Linux alapinformációk
+
+**Platform:** Debian SSH-terminál (Bash).
+
+```bash
+whoami
+hostname
+cat /etc/os-release
+uname -m
+nproc
+free -h
+df -h
+uptime
+hostname -I
+```
+
+| Parancs | Mit mutat? |
+|---|---|
+| `whoami`, `hostname` | felhasználó, gépnév |
+| `cat /etc/os-release`, `uname -m` | rendszer, architektúra |
+| `nproc`, `free -h` | processzorok száma, memória |
+| `df -h` | lemezek kihasználtsága |
+| `uptime` | üzemidő, terhelési átlag |
+| `hostname -I` | gép hálózati IP-címei |
+
+**Ellenőrzés:** Debian 13, `x86_64`, 2 processzor, körülbelül 1 GiB RAM (hasznos memória ennél kisebb lehet). Hasonlítsd össze a portál adataival; a privát IP nem azonos a publikus címmel.
+
+## A08 – Nginx webszerver
+
+**Platform:** Debian Bash, majd böngésző.
+
+```bash
+sudo apt update
+sudo apt install -y nginx curl
+sudo systemctl enable --now nginx
+systemctl is-active nginx
+curl -I http://localhost
+```
+
+Elvárt: `active`, HTTP 200. Nyisd meg saját böngésződben a `http://SAJAT_IP` címet. Ha helyben működik, de kívülről nem, ellenőrizd az NSG 80-as szabályát. HTTP-t csak a fiktív oktatási példánál használunk, bizalmas adatokhoz HTTPS szükséges.
+
+**Ellenőrzés:** Welcome to nginx! oldal.
+
+## A09 – Cloud Business weboldal
+
+**Platform:** saját számítógép (PowerShell), majd Debian.
+
+Töltsd le a [Cloud Business HTML-fájlt tartalmazó ZIP-et](../files/azure/cloud-business.zip), és csomagold ki a Letöltések mappába. A ZIP-ben `index.html` található. Az SSH-kapcsolatot megtartva nyiss új helyi PowerShell ablakot. Ha máshová csomagoltad ki, módosítsd az útvonalat.
+
+```powershell
+scp "$env:USERPROFILE\Downloads\index.html" FELHASZNALO@SAJAT_IP:/tmp/cloud-business.html
+```
+
+Debian Bash:
+
+```bash
+sudo install -m 644 /tmp/cloud-business.html /var/www/html/index.html
+curl -I http://localhost
+```
+
+Frissítsd a `http://SAJAT_IP` oldalt. A weboldal most a képzeletbeli vállalkozás szolgáltatásait mutatja. Nem kell újraindítani az Nginxet a statikus HTML módosítása után.
+
+**Ellenőrzés:** Cloud Business címsor jelenik meg. A weboldal egy felhős gépről szolgálja ki a látogatókat.
+
+## A10 – Storage Account létrehozása
+
+**Platform:** Azure Portal → Storage accounts → Create.
+
+A Blob Storage objektumtároló: fájlokat, például jelentéseket vagy exportált adatokat tárol, függetlenül a virtuális gép lemezétől.
+
+| Beállítás | Érték |
+|---|---|
+| Subscription | Azure for Students |
+| Resource group | `cloud-lab-rg` |
+| Storage account name | `cloudlab` + egyedi kisbetűs/számos azonosító (3–24 karakter összesen) |
+| Region | a VM régiója, ha engedélyezett |
+| Account kind / performance | StorageV2 / Standard |
+| Redundancy | LRS |
+| Access tier | Hot |
+| Secure transfer required | Enabled |
+| Anonymous blob access | Disabled |
+| Storage account key access | Enabled (csak oktatási példa miatt) |
+| Minimum TLS | 1.2 vagy magasabb, ha elérhető |
+| Hierarchical namespace | Disabled |
+| Public network access | Enabled, All networks |
+
+A tárfiók neve globálisan egyedi. Review + create → Create. A publikus hálózati elérhetőség nem jelenti azt, hogy a fájlok névtelenül olvashatók. Más beállításoknál maradjon az alapértelmezés, ha nem jár többletköltséggel.
+
+**Ellenőrzés:** a tárfiók megnyitható.
+
+## A11 – Privát Blob Container és feltöltés
+
+**Platform:** Azure Portal, böngésző.
+
+1. Tárfiók → **Data storage → Containers → + Container**.
+2. Név: `documents`; Anonymous access level: Private.
+3. Töltsd le a [sales.csv](../files/azure/sales.csv) fájlt (szükség esetén jobb gomb → Hivatkozás mentése másként).
+4. Nyisd meg a `documents` tárolót, Upload → válaszd a CSV-t → Upload.
+5. Próbáld ki a Download funkciót.
+6. Kattints a fájlra, másold ki a normál URL-jét, és nyisd meg inkognitóablakban. A hozzáférésnek sikertelennek kell lennie.
+
+Ha jogosultsági hibát kapsz feltöltésnél, ellenőrizd a hitelesítési módot; a saját oktatási tárfiókban szükség esetén válaszd az Access key módot, ha jogosult vagy rá. Ne változtasd a konténert nyilvánossá.
+
+**Ellenőrzés:** a fájl a portálon elérhető, névtelenül a normál URL-lel nem.
+
+## A12 – SAS: időkorlátos fájlmegosztás
+
+**Platform:** Azure Portal, böngésző.
+
+A Shared Access Signature (SAS) egy korlátozott jogosultságú, lejárattal rendelkező hozzáférési token.
+
+A blob (nem a teljes konténer) menüjében válaszd a **Generate SAS** lehetőséget:
+
+| Beállítás | Érték |
+|---|---|
+| Signing method | Account key (oktatási egyszerűsítés) |
+| Signing key | Key 1 |
+| Stored access policy | None |
+| Permissions | csak Read |
+| Start | jelenlegi idő mínusz 5 perc |
+| Expiry | jelenlegi idő plusz 1 óra |
+| Allowed IP addresses | üres (a saját gépről és a VM-ről is teszteljük) |
+| Allowed protocols | HTTPS only |
+
+Generate SAS token and URL → **Blob SAS URL** másolása. Ne csak a token mezőt másold! Nyisd meg inkognitóablakban; a CSV-nek elérhetőnek kell lennie. Éles környezetben lehetőség szerint Entra ID alapú user delegation SAS ajánlott. A SAS birtokosa lejáratig hozzáférhet az adathoz, ezért ne oszd meg a linket.
+
+[Microsoft Learn: SAS](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)
+
+## A13 – Értékesítési adatok letöltése és feldolgozása
+
+**Platform:** Debian Bash.
+
+```bash
+mkdir -p ~/business-data
+cd ~/business-data
+```
+
+A következő egyetlen parancssorban cseréld ki a helyőrzőt a teljes Blob SAS URL-re. Az egyszeres idézőjeleket hagyd meg, mert az `&` karaktereket egyébként a Bash külön utasításként értelmezné. A sor elején egy szóköz szerepel; emellett a HISTCONTROL beállítás segít megakadályozni, hogy a sor a Bash historyba kerüljön.
+
+```bash
+export HISTCONTROL=ignorespace:ignoredups
+```
+
+```bash
+ SAS_URL='IDE_ILLESZD_BE_A_TELJES_SAS_URLT'
+```
+
+```bash
+curl -fL "$SAS_URL" -o sales.csv
+unset SAS_URL
+cat sales.csv
+```
+
+Ha `Malformed input` hiba jelenik meg, ellenőrizd a teljes URL-t, idézőjelezést és az esetleges sortörést; 403 esetén a lejáratot, engedélyt és a tárfiók hálózati szabályait. A linket ne jelenítsd meg hibakereséskor. Alternatíva: `read -rs -p "SAS URL: " SAS_URL` külön sorban, Enter, majd a link beillesztése (nem látszik), ismét Enter. A tesztelt közvetlen változóbeállítás a kezdőknél egyszerűbb.
+
+```bash
+awk -F';' 'NR>1 {s+=$2} END {print s}' sales.csv
+awk -F';' 'NR>1 {s+=$3} END {print s}' sales.csv
+tail -n +2 sales.csv | sort -t';' -k3,3nr
+```
+
+| Eredmény | Érték |
+|---|---:|
+| Összmennyiség | 325 |
+| Árbevétel | 122 000 Ft |
+| Legnagyobb árbevételű termék | Sandwich (45 000 Ft) |
+
+**Ellenőrzés:** a letöltött CSV tartalma és a számítások megfelelőek. A számítás a VM-en, az eredeti adat a Blob Storage-ban található. A SAS-t sem Gitbe, sem beadandóba ne írd be. A history-beállítás nem általános titokkezelési megoldás.
+
+## A14 – Azure Monitor
+
+**Platform:** Debian Bash és Azure Portal.
+
+A tényleges virtuális gépet keresd ki a **Virtual machines → linux-vm → Monitoring → Metrics** felületen (nem a DevTest Labs metrikáit).
+
+| Beállítás | Érték |
+|---|---|
+| Scope | saját `linux-vm`, Virtual machine |
+| Metric namespace | Virtual Machine Host, ha választható |
+| Metric | Percentage CPU |
+| Aggregation / Összesítés | **Maximum (Max)** |
+| Időtartomány | Elmúlt 1 óra |
+| Kinyerés időköze / Time granularity | **1 perc**, ne Automatic 15 perc |
+
+Az időtartomány és a kinyerés időköze a jobb felső időválasztóban található. A Minimum összesítés és a hosszú felbontás elfedheti a rövid csúcsokat.
+
+Debianon:
+
+```bash
+timeout 120s yes > /dev/null &
+timeout 120s yes > /dev/null &
+top
+```
+
+A `yes` parancs folyamatosan ír, a `/dev/null` eldobja a kimenetet, a `timeout` leállítja a terhelést. A két háttérfolyamat két CPU-t terhelhet. A `top`-ból `q`-val lépj ki. A terhelés két perc után megszűnik. A B sorozat CPU-kreditjei befolyásolják a csúcsot.
+
+Frissítsd a grafikont; a metrika késve jelenhet meg. Nézd meg a CPU Credits Remaining metrikát is, ha elérhető. Ha nem látszik a csúcs, ellenőrizd a hatókört, Maximum értéket és a kinyerés időközét. Ne terheld szükségtelenül újra a gépet.
+
+**Ellenőrzés:** a `top` mutatja a folyamatokat, a grafikonon a terhelési időszak azonosítható. A csúcs mértéke nem rögzített elvárás.
+
+## A15 – Költségek és leállítás
+
+**Platform:** Azure Portal.
+
+**Cost Management + Billing → Cost Management → Cost analysis**: válaszd a saját előfizetést és az aktuális hónapot. Csoportosíts szolgáltatás vagy erőforráscsoport szerint. Ha az adatok még nem érkeztek meg, az nem feltétlenül jelent nulla költséget. Nézd meg a kredit egyenlegét, ha elérhető.
+
+| Erőforrás | Lehetséges költség |
+|---|---|
+| VM | futási idő és méret |
+| Managed Disk | tároló, méret, lemeztípus |
+| Public IP | IP-foglalás |
+| Storage Account | adatméret, műveletek, forgalom |
+| DevTest Labs / NSG / alaphálózat | önmagukban nincs külön díj, kapcsolódó erőforrások lehetnek díjasak |
+
+Ellenőrizd a labor Auto-shutdown beállítását (23:00, Budapest időzóna; Auto-start off). Ha folytatod a B blokkot, a gép maradjon bekapcsolva. Egyébként a portálon Stop, majd ellenőrizd a **Stopped (deallocated)** állapotot. Az operációs rendszerből kiadott shutdown önmagában nem feltétlenül szünteti meg a számítási díjat. A lemez, IP, tárfiók továbbra is okozhat költséget.
+
+Ha a tananyag végére értél és már nincs szükséged a környezetre, mentsd a saját munkádat, töröld a saját laborodat és a felesleges erőforrásokat, majd ellenőrizd az automatikusan létrehozott VM-erőforráscsoportokat is. Csak biztosan a gyakorlathoz tartozó erőforrásokat töröld; oktatói tartalékgépet ne törölj!
+
+**Ellenőrzés:** meg tudod magyarázni a költség és a kredit közötti különbséget, és tudod, hogyan kell a gépet díjmentes számítási állapotba helyezni.
+
+[Kiegészítő feladatok →](kiegeszito-feladatok.qmd)

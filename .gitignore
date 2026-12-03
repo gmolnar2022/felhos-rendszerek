@@ -1,0 +1,6 @@
+/.quarto/
+/.quarto_ipynb/
+/.vscode/
+*.quarto_ipynb
+
+**/*.quarto_ipynb

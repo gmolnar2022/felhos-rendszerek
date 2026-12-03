@@ -1,0 +1,364 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Felhős rendszerek",
+    "section": "",
+    "text": "Gyakorlati bevezetés a felhőszolgáltatások világába\nKét oktatási alkalom, két felhőplatform. A cél, hogy önállóan tudj egyszerű felhős erőforrásokat létrehozni, alkalmazásokat futtatni, adatokat tárolni és a költségeket ellenőrizni. Programozási előképzettség nem szükséges az alapfeladatokhoz."
+  },
+  {
+    "objectID": "index.html#munkamódszer",
+    "href": "index.html#munkamódszer",
+    "title": "Felhős rendszerek",
+    "section": "Munkamódszer",
+    "text": "Munkamódszer\n\nAz A blokk az órai alapfeladatokat tartalmazza; a B blokk gyorsabban haladóknak, illetve otthoni gyakorlásra szolgál.\nA feladatoknál mindig jelöljük, melyik felületen dolgozunk. A kódblokkok másolhatók; a hosszabb kódok letölthetők.\nSaját fiókot és saját virtuális gépet használj. Ha nem tudsz erőforrást létrehozni, szólj az oktatónak.\nCsak fiktív adatokat használj, jelszót és hozzáférési tokent ne ossz meg.\nA felhőben a használaton kívüli erőforrásokat állítsd le, a már nem szükségeseket töröld.\n\nAzure alapfeladatok →"
+  },
+  {
+    "objectID": "azure/index.html",
+    "href": "azure/index.html",
+    "title": "Microsoft Azure – gyakorlat",
+    "section": "",
+    "text": "A gyakorlat során egy képzeletbeli vállalkozás felhős informatikai környezetét építjük fel: weboldalt üzemeltetünk, értékesítési adatokat tárolunk és feldolgozunk, majd opcionálisan konténeres alkalmazást indítunk.",
+    "crumbs": [
+      "Kezdőlap",
+      "Microsoft Azure – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "azure/index.html#a-gyakorlat-két-része",
+    "href": "azure/index.html#a-gyakorlat-két-része",
+    "title": "Microsoft Azure – gyakorlat",
+    "section": "A gyakorlat két része",
+    "text": "A gyakorlat két része\n\n\n\nA – Alapfeladatok\nB – Kiegészítő feladatok\n\n\n\n\nAzure for Students, DevTest Labs\nBash-jelentés\n\n\nDebian virtuális gép, NSG, SSH\nGit és GitHub\n\n\nNginx weboldal\nDocker és saját image\n\n\nBlob Storage, SAS, üzleti adatok\nDocker Compose: Coffee Shop + Redis\n\n\nMonitorozás, költségkezelés\nKonténerhálózat, tartós tárolás\n\n\n\nBecsült aktív munka: A blokk 115–140 perc, B blokk 70–90 perc. A regisztráció és erőforrások létrehozása változó idejű; a B blokk otthon is befejezhető.",
+    "crumbs": [
+      "Kezdőlap",
+      "Microsoft Azure – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "azure/index.html#szükséges-eszközök",
+    "href": "azure/index.html#szükséges-eszközök",
+    "title": "Microsoft Azure – gyakorlat",
+    "section": "Szükséges eszközök",
+    "text": "Szükséges eszközök\nWindows PowerShell (vagy más SSH-kliens), böngésző, internetkapcsolat, jogosult Azure-előfizetés, a B blokkhoz GitHub-fiók. A Linux és a Docker a felhős gépen fut, helyben nem kell telepíteni őket.",
+    "crumbs": [
+      "Kezdőlap",
+      "Microsoft Azure – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "azure/index.html#letölthető-fájlok",
+    "href": "azure/index.html#letölthető-fájlok",
+    "title": "Microsoft Azure – gyakorlat",
+    "section": "Letölthető fájlok",
+    "text": "Letölthető fájlok\n\nÉrtékesítési adatok (sales.csv)\nCloud Business weboldal (HTML-forrás ZIP-ben)\nÜzleti jelentés (report.sh)\nCoffee Shop projekt (ZIP)\n\nAlapfeladatok indítása →",
+    "crumbs": [
+      "Kezdőlap",
+      "Microsoft Azure – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "aws/index.html",
+    "href": "aws/index.html",
+    "title": "Amazon Web Services",
+    "section": "",
+    "text": "A második oktatási alkalom gyakorlati tananyaga később kerül ide. Az Azure-gyakorlat során megismert számítási, hálózati, tárolási és konténeres fogalmakra fogunk építeni.\nMicrosoft Azure gyakorlat",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "azure/alapfeladatok.html",
+    "href": "azure/alapfeladatok.html",
+    "title": "A – Azure alapfeladatok",
+    "section": "",
+    "text": "Cél: egy saját felhős üzleti környezet létrehozása a virtuális géptől az adattárolásig. A feladatok egymásra épülnek. Az A blokk elvégzéséhez nem kell programozni.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a01-azure-for-students",
+    "href": "azure/alapfeladatok.html#a01-azure-for-students",
+    "title": "A – Azure alapfeladatok",
+    "section": "A01 – Azure for Students",
+    "text": "A01 – Azure for Students\nPlatform: böngésző.\nCél: saját előfizetés aktiválása. Az előfizetés a felhőbeli erőforrások és a számlázás kerete.\n\nNyisd meg az Azure for Students oldalt. Ellenőrizd a jogosultsági feltételeket: a szolgáltatás hallgatói státuszhoz és további feltételekhez kötött. Az ajánlat jogosultság esetén bankkártya nélkül aktiválható.\nJelentkezz be, és végezd el a szükséges hallgatói ellenőrzést.\nNyisd meg az Azure Portalt. Keresd a Subscriptions (Előfizetések) szolgáltatást.\nEllenőrizd, hogy az Azure for Students előfizetés aktív-e.\n\n\n\n\n\n\n\nNote\n\n\n\nHa nem vagy jogosult, az előfizetés nem aktív, vagy kapacitási/policy hibát kapsz, jelezd az oktatónak. Ne válts automatikusan fizetős előfizetésre. Az oktató tartalék VM-et biztosíthat a rendelkezésre álló kapacitás függvényében; ebben az esetben az előfizetéshez kötött feladatokat az oktatóval egyeztesd.\n\n\nEllenőrzés: aktív előfizetés vagy egyeztetett tartalékmegoldás.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a02-a-portál-és-az-ingyenes-szolgáltatások",
+    "href": "azure/alapfeladatok.html#a02-a-portál-és-az-ingyenes-szolgáltatások",
+    "title": "A – Azure alapfeladatok",
+    "section": "A02 – A portál és az ingyenes szolgáltatások",
+    "text": "A02 – A portál és az ingyenes szolgáltatások\nPlatform: Azure Portal.\nA kereső segítségével nyisd meg a Resource groups, Virtual machines és Storage accounts szolgáltatást. Keresd meg az előfizetésed Free services (Ingyenes szolgáltatások) részét, ha elérhető. Vizsgáld meg az ott megjelenő VM- és tárolási kereteket.\nAz ingyenes keret feltételes: függ az ajánlattól, a VM-mérettől, a régiótól, a felhasználási időtől és a lemez típusától. A Standard publikus IP és a lemez külön költséget okozhat. Az Azure for Students kredit nem azonos a díjmentes használattal.\nEllenőrzés: meg tudod különböztetni az előfizetést, az erőforráscsoportot és az egyes erőforrásokat.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a03-devtest-lab-létrehozása",
+    "href": "azure/alapfeladatok.html#a03-devtest-lab-létrehozása",
+    "title": "A – Azure alapfeladatok",
+    "section": "A03 – DevTest Lab létrehozása",
+    "text": "A03 – DevTest Lab létrehozása\nPlatform: Azure Portal.\nCél: olyan labor létrehozása, ahol a virtuális gépek kezelésére és automatikus leállítására közös beállításokat alkalmazhatunk.\n\nKeresd meg a DevTest Labs szolgáltatást, majd válaszd a Create (Létrehozás) gombot.\nAz alábbi értékeket használd, ha elérhetők:\n\n\n\n\n\n\n\n\nBeállítás\nÉrték\n\n\n\n\nSubscription\nAzure for Students\n\n\nResource group\núj: cloud-lab-rg\n\n\nLab name\ncloud-lab (ha foglalt, egyedi név)\n\n\nLocation\nCanada Central (vagy engedélyezett, oktatóval egyeztetett régió)\n\n\nVirtual network\nalapértelmezett új hálózat\n\n\nAuto-shutdown\nEnabled, 23:00, Budapest időzóna\n\n\n\n\nReview + create → Create. Várd meg a sikeres telepítést.\nA laborban Configuration and policies → Auto-shutdown: ellenőrizd az időpontot és az időzónát. Az Auto-start maradjon kikapcsolva.\n\nEllenőrzés: megnyitható a labor; automatikus leállítása be van állítva. A DevTest Labs maga nem jelent külön szolgáltatási díjat, de a benne létrehozott erőforrások igen.\nMicrosoft Learn: labor létrehozása",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a04-alhálózati-hálózatbiztonság-nsg",
+    "href": "azure/alapfeladatok.html#a04-alhálózati-hálózatbiztonság-nsg",
+    "title": "A – Azure alapfeladatok",
+    "section": "A04 – Alhálózati hálózatbiztonság (NSG)",
+    "text": "A04 – Alhálózati hálózatbiztonság (NSG)\nPlatform: Azure Portal.\nA Network Security Group (NSG) szabályozza, milyen hálózati forgalom juthat el a gépekhez. A Standard publikus IP-hez a bejövő kapcsolatot engedélyezni kell. Az alhálózati NSG szabályai az abban lévő VM-ekre is vonatkoznak.\n\nA labor Configuration and policies → Virtual networks részén azonosítsd a labor hálózatát (pl. Dtlcloud-lab). A portál Virtual networks keresőjéből is megnyithatod.\nA hálózat Subnets (Alhálózatok) részén keresd a labor alhálózatát (pl. Dtlcloud-labSubnet). Ellenőrizd, van-e hozzárendelt NSG.\nHa nincs, hozz létre egyet a Network security groups → Create felületen cloud-lab-nsg néven, ugyanabban a régióban. Ha van, azt szerkeszd; ne cseréld le indokolatlanul.\nAz NSG Inbound security rules → Add részében hozz létre szabályokat:\n\n\n\n\nNév\nForrás\nCélport\nProtokoll\nMűvelet\nPrioritás*\n\n\n\n\nAllow-SSH\nsaját publikus IPv4 /32\n22\nTCP\nAllow\n1000\n\n\nAllow-HTTP\nsaját publikus IPv4 /32\n80\nTCP\nAllow\n1010\n\n\nAllow-Docker\nsaját publikus IPv4 /32\n8080\nTCP\nAllow\n1020\n\n\n\nMinden szabály forrásportja *, célja Any. *Szabad prioritást használj, és ellenőrizd, nincs-e előrébb tiltó szabály. A forrásnál az aktuális nyilvános klienscímet add meg (My IP address, ha van ilyen lehetőség). Ha változik a kliens címe, frissítsd a szabályt. Az oktató eltérő hozzáférési kört is megadhat. Ne engedélyezd a jelszavas SSH-t az egész internet felől.\n\nAz új NSG Subnets → Associate részén válaszd ki a labor hálózatát és alhálózatát. Az alhálózat oldalán ellenőrizd a társítást.\n\nEllenőrzés: a megfelelő subnethez tartozik az NSG, a három TCP-port szerepel a szabályok között. Ha a gép NIC-jén külön NSG is van, annak is át kell engednie a forgalmat.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a05-linux-virtuális-gép",
+    "href": "azure/alapfeladatok.html#a05-linux-virtuális-gép",
+    "title": "A – Azure alapfeladatok",
+    "section": "A05 – Linux virtuális gép",
+    "text": "A05 – Linux virtuális gép\nPlatform: Azure Portal → DevTest Labs → saját labor → My virtual machines → Add.\nA virtuális gép saját operációs rendszerrel futó, távolról elérhető számítógép.\n\n\n\nBeállítás\nA tesztelt konfiguráció\n\n\n\n\nVM name\nlinux-vm\n\n\nBase\nDebian 13 Trixie – x64 Gen2\n\n\nSize\nStandard_B2ats_v2 (2 vCPU, 1 GiB RAM)\n\n\nUser name\nsaját, egyszerű Linux-felhasználónév\n\n\nAuthentication type\nPassword (erős, egyedi jelszó)\n\n\nSave as default password\nne jelöld be\n\n\nOS disk\nStandard HDD, ha ez az egyetlen elérhető opció\n\n\nSecurity type\nTrusted Launch, alapértelmezett Secure Boot és vTPM\n\n\nArtifacts\nnincs\n\n\nIP address\nPublic\n\n\nMake this machine claimable\nNo\n\n\nNumber of instances\n1\n\n\n\nA hálózat és alhálózat a labor saját hálózata legyen. Ha a méret/régió nem választható, az oktatóval egyeztess; ne válassz indokolatlanul drága gépet.\nHozd létre a gépet, majd várd meg a Running állapotot. Az Overview (Áttekintés) oldalon keresd a publikus IP-t és az SSH-parancsot. A VM külön automatikus erőforráscsoportban is megjelenhet.\nEllenőrzés: Running állapot, publikus IP-cím, SSH-parancs. Telepítési hiba esetén nézd meg az Activity log vagy Deployments részleteit, ne indíts sok párhuzamos új telepítést.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a06-ssh-kapcsolat",
+    "href": "azure/alapfeladatok.html#a06-ssh-kapcsolat",
+    "title": "A – Azure alapfeladatok",
+    "section": "A06 – SSH-kapcsolat",
+    "text": "A06 – SSH-kapcsolat\nPlatform: saját számítógép, PowerShell.\nssh -V\nTest-NetConnection SAJAT_IP -Port 22\nssh FELHASZNALO@SAJAT_IP\nA DevTest Labs által megadott pontos SSH-parancsot használd. Első kapcsolódáskor ellenőrizd a gép azonosítóját, majd fogadd el, ha megfelelő. A jelszó beírásakor a karakterek nem látszanak.\n\n\n\n\n\n\n\nHiba\nElső ellenőrzés\n\n\n\n\nConnection timed out\nVM fut-e, IP helyes-e, subnet/NIC NSG, kliens publikus címe\n\n\nConnection refused\nSSH port és szolgáltatás\n\n\nPermission denied\nfelhasználónév, jelszó vagy hitelesítési mód\n\n\n\nssh -v FELHASZNALO@SAJAT_IP részletes hibakereséshez használható. Ha megosztott IP-t kaptál, a port is eltérhet; a feladat saját publikus IP-t feltételez.\nEllenőrzés: Debian parancssorban vagy, a whoami a saját Linux-felhasználónevedet írja ki.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a07-linux-alapinformációk",
+    "href": "azure/alapfeladatok.html#a07-linux-alapinformációk",
+    "title": "A – Azure alapfeladatok",
+    "section": "A07 – Linux alapinformációk",
+    "text": "A07 – Linux alapinformációk\nPlatform: Debian SSH-terminál (Bash).\nwhoami\nhostname\ncat /etc/os-release\nuname -m\nnproc\nfree -h\ndf -h\nuptime\nhostname -I\n\n\n\nParancs\nMit mutat?\n\n\n\n\nwhoami, hostname\nfelhasználó, gépnév\n\n\ncat /etc/os-release, uname -m\nrendszer, architektúra\n\n\nnproc, free -h\nprocesszorok száma, memória\n\n\ndf -h\nlemezek kihasználtsága\n\n\nuptime\nüzemidő, terhelési átlag\n\n\nhostname -I\ngép hálózati IP-címei\n\n\n\nEllenőrzés: Debian 13, x86_64, 2 processzor, körülbelül 1 GiB RAM (hasznos memória ennél kisebb lehet). Hasonlítsd össze a portál adataival; a privát IP nem azonos a publikus címmel.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a08-nginx-webszerver",
+    "href": "azure/alapfeladatok.html#a08-nginx-webszerver",
+    "title": "A – Azure alapfeladatok",
+    "section": "A08 – Nginx webszerver",
+    "text": "A08 – Nginx webszerver\nPlatform: Debian Bash, majd böngésző.\nsudo apt update\nsudo apt install -y nginx curl\nsudo systemctl enable --now nginx\nsystemctl is-active nginx\ncurl -I http://localhost\nElvárt: active, HTTP 200. Nyisd meg saját böngésződben a http://SAJAT_IP címet. Ha helyben működik, de kívülről nem, ellenőrizd az NSG 80-as szabályát. HTTP-t csak a fiktív oktatási példánál használunk, bizalmas adatokhoz HTTPS szükséges.\nEllenőrzés: Welcome to nginx! oldal.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a09-cloud-business-weboldal",
+    "href": "azure/alapfeladatok.html#a09-cloud-business-weboldal",
+    "title": "A – Azure alapfeladatok",
+    "section": "A09 – Cloud Business weboldal",
+    "text": "A09 – Cloud Business weboldal\nPlatform: saját számítógép (PowerShell), majd Debian.\nTöltsd le a Cloud Business HTML-fájlt tartalmazó ZIP-et, és csomagold ki a Letöltések mappába. A ZIP-ben index.html található. Az SSH-kapcsolatot megtartva nyiss új helyi PowerShell ablakot. Ha máshová csomagoltad ki, módosítsd az útvonalat.\nscp \"$env:USERPROFILE\\Downloads\\index.html\" FELHASZNALO@SAJAT_IP:/tmp/cloud-business.html\nDebian Bash:\nsudo install -m 644 /tmp/cloud-business.html /var/www/html/index.html\ncurl -I http://localhost\nFrissítsd a http://SAJAT_IP oldalt. A weboldal most a képzeletbeli vállalkozás szolgáltatásait mutatja. Nem kell újraindítani az Nginxet a statikus HTML módosítása után.\nEllenőrzés: Cloud Business címsor jelenik meg. A weboldal egy felhős gépről szolgálja ki a látogatókat.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a10-storage-account-létrehozása",
+    "href": "azure/alapfeladatok.html#a10-storage-account-létrehozása",
+    "title": "A – Azure alapfeladatok",
+    "section": "A10 – Storage Account létrehozása",
+    "text": "A10 – Storage Account létrehozása\nPlatform: Azure Portal → Storage accounts → Create.\nA Blob Storage objektumtároló: fájlokat, például jelentéseket vagy exportált adatokat tárol, függetlenül a virtuális gép lemezétől.\n\n\n\n\n\n\n\nBeállítás\nÉrték\n\n\n\n\nSubscription\nAzure for Students\n\n\nResource group\ncloud-lab-rg\n\n\nStorage account name\ncloudlab + egyedi kisbetűs/számos azonosító (3–24 karakter összesen)\n\n\nRegion\na VM régiója, ha engedélyezett\n\n\nAccount kind / performance\nStorageV2 / Standard\n\n\nRedundancy\nLRS\n\n\nAccess tier\nHot\n\n\nSecure transfer required\nEnabled\n\n\nAnonymous blob access\nDisabled\n\n\nStorage account key access\nEnabled (csak oktatási példa miatt)\n\n\nMinimum TLS\n1.2 vagy magasabb, ha elérhető\n\n\nHierarchical namespace\nDisabled\n\n\nPublic network access\nEnabled, All networks\n\n\n\nA tárfiók neve globálisan egyedi. Review + create → Create. A publikus hálózati elérhetőség nem jelenti azt, hogy a fájlok névtelenül olvashatók. Más beállításoknál maradjon az alapértelmezés, ha nem jár többletköltséggel.\nEllenőrzés: a tárfiók megnyitható.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a11-privát-blob-container-és-feltöltés",
+    "href": "azure/alapfeladatok.html#a11-privát-blob-container-és-feltöltés",
+    "title": "A – Azure alapfeladatok",
+    "section": "A11 – Privát Blob Container és feltöltés",
+    "text": "A11 – Privát Blob Container és feltöltés\nPlatform: Azure Portal, böngésző.\n\nTárfiók → Data storage → Containers → + Container.\nNév: documents; Anonymous access level: Private.\nTöltsd le a sales.csv fájlt (szükség esetén jobb gomb → Hivatkozás mentése másként).\nNyisd meg a documents tárolót, Upload → válaszd a CSV-t → Upload.\nPróbáld ki a Download funkciót.\nKattints a fájlra, másold ki a normál URL-jét, és nyisd meg inkognitóablakban. A hozzáférésnek sikertelennek kell lennie.\n\nHa jogosultsági hibát kapsz feltöltésnél, ellenőrizd a hitelesítési módot; a saját oktatási tárfiókban szükség esetén válaszd az Access key módot, ha jogosult vagy rá. Ne változtasd a konténert nyilvánossá.\nEllenőrzés: a fájl a portálon elérhető, névtelenül a normál URL-lel nem.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a12-sas-időkorlátos-fájlmegosztás",
+    "href": "azure/alapfeladatok.html#a12-sas-időkorlátos-fájlmegosztás",
+    "title": "A – Azure alapfeladatok",
+    "section": "A12 – SAS: időkorlátos fájlmegosztás",
+    "text": "A12 – SAS: időkorlátos fájlmegosztás\nPlatform: Azure Portal, böngésző.\nA Shared Access Signature (SAS) egy korlátozott jogosultságú, lejárattal rendelkező hozzáférési token.\nA blob (nem a teljes konténer) menüjében válaszd a Generate SAS lehetőséget:\n\n\n\n\n\n\n\nBeállítás\nÉrték\n\n\n\n\nSigning method\nAccount key (oktatási egyszerűsítés)\n\n\nSigning key\nKey 1\n\n\nStored access policy\nNone\n\n\nPermissions\ncsak Read\n\n\nStart\njelenlegi idő mínusz 5 perc\n\n\nExpiry\njelenlegi idő plusz 1 óra\n\n\nAllowed IP addresses\nüres (a saját gépről és a VM-ről is teszteljük)\n\n\nAllowed protocols\nHTTPS only\n\n\n\nGenerate SAS token and URL → Blob SAS URL másolása. Ne csak a token mezőt másold! Nyisd meg inkognitóablakban; a CSV-nek elérhetőnek kell lennie. Éles környezetben lehetőség szerint Entra ID alapú user delegation SAS ajánlott. A SAS birtokosa lejáratig hozzáférhet az adathoz, ezért ne oszd meg a linket.\nMicrosoft Learn: SAS",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a13-értékesítési-adatok-letöltése-és-feldolgozása",
+    "href": "azure/alapfeladatok.html#a13-értékesítési-adatok-letöltése-és-feldolgozása",
+    "title": "A – Azure alapfeladatok",
+    "section": "A13 – Értékesítési adatok letöltése és feldolgozása",
+    "text": "A13 – Értékesítési adatok letöltése és feldolgozása\nPlatform: Debian Bash.\nmkdir -p ~/business-data\ncd ~/business-data\nA következő egyetlen parancssorban cseréld ki a helyőrzőt a teljes Blob SAS URL-re. Az egyszeres idézőjeleket hagyd meg, mert az & karaktereket egyébként a Bash külön utasításként értelmezné. A sor elején egy szóköz szerepel; emellett a HISTCONTROL beállítás segít megakadályozni, hogy a sor a Bash historyba kerüljön.\nexport HISTCONTROL=ignorespace:ignoredups\n SAS_URL='IDE_ILLESZD_BE_A_TELJES_SAS_URLT'\ncurl -fL \"$SAS_URL\" -o sales.csv\nunset SAS_URL\ncat sales.csv\nHa Malformed input hiba jelenik meg, ellenőrizd a teljes URL-t, idézőjelezést és az esetleges sortörést; 403 esetén a lejáratot, engedélyt és a tárfiók hálózati szabályait. A linket ne jelenítsd meg hibakereséskor. Alternatíva: read -rs -p \"SAS URL: \" SAS_URL külön sorban, Enter, majd a link beillesztése (nem látszik), ismét Enter. A tesztelt közvetlen változóbeállítás a kezdőknél egyszerűbb.\nawk -F';' 'NR&gt;1 {s+=$2} END {print s}' sales.csv\nawk -F';' 'NR&gt;1 {s+=$3} END {print s}' sales.csv\ntail -n +2 sales.csv | sort -t';' -k3,3nr\n\n\n\nEredmény\nÉrték\n\n\n\n\nÖsszmennyiség\n325\n\n\nÁrbevétel\n122 000 Ft\n\n\nLegnagyobb árbevételű termék\nSandwich (45 000 Ft)\n\n\n\nEllenőrzés: a letöltött CSV tartalma és a számítások megfelelőek. A számítás a VM-en, az eredeti adat a Blob Storage-ban található. A SAS-t sem Gitbe, sem beadandóba ne írd be. A history-beállítás nem általános titokkezelési megoldás.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a14-azure-monitor",
+    "href": "azure/alapfeladatok.html#a14-azure-monitor",
+    "title": "A – Azure alapfeladatok",
+    "section": "A14 – Azure Monitor",
+    "text": "A14 – Azure Monitor\nPlatform: Debian Bash és Azure Portal.\nA tényleges virtuális gépet keresd ki a Virtual machines → linux-vm → Monitoring → Metrics felületen (nem a DevTest Labs metrikáit).\n\n\n\n\n\n\n\nBeállítás\nÉrték\n\n\n\n\nScope\nsaját linux-vm, Virtual machine\n\n\nMetric namespace\nVirtual Machine Host, ha választható\n\n\nMetric\nPercentage CPU\n\n\nAggregation / Összesítés\nMaximum (Max)\n\n\nIdőtartomány\nElmúlt 1 óra\n\n\nKinyerés időköze / Time granularity\n1 perc, ne Automatic 15 perc\n\n\n\nAz időtartomány és a kinyerés időköze a jobb felső időválasztóban található. A Minimum összesítés és a hosszú felbontás elfedheti a rövid csúcsokat.\nDebianon:\ntimeout 120s yes &gt; /dev/null &\ntimeout 120s yes &gt; /dev/null &\ntop\nA yes parancs folyamatosan ír, a /dev/null eldobja a kimenetet, a timeout leállítja a terhelést. A két háttérfolyamat két CPU-t terhelhet. A top-ból q-val lépj ki. A terhelés két perc után megszűnik. A B sorozat CPU-kreditjei befolyásolják a csúcsot.\nFrissítsd a grafikont; a metrika késve jelenhet meg. Nézd meg a CPU Credits Remaining metrikát is, ha elérhető. Ha nem látszik a csúcs, ellenőrizd a hatókört, Maximum értéket és a kinyerés időközét. Ne terheld szükségtelenül újra a gépet.\nEllenőrzés: a top mutatja a folyamatokat, a grafikonon a terhelési időszak azonosítható. A csúcs mértéke nem rögzített elvárás.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/alapfeladatok.html#a15-költségek-és-leállítás",
+    "href": "azure/alapfeladatok.html#a15-költségek-és-leállítás",
+    "title": "A – Azure alapfeladatok",
+    "section": "A15 – Költségek és leállítás",
+    "text": "A15 – Költségek és leállítás\nPlatform: Azure Portal.\nCost Management + Billing → Cost Management → Cost analysis: válaszd a saját előfizetést és az aktuális hónapot. Csoportosíts szolgáltatás vagy erőforráscsoport szerint. Ha az adatok még nem érkeztek meg, az nem feltétlenül jelent nulla költséget. Nézd meg a kredit egyenlegét, ha elérhető.\n\n\n\n\n\n\n\nErőforrás\nLehetséges költség\n\n\n\n\nVM\nfutási idő és méret\n\n\nManaged Disk\ntároló, méret, lemeztípus\n\n\nPublic IP\nIP-foglalás\n\n\nStorage Account\nadatméret, műveletek, forgalom\n\n\nDevTest Labs / NSG / alaphálózat\nönmagukban nincs külön díj, kapcsolódó erőforrások lehetnek díjasak\n\n\n\nEllenőrizd a labor Auto-shutdown beállítását (23:00, Budapest időzóna; Auto-start off). Ha folytatod a B blokkot, a gép maradjon bekapcsolva. Egyébként a portálon Stop, majd ellenőrizd a Stopped (deallocated) állapotot. Az operációs rendszerből kiadott shutdown önmagában nem feltétlenül szünteti meg a számítási díjat. A lemez, IP, tárfiók továbbra is okozhat költséget.\nHa a tananyag végére értél és már nincs szükséged a környezetre, mentsd a saját munkádat, töröld a saját laborodat és a felesleges erőforrásokat, majd ellenőrizd az automatikusan létrehozott VM-erőforráscsoportokat is. Csak biztosan a gyakorlathoz tartozó erőforrásokat töröld; oktatói tartalékgépet ne törölj!\nEllenőrzés: meg tudod magyarázni a költség és a kredit közötti különbséget, és tudod, hogyan kell a gépet díjmentes számítási állapotba helyezni.\nKiegészítő feladatok →",
+    "crumbs": [
+      "Kezdőlap",
+      "A – Azure alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html",
+    "href": "azure/kiegeszito-feladatok.html",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "",
+    "text": "Cél: az A blokkban megismert üzleti adatfeldolgozást automatizáljuk, verziókezeljük, majd konténerbe csomagoljuk. A végén két szolgáltatásból álló Coffee Shop alkalmazást telepítünk. Ezek a feladatok önállóan is folytathatók.\nA feladatok az A blokk Debian 13 gépét, a ~/business-data/sales.csv fájlt, az SSH-kapcsolatot és a 8080-as NSG-szabályt feltételezik. A parancsok Bashban futnak, kivéve ahol külön PowerShellt jelölünk.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b01-automatizált-üzleti-jelentés",
+    "href": "azure/kiegeszito-feladatok.html#b01-automatizált-üzleti-jelentés",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B01 – Automatizált üzleti jelentés",
+    "text": "B01 – Automatizált üzleti jelentés\nPlatform: PowerShell (fájlátvitel), Debian Bash.\nTöltsd le a report.sh fájlt. Nyiss külön helyi PowerShell-ablakot, majd másold a Linux gépre (saját adataidat használd):\nscp \"$env:USERPROFILE\\Downloads\\report.sh\" FELHASZNALO@SAJAT_IP:~/business-data/report.sh\nDebianon:\ncd ~/business-data\nls -l\ncat report.sh\nbash -n report.sh\nchmod +x report.sh\nbash report.sh\nbash report.sh &gt; report.txt\ncat report.txt\nA Bash-szkript ismételhető formában készíti el az értékesítési jelentést. A bash -n szintaxisellenőrzés, a &gt; fájlba irányítja a kimenetet. A Bash explicit indítása nem függ a közvetlen végrehajtáshoz szükséges shebang helyes formátumától; a letöltött szkript Unix sortöréseket használ.\nEllenőrzés: a jelentésben 325 darab és 122000 HUF jelenik meg, valamint a gépnév és felhasználó.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b02-git-helyi-verziókezelés",
+    "href": "azure/kiegeszito-feladatok.html#b02-git-helyi-verziókezelés",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B02 – Git: helyi verziókezelés",
+    "text": "B02 – Git: helyi verziókezelés\nPlatform: Debian Bash.\nsudo apt install -y git\ngit --version\nSaját névvel és e-mail-címmel (használhatsz GitHub noreply címet):\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"your@email.com\"\ncd ~/business-data\ngit init -b main\nprintf 'report.txt\\n' &gt; .gitignore\ngit status\ngit add report.sh sales.csv .gitignore\ngit commit -m \"Initial business reporting project\"\ngit log --oneline\nA Git követi a fájlok változásait. A .gitignore kizárja a generált jelentést; a forráskód és a fiktív CSV bekerül a repositoryba. Valódi üzleti adatot és titkos kulcsot ne commitolj.\nEllenőrzés: az első commit megjelenik a történetben; git status tiszta munkakönyvtárat jelez.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b03-új-verzió-létrehozása",
+    "href": "azure/kiegeszito-feladatok.html#b03-új-verzió-létrehozása",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B03 – Új verzió létrehozása",
+    "text": "B03 – Új verzió létrehozása\nPlatform: Debian Bash.\nnano report.sh\nIlleszd a következő két sort a Report completed. sor elé. Mentés Ctrl+O, Enter; kilépés Ctrl+X.\necho \"Top product:\"\ntail -n +2 sales.csv | sort -t';' -k3,3nr | head -n 1\nbash report.sh\ngit status\ngit diff\ngit add report.sh\ngit commit -m \"Add top product to report\"\ngit log --oneline\nEllenőrzés: Sandwich;75;45000 szerepel a jelentésben, és két commit látszik.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b04-github-távoli-repository",
+    "href": "azure/kiegeszito-feladatok.html#b04-github-távoli-repository",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B04 – GitHub: távoli repository",
+    "text": "B04 – GitHub: távoli repository\nPlatform: Debian Bash és helyi böngésző.\nA GitHub a forráskód távoli tárolását és megosztását teszi lehetővé. Regisztrálj/bejelentkezés a GitHub felületén, ha még nincs fiókod.\nsudo apt install -y gh\ngh --version\ngh auth login\nVálaszok: GitHub.com, HTTPS, Git hitelesítése a GitHub-adatokkal: Yes, web browser login. A terminálban kapott egyszer használatos kódot a saját böngésződben a github.com/login/device oldalon add meg, és engedélyezd a hozzáférést. A Linux VM-nek nincs szüksége grafikus böngészőre.\ngh auth status\ncd ~/business-data\ngh repo create cloud-business-report --private --source=. --remote=origin --push\ngit remote -v\ngit status\nHa ez a név már foglalt a saját fiókodban, válassz másikat. Ha már van origin, ne hozz létre vakon még egy távoli címet; ellenőrizd a meglévőt. A repository szándékosan privát.\nprintf '# Cloud Business Reporting\\nAutomated sales reporting on Microsoft Azure.\\n' &gt; README.md\ngit add README.md\ngit commit -m \"Add project documentation\"\ngit push\nEllenőrzés: a GitHub weboldalán a privát repo, a fájlok, a README és három commit látható. A GitHub CLI hitelesítési adatai a VM-en tárolódhatnak: oktatói tartalékgépen a végén mindenképpen jelentkezz ki (gh auth logout).",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b05-docker-telepítése",
+    "href": "azure/kiegeszito-feladatok.html#b05-docker-telepítése",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B05 – Docker telepítése",
+    "text": "B05 – Docker telepítése\nPlatform: Debian Bash.\nA konténer egy alkalmazást és futtatási környezetét csomagolja össze, így más, kompatibilis Docker-gépen is futtatható. Az image a sablon, a konténer annak futtatott példánya.\nsudo apt install -y docker.io docker-compose\nsudo systemctl enable --now docker\nsudo docker --version\nsudo docker compose version\nDebian 13 alatt a csomag neve docker.io, nem docker. Az A blokkban frissítettük az APT-listát; ha csomagkeresési hibát kapsz, futtasd a sudo apt update parancsot és próbáld újra. A Git már telepítve van. A Debian 13 csomagtárolójában a Compose v2 használható.\nEllenőrzés: Docker és Docker Compose verziószám. A parancsokban sudo-t használunk; nem szükséges docker csoportba felvenni a felhasználót.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b06-kész-konténer-futtatása",
+    "href": "azure/kiegeszito-feladatok.html#b06-kész-konténer-futtatása",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B06 – Kész konténer futtatása",
+    "text": "B06 – Kész konténer futtatása\nPlatform: Debian Bash, helyi böngésző.\nsudo docker run --rm hello-world\nsudo docker run -d --name test-web -p 8080:80 nginx:alpine\nsudo docker ps\nA --rm eltávolítja a befejezett tesztkonténert; a -d háttérben futtat; a -p 8080:80 a host 8080-as portját a konténer 80-as portjára irányítja.\nNyisd meg a http://SAJAT_IP:8080 címet. Hasonlítsd össze az A blokk weboldalával:\n\n\n\n\n\n\n\nCím\nSzolgáltatás\n\n\n\n\nhttp://SAJAT_IP\nDebianra közvetlenül telepített Nginx, Cloud Business\n\n\nhttp://SAJAT_IP:8080\nkonténerben futó Nginx, alapértelmezett oldal\n\n\n\nA teszt után szabadítsd fel a portot:\nsudo docker rm -f test-web\nEllenőrzés: a két weboldal külön porton működött; a tesztkonténer már nem fut.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b07-saját-docker-image",
+    "href": "azure/kiegeszito-feladatok.html#b07-saját-docker-image",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B07 – Saját Docker-image",
+    "text": "B07 – Saját Docker-image\nPlatform: Debian Bash.\nA ~/business-data könyvtárban hozz létre Dockerfile-t (nano Dockerfile), az alábbi tartalommal. A Dockerfile letöltése ZIP-ben is lehetséges.\nFROM debian:13-slim\nWORKDIR /app\nCOPY report.sh sales.csv ./\nCMD [\"bash\", \"report.sh\"]\n\n\n\nUtasítás\nJelentés\n\n\n\n\nFROM\nalap-image\n\n\nWORKDIR\nmunkakönyvtár a konténerben\n\n\nCOPY\nszükséges fájlok bemásolása\n\n\nCMD\nindításkor végrehajtott parancs\n\n\n\ncd ~/business-data\nsudo docker build -t business-report:v1 .\nsudo docker images\nsudo docker run --rm business-report:v1\nA Bash explicit indítása elkerüli a teszteléskor tapasztalt exec format error problémát, ha az a szkript indítóformátumából származott. Ha a jelentésben hibás sortörés látszik, használj Unix LF formátumú fájlt.\ngit add Dockerfile\ngit commit -m \"Containerize business reporting application\"\ngit push\nEllenőrzés: a konténer ugyanazt a 325 / 122000 HUF jelentést állítja elő, de a gépnév és a felhasználó eltérhet (alapértelmezésben root a konténerben). A Dockerfile megjelenik a GitHubon. Csak fiktív CSV-t építs image-be.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#b08-docker-compose-coffee-shop-redis",
+    "href": "azure/kiegeszito-feladatok.html#b08-docker-compose-coffee-shop-redis",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "B08 – Docker Compose: Coffee Shop + Redis",
+    "text": "B08 – Docker Compose: Coffee Shop + Redis\nPlatform: helyi PowerShell, Debian Bash, böngésző.\nA Docker Compose egy YAML-fájlban leírja a több szolgáltatásból álló alkalmazást. A Flask webalkalmazás kezeli a rendeléseket, a Redis tárolja a számlálókat. A Redis belső hálózaton érhető el, nem nyitunk hozzá publikus portot. Az alkalmazás csak oktatási demonstráció, nincs hitelesítése vagy HTTPS-e; a 8080-as portot korlátozd a szükséges forrás IP-kre.\n\n\n\nA Coffee Shop architektúrája\n\n\n\nForráskód letöltése\nTöltsd le a Coffee Shop projekt ZIP-et a saját géped Letöltések mappájába. Nem kell egyenként begépelni a fájlokat. A ZIP-et közvetlenül átmásolhatod a Linux VM-re. Helyi PowerShell:\nscp \"$env:USERPROFILE\\Downloads\\coffee-shop.zip\" FELHASZNALO@SAJAT_IP:~/coffee-shop.zip\nDebian Bash:\nsudo apt install -y unzip\nmkdir -p ~/coffee-shop\nunzip -o ~/coffee-shop.zip -d ~/coffee-shop\ncd ~/coffee-shop\nls -l\n\n\n\nFájl\nFunkció\n\n\n\n\napp.py\nFlask webalkalmazás és rendelési logika\n\n\nDockerfile\nPython alkalmazás image-ének felépítése\n\n\ncompose.yaml\nweb, Redis, port, hálózat és tartós kötet\n\n\n\n\n\nKonfiguráció megismerése\ncat Dockerfile\ncat compose.yaml\nA Dockerfile tartalma:\nFROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir flask redis gunicorn\nCOPY app.py .\nEXPOSE 5000\nCMD [\"gunicorn\", \"--bind\", \"0.0.0.0:5000\", \"app:app\"]\nA Compose-konfiguráció:\nservices:\n  web:\n    build: .\n    ports:\n      - \"8080:5000\"\n    environment:\n      REDIS_HOST: redis\n    depends_on:\n      redis:\n        condition: service_healthy\n  redis:\n    image: redis:7-alpine\n    command: [\"redis-server\", \"--appendonly\", \"yes\"]\n    volumes:\n      - coffee-data:/data\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 5s\n      timeout: 3s\n      retries: 5\nvolumes:\n  coffee-data:\nA web szolgáltatás a redis DNS-néven találja meg a Redis konténert, és megvárja annak egészséges állapotát. Az AOF és a named volume a rendelések tartós megőrzését szolgálja. A webalkalmazás a VM 8080-as portján érhető el, a konténer belsejében az 5000-es porton fut.\n\n\nIndítás és ellenőrzés\nsudo docker compose config\nsudo docker compose up -d --build\nsudo docker compose ps\nAz első image-építés több letöltést végez. Ha a web nem indul, nézd meg a logot:\nsudo docker compose logs --tail=50 web redis\ncurl -I http://localhost:8080\nNyisd meg a http://SAJAT_IP:8080 oldalt. Rendelj 3 Espressót és 2 Cappuccinót. A kezdetben üres adatbázis esetén a weboldal 3850 Ft-ot mutat.\nsudo docker compose exec redis redis-cli PING\nsudo docker compose exec redis redis-cli MGET espresso cappuccino\nElvárt: PONG, majd 3 és 2 (korábbi rendelések esetén az összeg nagyobb). A Redis-számlálók a weboldal állapotát mutatják.\nsudo docker compose ps\nsudo docker images\nsudo docker network ls\nsudo docker volume ls\nEllenőrzés: két futó szolgáltatás, belső Compose-hálózat, coffee-shop_coffee-data kötet (a projekt nevétől függ), weboldal működik, és az adatbázisban látszanak a rendelések.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "azure/kiegeszito-feladatok.html#lezárás-költség-és-biztonság",
+    "href": "azure/kiegeszito-feladatok.html#lezárás-költség-és-biztonság",
+    "title": "B – Azure kiegészítő feladatok",
+    "section": "Lezárás – költség és biztonság",
+    "text": "Lezárás – költség és biztonság\nHa végeztél a Coffee Shop alkalmazással:\ncd ~/coffee-shop\nsudo docker compose down\nA down alapértelmezésben eltávolítja a konténereket és a hálózatot, de meghagyja a kötetet. Csak ha a tesztadatok biztosan nem kellenek többé, használd a sudo docker compose down -v parancsot (adatvesztéssel jár). A GitHub CLI-ből jelentkezz ki, ha a gépet más is használhatja:\ngh auth logout\nA saját Azure VM-et a portálon állítsd le (Stopped/deallocated). Ellenőrizd a költségeket, a szükségtelen portszabályokat és az A15-ben leírt erőforrás-törlési lehetőségeket. Tartalékgépnél egyeztess az oktatóval.\nAzure áttekintés · Kezdőlap",
+    "crumbs": [
+      "Kezdőlap",
+      "B – Azure kiegészítő feladatok"
+    ]
+  }
+]

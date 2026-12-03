@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A – Azure alapfeladatok – Felhős rendszerek</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d47e37883564f85ed5f297e45bf30d6e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Felhős rendszerek</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Kezdőlap</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../azure/index.html" aria-current="page"> 
+<span class="menu-text">Microsoft Azure</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../aws/index.html"> 
+<span class="menu-text">Amazon Web Services</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../azure/alapfeladatok.html">A – Azure alapfeladatok</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../azure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Microsoft Azure – gyakorlat</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../azure/alapfeladatok.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">A – Azure alapfeladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../azure/kiegeszito-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B – Azure kiegészítő feladatok</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tartalom</h2>
+   
+  <ul>
+  <li><a href="#a01-azure-for-students" id="toc-a01-azure-for-students" class="nav-link active" data-scroll-target="#a01-azure-for-students">A01 – Azure for Students</a></li>
+  <li><a href="#a02-a-portál-és-az-ingyenes-szolgáltatások" id="toc-a02-a-portál-és-az-ingyenes-szolgáltatások" class="nav-link" data-scroll-target="#a02-a-portál-és-az-ingyenes-szolgáltatások">A02 – A portál és az ingyenes szolgáltatások</a></li>
+  <li><a href="#a03-devtest-lab-létrehozása" id="toc-a03-devtest-lab-létrehozása" class="nav-link" data-scroll-target="#a03-devtest-lab-létrehozása">A03 – DevTest Lab létrehozása</a></li>
+  <li><a href="#a04-alhálózati-hálózatbiztonság-nsg" id="toc-a04-alhálózati-hálózatbiztonság-nsg" class="nav-link" data-scroll-target="#a04-alhálózati-hálózatbiztonság-nsg">A04 – Alhálózati hálózatbiztonság (NSG)</a></li>
+  <li><a href="#a05-linux-virtuális-gép" id="toc-a05-linux-virtuális-gép" class="nav-link" data-scroll-target="#a05-linux-virtuális-gép">A05 – Linux virtuális gép</a></li>
+  <li><a href="#a06-ssh-kapcsolat" id="toc-a06-ssh-kapcsolat" class="nav-link" data-scroll-target="#a06-ssh-kapcsolat">A06 – SSH-kapcsolat</a></li>
+  <li><a href="#a07-linux-alapinformációk" id="toc-a07-linux-alapinformációk" class="nav-link" data-scroll-target="#a07-linux-alapinformációk">A07 – Linux alapinformációk</a></li>
+  <li><a href="#a08-nginx-webszerver" id="toc-a08-nginx-webszerver" class="nav-link" data-scroll-target="#a08-nginx-webszerver">A08 – Nginx webszerver</a></li>
+  <li><a href="#a09-cloud-business-weboldal" id="toc-a09-cloud-business-weboldal" class="nav-link" data-scroll-target="#a09-cloud-business-weboldal">A09 – Cloud Business weboldal</a></li>
+  <li><a href="#a10-storage-account-létrehozása" id="toc-a10-storage-account-létrehozása" class="nav-link" data-scroll-target="#a10-storage-account-létrehozása">A10 – Storage Account létrehozása</a></li>
+  <li><a href="#a11-privát-blob-container-és-feltöltés" id="toc-a11-privát-blob-container-és-feltöltés" class="nav-link" data-scroll-target="#a11-privát-blob-container-és-feltöltés">A11 – Privát Blob Container és feltöltés</a></li>
+  <li><a href="#a12-sas-időkorlátos-fájlmegosztás" id="toc-a12-sas-időkorlátos-fájlmegosztás" class="nav-link" data-scroll-target="#a12-sas-időkorlátos-fájlmegosztás">A12 – SAS: időkorlátos fájlmegosztás</a></li>
+  <li><a href="#a13-értékesítési-adatok-letöltése-és-feldolgozása" id="toc-a13-értékesítési-adatok-letöltése-és-feldolgozása" class="nav-link" data-scroll-target="#a13-értékesítési-adatok-letöltése-és-feldolgozása">A13 – Értékesítési adatok letöltése és feldolgozása</a></li>
+  <li><a href="#a14-azure-monitor" id="toc-a14-azure-monitor" class="nav-link" data-scroll-target="#a14-azure-monitor">A14 – Azure Monitor</a></li>
+  <li><a href="#a15-költségek-és-leállítás" id="toc-a15-költségek-és-leállítás" class="nav-link" data-scroll-target="#a15-költségek-és-leállítás">A15 – Költségek és leállítás</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A – Azure alapfeladatok</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hero">
+<p><strong>Cél:</strong> egy saját felhős üzleti környezet létrehozása a virtuális géptől az adattárolásig. A feladatok egymásra épülnek. Az A blokk elvégzéséhez nem kell programozni.</p>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A parancsokat a jelölt környezetben futtasd. A <code>SAJAT_IP</code>, <code>FELHASZNALO</code> és <code>EGYEDI_NEV</code> helyőrzőket a saját adataidra kell cserélni. Titkos jelszót, SAS-linket ne küldj be és ne helyezz képernyőképre.</p>
+</div>
+</div>
+<section id="a01-azure-for-students" class="level2">
+<h2 class="anchored" data-anchor-id="a01-azure-for-students">A01 – Azure for Students</h2>
+<p><strong>Platform:</strong> böngésző.</p>
+<p><strong>Cél:</strong> saját előfizetés aktiválása. Az előfizetés a felhőbeli erőforrások és a számlázás kerete.</p>
+<ol type="1">
+<li>Nyisd meg az <a href="https://azure.microsoft.com/en-us/free/students/">Azure for Students</a> oldalt. Ellenőrizd a jogosultsági feltételeket: a szolgáltatás hallgatói státuszhoz és további feltételekhez kötött. Az ajánlat jogosultság esetén bankkártya nélkül aktiválható.</li>
+<li>Jelentkezz be, és végezd el a szükséges hallgatói ellenőrzést.</li>
+<li>Nyisd meg az <a href="https://portal.azure.com/">Azure Portalt</a>. Keresd a <strong>Subscriptions (Előfizetések)</strong> szolgáltatást.</li>
+<li>Ellenőrizd, hogy az Azure for Students előfizetés aktív-e.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ha nem vagy jogosult, az előfizetés nem aktív, vagy kapacitási/policy hibát kapsz, jelezd az oktatónak. Ne válts automatikusan fizetős előfizetésre. Az oktató tartalék VM-et biztosíthat a rendelkezésre álló kapacitás függvényében; ebben az esetben az előfizetéshez kötött feladatokat az oktatóval egyeztesd.</p>
+</div>
+</div>
+<p><strong>Ellenőrzés:</strong> aktív előfizetés vagy egyeztetett tartalékmegoldás.</p>
+</section>
+<section id="a02-a-portál-és-az-ingyenes-szolgáltatások" class="level2">
+<h2 class="anchored" data-anchor-id="a02-a-portál-és-az-ingyenes-szolgáltatások">A02 – A portál és az ingyenes szolgáltatások</h2>
+<p><strong>Platform:</strong> Azure Portal.</p>
+<p>A kereső segítségével nyisd meg a Resource groups, Virtual machines és Storage accounts szolgáltatást. Keresd meg az előfizetésed Free services (Ingyenes szolgáltatások) részét, ha elérhető. Vizsgáld meg az ott megjelenő VM- és tárolási kereteket.</p>
+<p>Az ingyenes keret feltételes: függ az ajánlattól, a VM-mérettől, a régiótól, a felhasználási időtől és a lemez típusától. A Standard publikus IP és a lemez külön költséget okozhat. Az Azure for Students kredit nem azonos a díjmentes használattal.</p>
+<p><strong>Ellenőrzés:</strong> meg tudod különböztetni az előfizetést, az erőforráscsoportot és az egyes erőforrásokat.</p>
+</section>
+<section id="a03-devtest-lab-létrehozása" class="level2">
+<h2 class="anchored" data-anchor-id="a03-devtest-lab-létrehozása">A03 – DevTest Lab létrehozása</h2>
+<p><strong>Platform:</strong> Azure Portal.</p>
+<p><strong>Cél:</strong> olyan labor létrehozása, ahol a virtuális gépek kezelésére és automatikus leállítására közös beállításokat alkalmazhatunk.</p>
+<ol type="1">
+<li>Keresd meg a <strong>DevTest Labs</strong> szolgáltatást, majd válaszd a Create (Létrehozás) gombot.</li>
+<li>Az alábbi értékeket használd, ha elérhetők:</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Subscription</td>
+<td>Azure for Students</td>
+</tr>
+<tr class="even">
+<td>Resource group</td>
+<td>új: <code>cloud-lab-rg</code></td>
+</tr>
+<tr class="odd">
+<td>Lab name</td>
+<td><code>cloud-lab</code> (ha foglalt, egyedi név)</td>
+</tr>
+<tr class="even">
+<td>Location</td>
+<td>Canada Central (vagy engedélyezett, oktatóval egyeztetett régió)</td>
+</tr>
+<tr class="odd">
+<td>Virtual network</td>
+<td>alapértelmezett új hálózat</td>
+</tr>
+<tr class="even">
+<td>Auto-shutdown</td>
+<td>Enabled, 23:00, Budapest időzóna</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Review + create → Create. Várd meg a sikeres telepítést.</li>
+<li>A laborban <strong>Configuration and policies → Auto-shutdown</strong>: ellenőrizd az időpontot és az időzónát. Az Auto-start maradjon kikapcsolva.</li>
+</ol>
+<p><strong>Ellenőrzés:</strong> megnyitható a labor; automatikus leállítása be van állítva. A DevTest Labs maga nem jelent külön szolgáltatási díjat, de a benne létrehozott erőforrások igen.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-create-lab">Microsoft Learn: labor létrehozása</a></p>
+</section>
+<section id="a04-alhálózati-hálózatbiztonság-nsg" class="level2">
+<h2 class="anchored" data-anchor-id="a04-alhálózati-hálózatbiztonság-nsg">A04 – Alhálózati hálózatbiztonság (NSG)</h2>
+<p><strong>Platform:</strong> Azure Portal.</p>
+<p>A Network Security Group (NSG) szabályozza, milyen hálózati forgalom juthat el a gépekhez. A Standard publikus IP-hez a bejövő kapcsolatot engedélyezni kell. Az alhálózati NSG szabályai az abban lévő VM-ekre is vonatkoznak.</p>
+<ol type="1">
+<li>A labor <strong>Configuration and policies → Virtual networks</strong> részén azonosítsd a labor hálózatát (pl. <code>Dtlcloud-lab</code>). A portál Virtual networks keresőjéből is megnyithatod.</li>
+<li>A hálózat <strong>Subnets (Alhálózatok)</strong> részén keresd a labor alhálózatát (pl. <code>Dtlcloud-labSubnet</code>). Ellenőrizd, van-e hozzárendelt NSG.</li>
+<li>Ha nincs, hozz létre egyet a <strong>Network security groups → Create</strong> felületen <code>cloud-lab-nsg</code> néven, ugyanabban a régióban. Ha van, azt szerkeszd; ne cseréld le indokolatlanul.</li>
+<li>Az NSG <strong>Inbound security rules → Add</strong> részében hozz létre szabályokat:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Név</th>
+<th>Forrás</th>
+<th style="text-align: right;">Célport</th>
+<th>Protokoll</th>
+<th>Művelet</th>
+<th style="text-align: right;">Prioritás*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Allow-SSH</td>
+<td>saját publikus IPv4 /32</td>
+<td style="text-align: right;">22</td>
+<td>TCP</td>
+<td>Allow</td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr class="even">
+<td>Allow-HTTP</td>
+<td>saját publikus IPv4 /32</td>
+<td style="text-align: right;">80</td>
+<td>TCP</td>
+<td>Allow</td>
+<td style="text-align: right;">1010</td>
+</tr>
+<tr class="odd">
+<td>Allow-Docker</td>
+<td>saját publikus IPv4 /32</td>
+<td style="text-align: right;">8080</td>
+<td>TCP</td>
+<td>Allow</td>
+<td style="text-align: right;">1020</td>
+</tr>
+</tbody>
+</table>
+<p>Minden szabály forrásportja <code>*</code>, célja Any. *Szabad prioritást használj, és ellenőrizd, nincs-e előrébb tiltó szabály. A forrásnál az aktuális nyilvános klienscímet add meg (My IP address, ha van ilyen lehetőség). Ha változik a kliens címe, frissítsd a szabályt. Az oktató eltérő hozzáférési kört is megadhat. Ne engedélyezd a jelszavas SSH-t az egész internet felől.</p>
+<ol start="5" type="1">
+<li>Az új NSG <strong>Subnets → Associate</strong> részén válaszd ki a labor hálózatát és alhálózatát. Az alhálózat oldalán ellenőrizd a társítást.</li>
+</ol>
+<p><strong>Ellenőrzés:</strong> a megfelelő subnethez tartozik az NSG, a három TCP-port szerepel a szabályok között. Ha a gép NIC-jén külön NSG is van, annak is át kell engednie a forgalmat.</p>
+</section>
+<section id="a05-linux-virtuális-gép" class="level2">
+<h2 class="anchored" data-anchor-id="a05-linux-virtuális-gép">A05 – Linux virtuális gép</h2>
+<p><strong>Platform:</strong> Azure Portal → DevTest Labs → saját labor → My virtual machines → Add.</p>
+<p>A virtuális gép saját operációs rendszerrel futó, távolról elérhető számítógép.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>A tesztelt konfiguráció</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM name</td>
+<td><code>linux-vm</code></td>
+</tr>
+<tr class="even">
+<td>Base</td>
+<td>Debian 13 Trixie – x64 Gen2</td>
+</tr>
+<tr class="odd">
+<td>Size</td>
+<td><code>Standard_B2ats_v2</code> (2 vCPU, 1 GiB RAM)</td>
+</tr>
+<tr class="even">
+<td>User name</td>
+<td>saját, egyszerű Linux-felhasználónév</td>
+</tr>
+<tr class="odd">
+<td>Authentication type</td>
+<td>Password (erős, egyedi jelszó)</td>
+</tr>
+<tr class="even">
+<td>Save as default password</td>
+<td>ne jelöld be</td>
+</tr>
+<tr class="odd">
+<td>OS disk</td>
+<td>Standard HDD, ha ez az egyetlen elérhető opció</td>
+</tr>
+<tr class="even">
+<td>Security type</td>
+<td>Trusted Launch, alapértelmezett Secure Boot és vTPM</td>
+</tr>
+<tr class="odd">
+<td>Artifacts</td>
+<td>nincs</td>
+</tr>
+<tr class="even">
+<td>IP address</td>
+<td>Public</td>
+</tr>
+<tr class="odd">
+<td>Make this machine claimable</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Number of instances</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>A hálózat és alhálózat a labor saját hálózata legyen. Ha a méret/régió nem választható, az oktatóval egyeztess; ne válassz indokolatlanul drága gépet.</p>
+<p>Hozd létre a gépet, majd várd meg a Running állapotot. Az Overview (Áttekintés) oldalon keresd a publikus IP-t és az SSH-parancsot. A VM külön automatikus erőforráscsoportban is megjelenhet.</p>
+<p><strong>Ellenőrzés:</strong> Running állapot, publikus IP-cím, SSH-parancs. Telepítési hiba esetén nézd meg az Activity log vagy Deployments részleteit, ne indíts sok párhuzamos új telepítést.</p>
+</section>
+<section id="a06-ssh-kapcsolat" class="level2">
+<h2 class="anchored" data-anchor-id="a06-ssh-kapcsolat">A06 – SSH-kapcsolat</h2>
+<p><strong>Platform:</strong> saját számítógép, PowerShell.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ssh <span class="op">-</span>V</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Test-NetConnection SAJAT_IP <span class="op">-</span>Port <span class="dv">22</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">ssh</span> FELHASZNALO@SAJAT_IP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A DevTest Labs által megadott pontos SSH-parancsot használd. Első kapcsolódáskor ellenőrizd a gép azonosítóját, majd fogadd el, ha megfelelő. A jelszó beírásakor a karakterek nem látszanak.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hiba</th>
+<th>Első ellenőrzés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Connection timed out</td>
+<td>VM fut-e, IP helyes-e, subnet/NIC NSG, kliens publikus címe</td>
+</tr>
+<tr class="even">
+<td>Connection refused</td>
+<td>SSH port és szolgáltatás</td>
+</tr>
+<tr class="odd">
+<td>Permission denied</td>
+<td>felhasználónév, jelszó vagy hitelesítési mód</td>
+</tr>
+</tbody>
+</table>
+<p><code>ssh -v FELHASZNALO@SAJAT_IP</code> részletes hibakereséshez használható. Ha megosztott IP-t kaptál, a port is eltérhet; a feladat saját publikus IP-t feltételez.</p>
+<p><strong>Ellenőrzés:</strong> Debian parancssorban vagy, a <code>whoami</code> a saját Linux-felhasználónevedet írja ki.</p>
+</section>
+<section id="a07-linux-alapinformációk" class="level2">
+<h2 class="anchored" data-anchor-id="a07-linux-alapinformációk">A07 – Linux alapinformációk</h2>
+<p><strong>Platform:</strong> Debian SSH-terminál (Bash).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-m</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nproc</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">free</span> <span class="at">-h</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">uptime</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span> <span class="at">-I</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parancs</th>
+<th>Mit mutat?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>whoami</code>, <code>hostname</code></td>
+<td>felhasználó, gépnév</td>
+</tr>
+<tr class="even">
+<td><code>cat /etc/os-release</code>, <code>uname -m</code></td>
+<td>rendszer, architektúra</td>
+</tr>
+<tr class="odd">
+<td><code>nproc</code>, <code>free -h</code></td>
+<td>processzorok száma, memória</td>
+</tr>
+<tr class="even">
+<td><code>df -h</code></td>
+<td>lemezek kihasználtsága</td>
+</tr>
+<tr class="odd">
+<td><code>uptime</code></td>
+<td>üzemidő, terhelési átlag</td>
+</tr>
+<tr class="even">
+<td><code>hostname -I</code></td>
+<td>gép hálózati IP-címei</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ellenőrzés:</strong> Debian 13, <code>x86_64</code>, 2 processzor, körülbelül 1 GiB RAM (hasznos memória ennél kisebb lehet). Hasonlítsd össze a portál adataival; a privát IP nem azonos a publikus címmel.</p>
+</section>
+<section id="a08-nginx-webszerver" class="level2">
+<h2 class="anchored" data-anchor-id="a08-nginx-webszerver">A08 – Nginx webszerver</h2>
+<p><strong>Platform:</strong> Debian Bash, majd böngésző.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> nginx curl</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> nginx</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-active nginx</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://localhost</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Elvárt: <code>active</code>, HTTP 200. Nyisd meg saját böngésződben a <code>http://SAJAT_IP</code> címet. Ha helyben működik, de kívülről nem, ellenőrizd az NSG 80-as szabályát. HTTP-t csak a fiktív oktatási példánál használunk, bizalmas adatokhoz HTTPS szükséges.</p>
+<p><strong>Ellenőrzés:</strong> Welcome to nginx! oldal.</p>
+</section>
+<section id="a09-cloud-business-weboldal" class="level2">
+<h2 class="anchored" data-anchor-id="a09-cloud-business-weboldal">A09 – Cloud Business weboldal</h2>
+<p><strong>Platform:</strong> saját számítógép (PowerShell), majd Debian.</p>
+<p>Töltsd le a <a href="../files/azure/cloud-business.zip">Cloud Business HTML-fájlt tartalmazó ZIP-et</a>, és csomagold ki a Letöltések mappába. A ZIP-ben <code>index.html</code> található. Az SSH-kapcsolatot megtartva nyiss új helyi PowerShell ablakot. Ha máshová csomagoltad ki, módosítsd az útvonalat.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>scp <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\index.html"</span> FELHASZNALO@SAJAT_IP<span class="op">:/</span>tmp<span class="op">/</span>cloud-business<span class="op">.</span><span class="fu">html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Debian Bash:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 644 /tmp/cloud-business.html /var/www/html/index.html</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://localhost</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Frissítsd a <code>http://SAJAT_IP</code> oldalt. A weboldal most a képzeletbeli vállalkozás szolgáltatásait mutatja. Nem kell újraindítani az Nginxet a statikus HTML módosítása után.</p>
+<p><strong>Ellenőrzés:</strong> Cloud Business címsor jelenik meg. A weboldal egy felhős gépről szolgálja ki a látogatókat.</p>
+</section>
+<section id="a10-storage-account-létrehozása" class="level2">
+<h2 class="anchored" data-anchor-id="a10-storage-account-létrehozása">A10 – Storage Account létrehozása</h2>
+<p><strong>Platform:</strong> Azure Portal → Storage accounts → Create.</p>
+<p>A Blob Storage objektumtároló: fájlokat, például jelentéseket vagy exportált adatokat tárol, függetlenül a virtuális gép lemezétől.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Subscription</td>
+<td>Azure for Students</td>
+</tr>
+<tr class="even">
+<td>Resource group</td>
+<td><code>cloud-lab-rg</code></td>
+</tr>
+<tr class="odd">
+<td>Storage account name</td>
+<td><code>cloudlab</code> + egyedi kisbetűs/számos azonosító (3–24 karakter összesen)</td>
+</tr>
+<tr class="even">
+<td>Region</td>
+<td>a VM régiója, ha engedélyezett</td>
+</tr>
+<tr class="odd">
+<td>Account kind / performance</td>
+<td>StorageV2 / Standard</td>
+</tr>
+<tr class="even">
+<td>Redundancy</td>
+<td>LRS</td>
+</tr>
+<tr class="odd">
+<td>Access tier</td>
+<td>Hot</td>
+</tr>
+<tr class="even">
+<td>Secure transfer required</td>
+<td>Enabled</td>
+</tr>
+<tr class="odd">
+<td>Anonymous blob access</td>
+<td>Disabled</td>
+</tr>
+<tr class="even">
+<td>Storage account key access</td>
+<td>Enabled (csak oktatási példa miatt)</td>
+</tr>
+<tr class="odd">
+<td>Minimum TLS</td>
+<td>1.2 vagy magasabb, ha elérhető</td>
+</tr>
+<tr class="even">
+<td>Hierarchical namespace</td>
+<td>Disabled</td>
+</tr>
+<tr class="odd">
+<td>Public network access</td>
+<td>Enabled, All networks</td>
+</tr>
+</tbody>
+</table>
+<p>A tárfiók neve globálisan egyedi. Review + create → Create. A publikus hálózati elérhetőség nem jelenti azt, hogy a fájlok névtelenül olvashatók. Más beállításoknál maradjon az alapértelmezés, ha nem jár többletköltséggel.</p>
+<p><strong>Ellenőrzés:</strong> a tárfiók megnyitható.</p>
+</section>
+<section id="a11-privát-blob-container-és-feltöltés" class="level2">
+<h2 class="anchored" data-anchor-id="a11-privát-blob-container-és-feltöltés">A11 – Privát Blob Container és feltöltés</h2>
+<p><strong>Platform:</strong> Azure Portal, böngésző.</p>
+<ol type="1">
+<li>Tárfiók → <strong>Data storage → Containers → + Container</strong>.</li>
+<li>Név: <code>documents</code>; Anonymous access level: Private.</li>
+<li>Töltsd le a <a href="../files/azure/sales.csv">sales.csv</a> fájlt (szükség esetén jobb gomb → Hivatkozás mentése másként).</li>
+<li>Nyisd meg a <code>documents</code> tárolót, Upload → válaszd a CSV-t → Upload.</li>
+<li>Próbáld ki a Download funkciót.</li>
+<li>Kattints a fájlra, másold ki a normál URL-jét, és nyisd meg inkognitóablakban. A hozzáférésnek sikertelennek kell lennie.</li>
+</ol>
+<p>Ha jogosultsági hibát kapsz feltöltésnél, ellenőrizd a hitelesítési módot; a saját oktatási tárfiókban szükség esetén válaszd az Access key módot, ha jogosult vagy rá. Ne változtasd a konténert nyilvánossá.</p>
+<p><strong>Ellenőrzés:</strong> a fájl a portálon elérhető, névtelenül a normál URL-lel nem.</p>
+</section>
+<section id="a12-sas-időkorlátos-fájlmegosztás" class="level2">
+<h2 class="anchored" data-anchor-id="a12-sas-időkorlátos-fájlmegosztás">A12 – SAS: időkorlátos fájlmegosztás</h2>
+<p><strong>Platform:</strong> Azure Portal, böngésző.</p>
+<p>A Shared Access Signature (SAS) egy korlátozott jogosultságú, lejárattal rendelkező hozzáférési token.</p>
+<p>A blob (nem a teljes konténer) menüjében válaszd a <strong>Generate SAS</strong> lehetőséget:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signing method</td>
+<td>Account key (oktatási egyszerűsítés)</td>
+</tr>
+<tr class="even">
+<td>Signing key</td>
+<td>Key 1</td>
+</tr>
+<tr class="odd">
+<td>Stored access policy</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Permissions</td>
+<td>csak Read</td>
+</tr>
+<tr class="odd">
+<td>Start</td>
+<td>jelenlegi idő mínusz 5 perc</td>
+</tr>
+<tr class="even">
+<td>Expiry</td>
+<td>jelenlegi idő plusz 1 óra</td>
+</tr>
+<tr class="odd">
+<td>Allowed IP addresses</td>
+<td>üres (a saját gépről és a VM-ről is teszteljük)</td>
+</tr>
+<tr class="even">
+<td>Allowed protocols</td>
+<td>HTTPS only</td>
+</tr>
+</tbody>
+</table>
+<p>Generate SAS token and URL → <strong>Blob SAS URL</strong> másolása. Ne csak a token mezőt másold! Nyisd meg inkognitóablakban; a CSV-nek elérhetőnek kell lennie. Éles környezetben lehetőség szerint Entra ID alapú user delegation SAS ajánlott. A SAS birtokosa lejáratig hozzáférhet az adathoz, ezért ne oszd meg a linket.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview">Microsoft Learn: SAS</a></p>
+</section>
+<section id="a13-értékesítési-adatok-letöltése-és-feldolgozása" class="level2">
+<h2 class="anchored" data-anchor-id="a13-értékesítési-adatok-letöltése-és-feldolgozása">A13 – Értékesítési adatok letöltése és feldolgozása</h2>
+<p><strong>Platform:</strong> Debian Bash.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/business-data</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/business-data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A következő egyetlen parancssorban cseréld ki a helyőrzőt a teljes Blob SAS URL-re. Az egyszeres idézőjeleket hagyd meg, mert az <code>&amp;</code> karaktereket egyébként a Bash külön utasításként értelmezné. A sor elején egy szóköz szerepel; emellett a HISTCONTROL beállítás segít megakadályozni, hogy a sor a Bash historyba kerüljön.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">HISTCONTROL</span><span class="op">=</span>ignorespace:ignoredups</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a> <span class="va">SAS_URL</span><span class="op">=</span><span class="st">'IDE_ILLESZD_BE_A_TELJES_SAS_URLT'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fL</span> <span class="st">"</span><span class="va">$SAS_URL</span><span class="st">"</span> <span class="at">-o</span> sales.csv</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">SAS_URL</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sales.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ha <code>Malformed input</code> hiba jelenik meg, ellenőrizd a teljes URL-t, idézőjelezést és az esetleges sortörést; 403 esetén a lejáratot, engedélyt és a tárfiók hálózati szabályait. A linket ne jelenítsd meg hibakereséskor. Alternatíva: <code>read -rs -p "SAS URL: " SAS_URL</code> külön sorban, Enter, majd a link beillesztése (nem látszik), ismét Enter. A tesztelt közvetlen változóbeállítás a kezdőknél egyszerűbb.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">';'</span> <span class="st">'NR&gt;1 {s+=$2} END {print s}'</span> sales.csv</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">';'</span> <span class="st">'NR&gt;1 {s+=$3} END {print s}'</span> sales.csv</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> +2 sales.csv <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-t</span><span class="st">';'</span> <span class="at">-k3,3nr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Eredmény</th>
+<th style="text-align: right;">Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Összmennyiség</td>
+<td style="text-align: right;">325</td>
+</tr>
+<tr class="even">
+<td>Árbevétel</td>
+<td style="text-align: right;">122 000 Ft</td>
+</tr>
+<tr class="odd">
+<td>Legnagyobb árbevételű termék</td>
+<td style="text-align: right;">Sandwich (45 000 Ft)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ellenőrzés:</strong> a letöltött CSV tartalma és a számítások megfelelőek. A számítás a VM-en, az eredeti adat a Blob Storage-ban található. A SAS-t sem Gitbe, sem beadandóba ne írd be. A history-beállítás nem általános titokkezelési megoldás.</p>
+</section>
+<section id="a14-azure-monitor" class="level2">
+<h2 class="anchored" data-anchor-id="a14-azure-monitor">A14 – Azure Monitor</h2>
+<p><strong>Platform:</strong> Debian Bash és Azure Portal.</p>
+<p>A tényleges virtuális gépet keresd ki a <strong>Virtual machines → linux-vm → Monitoring → Metrics</strong> felületen (nem a DevTest Labs metrikáit).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scope</td>
+<td>saját <code>linux-vm</code>, Virtual machine</td>
+</tr>
+<tr class="even">
+<td>Metric namespace</td>
+<td>Virtual Machine Host, ha választható</td>
+</tr>
+<tr class="odd">
+<td>Metric</td>
+<td>Percentage CPU</td>
+</tr>
+<tr class="even">
+<td>Aggregation / Összesítés</td>
+<td><strong>Maximum (Max)</strong></td>
+</tr>
+<tr class="odd">
+<td>Időtartomány</td>
+<td>Elmúlt 1 óra</td>
+</tr>
+<tr class="even">
+<td>Kinyerés időköze / Time granularity</td>
+<td><strong>1 perc</strong>, ne Automatic 15 perc</td>
+</tr>
+</tbody>
+</table>
+<p>Az időtartomány és a kinyerés időköze a jobb felső időválasztóban található. A Minimum összesítés és a hosszú felbontás elfedheti a rövid csúcsokat.</p>
+<p>Debianon:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timeout</span> 120s yes <span class="op">&gt;</span> /dev/null <span class="kw">&amp;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">timeout</span> 120s yes <span class="op">&gt;</span> /dev/null <span class="kw">&amp;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">top</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>yes</code> parancs folyamatosan ír, a <code>/dev/null</code> eldobja a kimenetet, a <code>timeout</code> leállítja a terhelést. A két háttérfolyamat két CPU-t terhelhet. A <code>top</code>-ból <code>q</code>-val lépj ki. A terhelés két perc után megszűnik. A B sorozat CPU-kreditjei befolyásolják a csúcsot.</p>
+<p>Frissítsd a grafikont; a metrika késve jelenhet meg. Nézd meg a CPU Credits Remaining metrikát is, ha elérhető. Ha nem látszik a csúcs, ellenőrizd a hatókört, Maximum értéket és a kinyerés időközét. Ne terheld szükségtelenül újra a gépet.</p>
+<p><strong>Ellenőrzés:</strong> a <code>top</code> mutatja a folyamatokat, a grafikonon a terhelési időszak azonosítható. A csúcs mértéke nem rögzített elvárás.</p>
+</section>
+<section id="a15-költségek-és-leállítás" class="level2">
+<h2 class="anchored" data-anchor-id="a15-költségek-és-leállítás">A15 – Költségek és leállítás</h2>
+<p><strong>Platform:</strong> Azure Portal.</p>
+<p><strong>Cost Management + Billing → Cost Management → Cost analysis</strong>: válaszd a saját előfizetést és az aktuális hónapot. Csoportosíts szolgáltatás vagy erőforráscsoport szerint. Ha az adatok még nem érkeztek meg, az nem feltétlenül jelent nulla költséget. Nézd meg a kredit egyenlegét, ha elérhető.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Erőforrás</th>
+<th>Lehetséges költség</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM</td>
+<td>futási idő és méret</td>
+</tr>
+<tr class="even">
+<td>Managed Disk</td>
+<td>tároló, méret, lemeztípus</td>
+</tr>
+<tr class="odd">
+<td>Public IP</td>
+<td>IP-foglalás</td>
+</tr>
+<tr class="even">
+<td>Storage Account</td>
+<td>adatméret, műveletek, forgalom</td>
+</tr>
+<tr class="odd">
+<td>DevTest Labs / NSG / alaphálózat</td>
+<td>önmagukban nincs külön díj, kapcsolódó erőforrások lehetnek díjasak</td>
+</tr>
+</tbody>
+</table>
+<p>Ellenőrizd a labor Auto-shutdown beállítását (23:00, Budapest időzóna; Auto-start off). Ha folytatod a B blokkot, a gép maradjon bekapcsolva. Egyébként a portálon Stop, majd ellenőrizd a <strong>Stopped (deallocated)</strong> állapotot. Az operációs rendszerből kiadott shutdown önmagában nem feltétlenül szünteti meg a számítási díjat. A lemez, IP, tárfiók továbbra is okozhat költséget.</p>
+<p>Ha a tananyag végére értél és már nincs szükséged a környezetre, mentsd a saját munkádat, töröld a saját laborodat és a felesleges erőforrásokat, majd ellenőrizd az automatikusan létrehozott VM-erőforráscsoportokat is. Csak biztosan a gyakorlathoz tartozó erőforrásokat töröld; oktatói tartalékgépet ne törölj!</p>
+<p><strong>Ellenőrzés:</strong> meg tudod magyarázni a költség és a kredit közötti különbséget, és tudod, hogyan kell a gépet díjmentes számítási állapotba helyezni.</p>
+<p><a href="../azure/kiegeszito-feladatok.html">Kiegészítő feladatok →</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Felhős rendszerek · Gyakorlati tananyag</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

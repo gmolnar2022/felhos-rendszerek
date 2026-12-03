@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - files/**
+    - images/**
+    - .nojekyll
+website:
+  title: "Felhős rendszerek"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Kezdőlap
+      - href: azure/index.qmd
+        text: Microsoft Azure
+      - href: aws/index.qmd
+        text: Amazon Web Services
+  sidebar:
+    - id: azure
+      title: Microsoft Azure
+      style: docked
+      contents:
+        - azure/index.qmd
+        - azure/alapfeladatok.qmd
+        - azure/kiegeszito-feladatok.qmd
+    - id: aws
+      title: Amazon Web Services
+      contents:
+        - aws/index.qmd
+  page-footer:
+    center: "Felhős rendszerek · Gyakorlati tananyag"
+  search: true
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-title: Tartalom
+    code-copy: true
+    code-overflow: wrap
+    lang: hu
+execute:
+  enabled: false

@@ -1,0 +1,8 @@
+---
+title: "Amazon Web Services"
+sidebar: aws
+---
+
+A második oktatási alkalom gyakorlati tananyaga később kerül ide. Az Azure-gyakorlat során megismert számítási, hálózati, tárolási és konténeres fogalmakra fogunk építeni.
+
+[Microsoft Azure gyakorlat](../azure/index.qmd)

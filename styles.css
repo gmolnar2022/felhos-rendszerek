@@ -1,0 +1,10 @@
+:root { --bs-primary: #17658e; }
+.navbar { background: #153b58 !important; }
+.navbar .navbar-brand, .navbar .nav-link { color: #fff !important; }
+.navbar .nav-link.active { text-decoration: underline; text-underline-offset: .3em; }
+h1, h2 { color: #153b58; }
+h2 { margin-top: 2rem; }
+.hero { background: #edf5fa; border-left: 5px solid #17658e; padding: 1.4rem; border-radius: .4rem; margin-bottom: 1.5rem; }
+.platform { color: #38556c; font-weight: 600; }
+.task-check { border-left: 3px solid #227b65; background: #edf7f3; padding: .8rem 1rem; margin: 1rem 0; }
+figure img { max-width: 100%; }

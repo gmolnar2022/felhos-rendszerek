@@ -1,0 +1,335 @@
+---
+title: "B – Azure kiegészítő feladatok"
+sidebar: azure
+---
+
+::: {.hero}
+**Cél:** az A blokkban megismert üzleti adatfeldolgozást automatizáljuk, verziókezeljük, majd konténerbe csomagoljuk. A végén két szolgáltatásból álló Coffee Shop alkalmazást telepítünk. Ezek a feladatok önállóan is folytathatók.
+:::
+
+A feladatok az A blokk Debian 13 gépét, a `~/business-data/sales.csv` fájlt, az SSH-kapcsolatot és a 8080-as NSG-szabályt feltételezik. A parancsok Bashban futnak, kivéve ahol külön PowerShellt jelölünk.
+
+## B01 – Automatizált üzleti jelentés
+
+**Platform:** PowerShell (fájlátvitel), Debian Bash.
+
+Töltsd le a [report.sh](../files/azure/report.sh) fájlt. Nyiss külön helyi PowerShell-ablakot, majd másold a Linux gépre (saját adataidat használd):
+
+```powershell
+scp "$env:USERPROFILE\Downloads\report.sh" FELHASZNALO@SAJAT_IP:~/business-data/report.sh
+```
+
+Debianon:
+
+```bash
+cd ~/business-data
+ls -l
+cat report.sh
+bash -n report.sh
+chmod +x report.sh
+bash report.sh
+bash report.sh > report.txt
+cat report.txt
+```
+
+A Bash-szkript ismételhető formában készíti el az értékesítési jelentést. A `bash -n` szintaxisellenőrzés, a `>` fájlba irányítja a kimenetet. A Bash explicit indítása nem függ a közvetlen végrehajtáshoz szükséges shebang helyes formátumától; a letöltött szkript Unix sortöréseket használ.
+
+**Ellenőrzés:** a jelentésben 325 darab és 122000 HUF jelenik meg, valamint a gépnév és felhasználó.
+
+## B02 – Git: helyi verziókezelés
+
+**Platform:** Debian Bash.
+
+```bash
+sudo apt install -y git
+git --version
+```
+
+Saját névvel és e-mail-címmel (használhatsz GitHub noreply címet):
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+cd ~/business-data
+git init -b main
+printf 'report.txt\n' > .gitignore
+git status
+git add report.sh sales.csv .gitignore
+git commit -m "Initial business reporting project"
+git log --oneline
+```
+
+A Git követi a fájlok változásait. A `.gitignore` kizárja a generált jelentést; a forráskód és a fiktív CSV bekerül a repositoryba. Valódi üzleti adatot és titkos kulcsot ne commitolj.
+
+**Ellenőrzés:** az első commit megjelenik a történetben; `git status` tiszta munkakönyvtárat jelez.
+
+## B03 – Új verzió létrehozása
+
+**Platform:** Debian Bash.
+
+```bash
+nano report.sh
+```
+
+Illeszd a következő két sort a `Report completed.` sor elé. Mentés `Ctrl+O`, Enter; kilépés `Ctrl+X`.
+
+```bash
+echo "Top product:"
+tail -n +2 sales.csv | sort -t';' -k3,3nr | head -n 1
+```
+
+```bash
+bash report.sh
+git status
+git diff
+git add report.sh
+git commit -m "Add top product to report"
+git log --oneline
+```
+
+**Ellenőrzés:** `Sandwich;75;45000` szerepel a jelentésben, és két commit látszik.
+
+## B04 – GitHub: távoli repository
+
+**Platform:** Debian Bash és helyi böngésző.
+
+A GitHub a forráskód távoli tárolását és megosztását teszi lehetővé. Regisztrálj/bejelentkezés a [GitHub](https://github.com/) felületén, ha még nincs fiókod.
+
+```bash
+sudo apt install -y gh
+gh --version
+gh auth login
+```
+
+Válaszok: GitHub.com, HTTPS, Git hitelesítése a GitHub-adatokkal: Yes, web browser login. A terminálban kapott egyszer használatos kódot a saját böngésződben a [github.com/login/device](https://github.com/login/device) oldalon add meg, és engedélyezd a hozzáférést. A Linux VM-nek nincs szüksége grafikus böngészőre.
+
+```bash
+gh auth status
+cd ~/business-data
+gh repo create cloud-business-report --private --source=. --remote=origin --push
+git remote -v
+git status
+```
+
+Ha ez a név már foglalt a saját fiókodban, válassz másikat. Ha már van `origin`, ne hozz létre vakon még egy távoli címet; ellenőrizd a meglévőt. A repository szándékosan privát.
+
+```bash
+printf '# Cloud Business Reporting\nAutomated sales reporting on Microsoft Azure.\n' > README.md
+git add README.md
+git commit -m "Add project documentation"
+git push
+```
+
+**Ellenőrzés:** a GitHub weboldalán a privát repo, a fájlok, a README és három commit látható. A GitHub CLI hitelesítési adatai a VM-en tárolódhatnak: oktatói tartalékgépen a végén mindenképpen jelentkezz ki (`gh auth logout`).
+
+## B05 – Docker telepítése
+
+**Platform:** Debian Bash.
+
+A konténer egy alkalmazást és futtatási környezetét csomagolja össze, így más, kompatibilis Docker-gépen is futtatható. Az image a sablon, a konténer annak futtatott példánya.
+
+```bash
+sudo apt install -y docker.io docker-compose
+sudo systemctl enable --now docker
+sudo docker --version
+sudo docker compose version
+```
+
+Debian 13 alatt a csomag neve `docker.io`, nem `docker`. Az A blokkban frissítettük az APT-listát; ha csomagkeresési hibát kapsz, futtasd a `sudo apt update` parancsot és próbáld újra. A Git már telepítve van. A Debian 13 csomagtárolójában a Compose v2 használható.
+
+**Ellenőrzés:** Docker és Docker Compose verziószám. A parancsokban `sudo`-t használunk; nem szükséges docker csoportba felvenni a felhasználót.
+
+## B06 – Kész konténer futtatása
+
+**Platform:** Debian Bash, helyi böngésző.
+
+```bash
+sudo docker run --rm hello-world
+sudo docker run -d --name test-web -p 8080:80 nginx:alpine
+sudo docker ps
+```
+
+A `--rm` eltávolítja a befejezett tesztkonténert; a `-d` háttérben futtat; a `-p 8080:80` a host 8080-as portját a konténer 80-as portjára irányítja.
+
+Nyisd meg a `http://SAJAT_IP:8080` címet. Hasonlítsd össze az A blokk weboldalával:
+
+| Cím | Szolgáltatás |
+|---|---|
+| `http://SAJAT_IP` | Debianra közvetlenül telepített Nginx, Cloud Business |
+| `http://SAJAT_IP:8080` | konténerben futó Nginx, alapértelmezett oldal |
+
+A teszt után szabadítsd fel a portot:
+
+```bash
+sudo docker rm -f test-web
+```
+
+**Ellenőrzés:** a két weboldal külön porton működött; a tesztkonténer már nem fut.
+
+## B07 – Saját Docker-image
+
+**Platform:** Debian Bash.
+
+A `~/business-data` könyvtárban hozz létre Dockerfile-t (`nano Dockerfile`), az alábbi tartalommal. [A Dockerfile letöltése ZIP-ben](../files/azure/business-dockerfile.zip) is lehetséges.
+
+```dockerfile
+FROM debian:13-slim
+WORKDIR /app
+COPY report.sh sales.csv ./
+CMD ["bash", "report.sh"]
+```
+
+| Utasítás | Jelentés |
+|---|---|
+| FROM | alap-image |
+| WORKDIR | munkakönyvtár a konténerben |
+| COPY | szükséges fájlok bemásolása |
+| CMD | indításkor végrehajtott parancs |
+
+```bash
+cd ~/business-data
+sudo docker build -t business-report:v1 .
+sudo docker images
+sudo docker run --rm business-report:v1
+```
+
+A Bash explicit indítása elkerüli a teszteléskor tapasztalt `exec format error` problémát, ha az a szkript indítóformátumából származott. Ha a jelentésben hibás sortörés látszik, használj Unix LF formátumú fájlt.
+
+```bash
+git add Dockerfile
+git commit -m "Containerize business reporting application"
+git push
+```
+
+**Ellenőrzés:** a konténer ugyanazt a 325 / 122000 HUF jelentést állítja elő, de a gépnév és a felhasználó eltérhet (alapértelmezésben root a konténerben). A Dockerfile megjelenik a GitHubon. Csak fiktív CSV-t építs image-be.
+
+## B08 – Docker Compose: Coffee Shop + Redis
+
+**Platform:** helyi PowerShell, Debian Bash, böngésző.
+
+A Docker Compose egy YAML-fájlban leírja a több szolgáltatásból álló alkalmazást. A Flask webalkalmazás kezeli a rendeléseket, a Redis tárolja a számlálókat. A Redis belső hálózaton érhető el, nem nyitunk hozzá publikus portot. Az alkalmazás csak oktatási demonstráció, nincs hitelesítése vagy HTTPS-e; a 8080-as portot korlátozd a szükséges forrás IP-kre.
+
+![A Coffee Shop architektúrája](../images/coffee-architecture.svg){width=95%}
+
+### Forráskód letöltése
+
+Töltsd le a [Coffee Shop projekt ZIP-et](../files/azure/coffee-shop.zip) a saját géped Letöltések mappájába. Nem kell egyenként begépelni a fájlokat. A ZIP-et közvetlenül átmásolhatod a Linux VM-re. Helyi PowerShell:
+
+```powershell
+scp "$env:USERPROFILE\Downloads\coffee-shop.zip" FELHASZNALO@SAJAT_IP:~/coffee-shop.zip
+```
+
+Debian Bash:
+
+```bash
+sudo apt install -y unzip
+mkdir -p ~/coffee-shop
+unzip -o ~/coffee-shop.zip -d ~/coffee-shop
+cd ~/coffee-shop
+ls -l
+```
+
+| Fájl | Funkció |
+|---|---|
+| `app.py` | Flask webalkalmazás és rendelési logika |
+| `Dockerfile` | Python alkalmazás image-ének felépítése |
+| `compose.yaml` | web, Redis, port, hálózat és tartós kötet |
+
+### Konfiguráció megismerése
+
+```bash
+cat Dockerfile
+cat compose.yaml
+```
+
+A Dockerfile tartalma:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir flask redis gunicorn
+COPY app.py .
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+```
+
+A Compose-konfiguráció:
+
+```yaml
+services:
+  web:
+    build: .
+    ports:
+      - "8080:5000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - coffee-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+volumes:
+  coffee-data:
+```
+
+A web szolgáltatás a `redis` DNS-néven találja meg a Redis konténert, és megvárja annak egészséges állapotát. Az AOF és a named volume a rendelések tartós megőrzését szolgálja. A webalkalmazás a VM 8080-as portján érhető el, a konténer belsejében az 5000-es porton fut.
+
+### Indítás és ellenőrzés
+
+```bash
+sudo docker compose config
+sudo docker compose up -d --build
+sudo docker compose ps
+```
+
+Az első image-építés több letöltést végez. Ha a web nem indul, nézd meg a logot:
+
+```bash
+sudo docker compose logs --tail=50 web redis
+curl -I http://localhost:8080
+```
+
+Nyisd meg a `http://SAJAT_IP:8080` oldalt. Rendelj 3 Espressót és 2 Cappuccinót. A kezdetben üres adatbázis esetén a weboldal 3850 Ft-ot mutat.
+
+```bash
+sudo docker compose exec redis redis-cli PING
+sudo docker compose exec redis redis-cli MGET espresso cappuccino
+```
+
+Elvárt: `PONG`, majd `3` és `2` (korábbi rendelések esetén az összeg nagyobb). A Redis-számlálók a weboldal állapotát mutatják.
+
+```bash
+sudo docker compose ps
+sudo docker images
+sudo docker network ls
+sudo docker volume ls
+```
+
+**Ellenőrzés:** két futó szolgáltatás, belső Compose-hálózat, `coffee-shop_coffee-data` kötet (a projekt nevétől függ), weboldal működik, és az adatbázisban látszanak a rendelések.
+
+## Lezárás – költség és biztonság
+
+Ha végeztél a Coffee Shop alkalmazással:
+
+```bash
+cd ~/coffee-shop
+sudo docker compose down
+```
+
+A `down` alapértelmezésben eltávolítja a konténereket és a hálózatot, de meghagyja a kötetet. Csak ha a tesztadatok biztosan nem kellenek többé, használd a `sudo docker compose down -v` parancsot (adatvesztéssel jár). A GitHub CLI-ből jelentkezz ki, ha a gépet más is használhatja:
+
+```bash
+gh auth logout
+```
+
+A saját Azure VM-et a portálon állítsd le (Stopped/deallocated). Ellenőrizd a költségeket, a szükségtelen portszabályokat és az A15-ben leírt erőforrás-törlési lehetőségeket. Tartalékgépnél egyeztess az oktatóval.
+
+[Azure áttekintés](index.qmd) · [Kezdőlap](../index.qmd)
