@@ -1,0 +1,50 @@
+---
+title: "AWS Academy laborútvonal"
+sidebar: aws
+---
+
+Az AWS Academy irányított laborjai részben vagy teljes egészében kiválthatják a saját Cloud Business feladatokat. Az oktató jelöli ki, melyik labor és meddig teljesítendő. Az irányított labor külön AWS-környezetet biztosíthat; kövesd annak saját utasításait, ne másold át automatikusan a jelen tananyag erőforrásneveit, hálózatait vagy jogosultságait.
+
+## Cloud Foundations – alapozó laborok
+
+A konkrét laborcímek és sorszámok kurzusverziótól függhetnek. A 10–11. heti IT-Architektúra előadás alapján a hálózati és EC2 laborok különösen jól illenek a gyakorlatba.
+
+| Téma az Academy kurzusban | Saját feladat | Mit ellenőrizz a laborban? |
+|---|---|---|
+| IAM / hozzáférés | A01–A02 | milyen szerepkörrel dolgozol, mi a jogosultság szerepe? |
+| VPC és webkiszolgáló (az előadásban Lab 2) | A03–A04, A08 | VPC, subnet, útvonal, Security Group, weboldal elérhetősége |
+| EC2 példány indítása (az előadásban Lab 3) | A05–A09 | AMI, instance type, EBS, állapot, elérési mód |
+| EBS, ha külön laborban szerepel | A05, A07 | lemez és instance kapcsolatának értelmezése |
+| Monitorozás és skálázás (az előadásban Lab 6) | A14, B08 kiegészítés | CloudWatch metrika, skálázás és terheléselosztás fogalma |
+| S3 / objektumtárolás | A10–A13 | az S3 saját feladatként, ha a kijelölt sandbox engedi |
+
+Az irányított VPC-labor összetettebb topológiát (privát subnetet, NAT Gatewayt, több AZ-t) is kérhet; ott a hivatalos utasításokat kövesd. A saját, egyszerű Cloud Business környezetben ilyen erőforrások létrehozása nem szükséges.
+
+## Cloud Developing – fejlesztői kiegészítés
+
+| Labor témája (ha elérhető a kurzusban) | Saját feladat | Tanulási cél |
+|---|---|---|
+| AWS SDK / CloudShell vagy fejlesztői környezet | B01–B04 | CLI és SDK közötti különbség, átmeneti hitelesítés |
+| S3 műveletek SDK-val | B03–B04 | objektum lekérdezése Pythonból |
+| Lambda / serverless | B05–B06 | JSON-esemény, handler, execution role |
+| S3 esemény által indított feldolgozás | B07 | trigger, aszinkron futás, napló |
+| API Gateway vagy DynamoDB | további önálló tanulás | API és adatbázis integráció; az órai alapfeladatnak nem feltétele |
+
+Az adott kurzus laborfeladatai a saját Academy kurzusodban találhatók. A jelen oldalon nem másoljuk át a zárt laborleírásokat, és nem feltételezünk minden kurzusverzióban azonos sorszámokat.
+
+## Választható teljesítési út
+
+- **Saját sandbox esetén:** A01–A15 összefüggő Cloud Business gyakorlat, B01–B08 opcionális.
+- **Irányított labor esetén:** a kijelölt VPC/EC2 labor alapján teljesítsd a megfelelő célokat. Az oktató dönti el, hogy a többi feladatot melyik külön laborban, önálló sandboxban vagy bemutatóként dolgozzuk fel. A B05 helyi Python-teszt önállóan is használható.
+- **Jogosultsági hiba esetén:** jegyezd fel a szolgáltatást és a hiba rövid típusát (titkok nélkül); az oktató jelzi a helyettesítő feladatot. Ne módosíts IAM-szabályokat és ne válts fizetős fiókra.
+
+Minden labor után ellenőrizd a leadás/lezárás előírt lépéseit. Az előkészített erőforrásokat ne töröld vagy oszd meg az útmutatóval ellentétes módon.
+
+## Rövid önellenőrzés
+
+- Mi különbözteti meg a VPC-t a subnettől? Miért nem elég önmagában a publikus IP?
+- Hogyan különbözik az IAM szerepkör és az SSH-kulcspár?
+- Hogyan érhető el egy privát S3 objektum átmenetileg?
+- Mi változik, ha az EC2-n futtatott adatfeldolgozást Lambda végzi?
+
+[AWS Academy hivatalos kurzusáttekintés](https://aws.amazon.com/training/awsacademy/)

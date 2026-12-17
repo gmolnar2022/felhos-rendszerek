@@ -1,8 +1,67 @@
 ---
-title: "Amazon Web Services"
+title: "Amazon Web Services – gyakorlat"
 sidebar: aws
 ---
 
-A második oktatási alkalom gyakorlati tananyaga később kerül ide. Az Azure-gyakorlat során megismert számítási, hálózati, tárolási és konténeres fogalmakra fogunk építeni.
+::: {.hero}
+A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást is.
+:::
 
-[Microsoft Azure gyakorlat](../azure/index.qmd)
+```{mermaid}
+flowchart LR
+  U["Saját böngésző / SSH"] -->|HTTP / SSH| SG["Security Group"]
+  subgraph V["Amazon VPC"]
+    subgraph P["Publikus subnet"]
+      SG --> E["EC2 · Amazon Linux · web"]
+    end
+  end
+  S["Privát S3 bucket · sales.csv"] -->|időkorlátos URL| E
+  E --> M["CloudWatch · CPU"]
+  S -.->|opcionális esemény| L["Lambda · jelentés"]
+  L -.-> M2["CloudWatch Logs"]
+```
+
+## A gyakorlat két része
+
+| A – [Alapfeladatok](alapfeladatok.qmd) | B – [Kiegészítő feladatok](kiegeszito-feladatok.qmd) |
+|---|---|
+| AWS Academy labor, konzol, IAM | AWS CloudShell és CLI |
+| VPC, subnet, útvonal, Security Group | S3 parancssorból, Python SDK |
+| EC2, Amazon Linux, SSH, Apache | Lambda és JSON tesztesemény |
+| S3, presigned URL, üzleti adatok | CSV automatikus feldolgozása, S3 esemény |
+| CloudWatch, költségkezelés | Felhőarchitektúra: EC2 vagy serverless? |
+
+**Becsült aktív munka:** A blokk 115–140 perc, B blokk 70–90 perc. A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B blokk gyorsabban haladóknak, illetve önálló gyakorlásra szolgál.
+
+## Melyik környezetben dolgozunk?
+
+Az oktató jelöli ki a rendelkezésre álló AWS Academy környezetet. Az összefüggő Cloud Business feladatokat egyetlen, saját erőforrások létrehozását engedélyező Learner Lab vagy kijelölt sandbox munkamenetben végezzük. Az irányított Cloud Foundations és Cloud Developing laborok külön környezetben is futhatnak: az ott kapott erőforrásokat ne tekintsd a saját projekt részeinek.
+
+Ha csak irányított laborok állnak rendelkezésre, az [AWS Academy laborútvonal](academy-laborok.qmd) alapján dolgozz; az oktató megjelöli a kihagyott vagy bemutatóként elvégzett feladatokat. Ne nyiss személyes, fizetős AWS-fiókot a gyakorlat kedvéért.
+
+## Letölthető fájlok
+
+Az Azure-gyakorlat eredeti, fiktív adatait használjuk újra.
+
+- [Értékesítési adatok (sales.csv)](../files/azure/sales.csv)
+- [Cloud Business weboldal (ZIP)](../files/azure/cloud-business.zip)
+- [Üzleti jelentés (report.sh)](../files/azure/report.sh)
+- [Lambda-függvény forráskódja](../files/aws/lambda_function.py)
+- [Lambda tesztesemény (JSON)](../files/aws/test-event.json)
+
+## Szolgáltatáspárok
+
+| Feladat | Azure | AWS |
+|---|---|---|
+| Hozzáférés | Entra ID + Azure RBAC | IAM, átmeneti szerepkör |
+| Erőforrások csoportosítása | Resource Group | Tags, Resource Groups (nem egyenértékű életciklus) |
+| Virtuális gép | Virtual Machine | EC2 instance |
+| Lemez | Managed Disk | EBS |
+| Hálózat | VNet | VPC |
+| Forgalomszűrés | NSG | Security Group; subnet szinten külön Network ACL |
+| Objektumtárolás | Blob Storage | S3 |
+| Időkorlátos megosztás | SAS | Presigned URL |
+| Monitorozás | Azure Monitor | CloudWatch |
+| Eseményvezérelt kód | Azure Functions | Lambda |
+
+[Alapfeladatok indítása →](alapfeladatok.qmd)

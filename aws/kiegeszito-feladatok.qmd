@@ -1,0 +1,214 @@
+---
+title: "B – AWS kiegészítő feladatok"
+sidebar: aws
+---
+
+::: {.hero}
+**Cél:** az AWS szolgáltatások kezelése parancssorból és Pythonból, majd egyszerű eseményvezérelt üzleti jelentés elkészítése. A programkód előre adott: a cél a működés értelmezése, nem önálló programozás.
+:::
+
+A B01–B04 feladat az A blokk saját erőforrásait használja. Az A blokk után ne töröld a bucketet, ha itt folytatod. Az EC2-t leállíthatod, ha már nincs rá szükség. A B05–B07 külön Cloud Developing laborban is elvégezhető, de ott az oktató által előkészített saját adatokat és szerepkört kell használni; a másik labor bucketjét nem feltételezzük elérhetőnek.
+
+::: {.callout-important}
+A CloudShell és az SDK nem ad többletjogosultságot a konzolhoz képest. Ha a labor az adott szolgáltatást vagy parancsot nem engedélyezi, használd az irányított Academy labor megfelelő részét vagy az offline tesztet. Ne hozz létre hosszú életű Access Key-t, ne másolj ideiglenes hitelesítő adatokat forráskódba.
+:::
+
+## B01 – AWS CloudShell és a bejelentkezett identitás
+
+**Platform:** AWS Console → CloudShell, Bash.
+
+```bash
+aws --version
+aws sts get-caller-identity
+aws configure get region
+```
+
+A CloudShell a konzolos sessionből származó hitelesítést használja, amennyiben a labor engedélyezi. A hívások a jelenlegi szerepkör jogosultságai szerint futnak. A regiónak megfelelően állíts be egy helyi változót: az alábbi példa csak akkor helyes, ha a labor régiója `us-east-1`.
+
+```bash
+REGION=us-east-1
+```
+
+**Ellenőrzés:** tudod, hogy melyik AWS-fiókban és milyen szerepkörrel használod a parancssort. A hitelesítő adatokat nem kell lekérdezni vagy kimásolni.
+
+[AWS dokumentáció: IAM és CloudShell](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-aws-with-cloudshell.html)
+
+## B02 – EC2 erőforrások lekérdezése
+
+**Platform:** CloudShell Bash.
+
+```bash
+aws ec2 describe-instances --region "$REGION" \
+  --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PrivateIpAddress]' \
+  --output table
+```
+
+Keresd meg a saját EC2 példányod azonosítóját. A helyőrzőbe illeszd be a konzolból kimásolt saját ID-t:
+
+```bash
+INSTANCE_ID=i-HELYETTESITSD
+aws ec2 describe-instance-status --region "$REGION" \
+  --instance-ids "$INSTANCE_ID" --include-all-instances \
+  --output table
+```
+
+Hasonlítsd össze a konzolos állapotot az eredménnyel. A Running állapot és az instance/system status checks két külön fogalom. Ha a saját példányt már törölted, a megelőző lépés listáját értelmezd; ne válassz más laborerőforrást.
+
+**Ellenőrzés:** ugyanazt a példányt és állapotot látod a parancssorban és a konzolon.
+
+## B03 – S3 műveletek CLI-vel
+
+**Platform:** CloudShell Bash.
+
+Cseréld a bucket helyőrzőt a saját bucket pontos nevére.
+
+```bash
+BUCKET=SAJAT_BUCKET_NEV
+aws s3 ls "s3://$BUCKET/" --region "$REGION"
+mkdir -p ~/cloud-business
+cd ~/cloud-business
+aws s3 cp "s3://$BUCKET/sales.csv" sales.csv --region "$REGION"
+cat sales.csv
+```
+
+Az `aws s3 cp` az aktuális IAM szerepkörrel hívja az S3 API-t, ezért nem kell presigned URL vagy statikus hozzáférési kulcs. Másold az eredeti fájlt egy másik key alá, majd listázd a saját bucketedet:
+
+```bash
+aws s3 cp sales.csv "s3://$BUCKET/cli/sales-copy.csv" --region "$REGION"
+aws s3 ls "s3://$BUCKET/" --recursive --region "$REGION"
+```
+
+**Ellenőrzés:** a `sales.csv` és a `cli/sales-copy.csv` két külön objektum ugyanabban a privát bucketben. A Block Public Access változatlan.
+
+## B04 – S3 kezelése Python SDK-val
+
+**Platform:** CloudShell Bash.
+
+```bash
+python3 -c "import boto3; print(boto3.__version__)"
+```
+
+Ha a Python SDK elérhető, futtasd a következő kódot egyben. A Python az előző feladat változóiból kapja a régiót és bucketnevet. Ha a `boto3` nem elérhető, használd az oktató által megadott Cloud Developing fejlesztői környezetet vagy elemezd a kódot.
+
+```bash
+export BUCKET REGION
+python3 - <<'PY'
+import os
+import boto3
+
+s3 = boto3.client("s3", region_name=os.environ["REGION"])
+response = s3.get_object(Bucket=os.environ["BUCKET"], Key="sales.csv")
+try:
+    text = response["Body"].read().decode("utf-8-sig")
+finally:
+    response["Body"].close()
+print(text)
+PY
+```
+
+A SDK mögötti API ugyanazokat az AWS-szolgáltatásokat éri el, mint a CLI. Itt a válasz közvetlenül egy Python-programba kerül, amely fel is dolgozhatná.
+
+**Ellenőrzés:** a CSV tartalma megjelenik az SDK hívás eredményeként, külön letöltési link nélkül.
+
+## B05 – Lambda: üzleti számítás szerver nélkül
+
+**Platform:** AWS Console → Lambda, ugyanabban az engedélyezett régióban.
+
+1. Create function → Author from scratch vagy ennek megfelelő lehetőség.
+2. Név: `cloud-business-report`, runtime: támogatott Python 3 (például Python 3.12), architektúra: x86-64.
+3. Execution role: az oktató által előzetesen kijelölt, Lambda futtatására engedélyezett meglévő szerepkör. Ha a labor saját szerepkört ad (például LabRole), csak akkor válaszd, ha a labor útmutatója ezt előírja. Ne hozz létre vagy bővíts szerepkört a jogosultsági korlátozások megkerülésére.
+4. A Code részen a `lambda_function.py` tartalmát cseréld le a [letölthető forráskódra](../files/aws/lambda_function.py). A handler beállítása legyen `lambda_function.lambda_handler`. Deploy.
+5. Test → Create new test event. Név: `sales-test`. Másold a [teszt JSON](../files/aws/test-event.json) tartalmát a tesztmezőbe, majd futtasd.
+
+Elvárt válasz:
+
+```json
+{
+  "total_quantity": 325,
+  "total_revenue_huf": 122000,
+  "top_product": "Sandwich",
+  "top_revenue_huf": 45000
+}
+```
+
+A függvény ezen a ponton a JSON-ban átadott CSV-szöveget dolgozza fel, így még nem szükséges S3-hozzáférés. Nem kell virtuális gépet vagy webszervert fenntartani. A Python-függvény hívásakor az AWS biztosítja a futtatókörnyezetet.
+
+Ha a Lambda létrehozása nem engedélyezett, töltsd le a két fájlt ugyanabba a mappába egy Python 3 környezetben, és végezd el a helyi tesztet:
+
+```bash
+python3 -c "import json; from lambda_function import lambda_handler; print(lambda_handler(json.load(open('test-event.json', encoding='utf-8')), None))"
+```
+
+A helyi teszt csak a feldolgozó logikát ellenőrzi, nem AWS Lambda futtatást. Windows alatt szükség esetén a `python3` helyett a `python` vagy `py -3` parancsot használd.
+
+**Ellenőrzés:** az eredmény az A13-mal egyezik meg. Jegyezd fel, hogy felhőben vagy helyben teszteltél.
+
+## B06 – Lambda és az S3 összekapcsolása
+
+**Platform:** Lambda → saját függvény → Test.
+
+Az előző függvény az S3 objektumesemény formátumát is kezeli. Az oktató előzetesen ellenőrizze, hogy a Lambda execution role rendelkezik-e a fiktív bemeneti objektumra vonatkozó `s3:GetObject` jogosultsággal (valamint naplózáshoz a szükséges CloudWatch Logs engedélyekkel).
+
+Hozz létre egy új manuális teszteseményt, és az alábbi példában a bucket neve helyett a saját bucketed nevét add meg:
+
+```json
+{
+  "Records": [
+    {
+      "s3": {
+        "bucket": {"name": "SAJAT_BUCKET_NEV"},
+        "object": {"key": "sales.csv"}
+      }
+    }
+  ]
+}
+```
+
+A JSON csak imitálja az S3 esemény szerkezetét, de a függvény valós S3 API-hívással olvassa ki a meglévő objektumot. Nem adunk meg hozzáférési kulcsot; a Lambda az execution role jogosultságait használja.
+
+Az eredmény egy listában adja vissza a `sales.csv` kulcsát és a korábbi négy összesítő értéket. Ha AccessDenied hiba történik, ellenőrizd a függvény szerepkörét, a bucket nevét és key-t az oktatóval. Ne tedd publikussá a bucketet. Ha a szerepkör nem módosítható és hiányzik a szükséges engedély, maradj a B05 tesztnél.
+
+**Ellenőrzés:** a függvény valóban az S3-ban lévő CSV-t dolgozza fel, vagy dokumentáltad a labor jogosultsági korlátját.
+
+## B07 – Eseményvezérelt adatfeldolgozás
+
+**Platform:** Lambda és S3 konzol, CloudWatch Logs.
+
+Csak sikeres B06 és az oktató engedélye esetén.
+
+1. A saját függvénynél Add trigger → S3.
+2. Bucket: saját bucket ugyanabban a régióban. Event type: All object create events (vagy az egyszerű feltöltéshez szükséges ObjectCreated esemény).
+3. Prefix: `incoming/`; suffix: `.csv`. Ellenőrizd, hogy a konfiguráció kizárólag erre a saját bemeneti útvonalra vonatkozik. A függvény nem ír vissza objektumot az S3-ba, így nincs önmagát újraindító feltöltési ciklus.
+4. Ha a labor engedélyezi a trigger létrehozását, hozz létre `incoming/` mappát a saját bucketben, és töltsd fel oda újra a [sales.csv](../files/azure/sales.csv) fájlt.
+5. A Lambda Monitor lapján nézd meg az Invocations metrikát. A CloudWatch Logs-ban keresd a saját függvény naplócsoportját, és a legutóbbi log streamben a JSON-összesítést. Az aszinkron esemény kézbesítése és a napló megjelenése késhet; ismételt esemény is lehetséges.
+
+Ha a trigger konfigurációja tiltott, értelmezd a B06 tesztet, vagy az oktató mutassa be az esemény automatikus feldolgozását. A kézi teszt nem egyenértékű automatikus aktiválással.
+
+**Ellenőrzés:** az új CSV feltöltése után kézi Test gomb nélkül futott a függvény, és az összesítés megjelent a naplóban, ha a jogosultságok ezt lehetővé tették.
+
+[AWS dokumentáció: S3 események és Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
+
+## B08 – Architektúradöntés
+
+**Platform:** önálló feladat, nincs új erőforrás.
+
+A vállalkozásnak két igénye van: mindig elérhető weboldal, illetve értékesítési összesítés minden új CSV feltöltésekor.
+
+| Megoldás | Mikor indokolt? |
+|---|---|
+| EC2 | saját operációs rendszer és tartósan futó folyamat |
+| Docker EC2-n | hordozható, konténeres alkalmazás, saját VM üzemeltetésével |
+| Lambda + S3 | rövid, eseményvezérelt számítás, VM menedzselése nélkül |
+
+1. Melyik megoldással szolgálnád ki a weboldalt a gyakorlatban?
+2. Melyik megoldással készítenél automatikus jelentést új CSV érkezésekor?
+3. Milyen Azure szolgáltatásokból állna ugyanez a rendszer?
+4. Miért fontos a privát bucket, a korlátozott szerepkör és a költségfigyelés?
+
+**Ellenőrzés:** meg tudod indokolni a VM, konténer és eseményvezérelt függvény közötti választást.
+
+## Lezárás – költség és biztonság
+
+Ha létrehoztad a saját Lambda triggert, először távolítsd el a hozzá tartozó eseménykonfigurációt a saját bucketből / függvényből, majd töröld a saját, már nem szükséges Lambda-függvényt és – ha engedélyezett, és nincs rá szükség – a hozzá tartozó saját CloudWatch naplócsoportot. Az előkészített szerepkört ne töröld. A saját EC2 és S3 erőforrásokat az [A15](alapfeladatok.qmd#a15-költségek-és-lezárás) szerint rendezd; a bucket ürítésekor a létrehozott másolatokra is figyelj. Zárd le a munkamenetet a labor előírása szerint.
+
+[Academy laborok és alternatív útvonal →](academy-laborok.qmd)

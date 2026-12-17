@@ -25,8 +25,12 @@ website:
         - azure/kiegeszito-feladatok.qmd
     - id: aws
       title: Amazon Web Services
+      style: docked
       contents:
         - aws/index.qmd
+        - aws/alapfeladatok.qmd
+        - aws/kiegeszito-feladatok.qmd
+        - aws/academy-laborok.qmd
   page-footer:
     center: "Felhős rendszerek · Gyakorlati tananyag"
   search: true

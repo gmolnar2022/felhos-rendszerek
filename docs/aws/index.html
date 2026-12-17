@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Amazon Web Services – Felhős rendszerek</title>
+<title>Amazon Web Services – gyakorlat – Felhős rendszerek</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -70,6 +70,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -115,7 +118,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../aws/index.html">Amazon Web Services</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../aws/index.html">Amazon Web Services – gyakorlat</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -130,7 +133,25 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../aws/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Amazon Web Services</span></a>
+ <span class="menu-text">Amazon Web Services – gyakorlat</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/alapfeladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A – AWS alapfeladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/kiegeszito-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B – AWS kiegészítő feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AWS Academy laborútvonal</span></a>
   </div>
 </li>
     </ul>
@@ -138,15 +159,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tartalom</h2>
+   
+  <ul>
+  <li><a href="#a-gyakorlat-két-része" id="toc-a-gyakorlat-két-része" class="nav-link active" data-scroll-target="#a-gyakorlat-két-része">A gyakorlat két része</a></li>
+  <li><a href="#melyik-környezetben-dolgozunk" id="toc-melyik-környezetben-dolgozunk" class="nav-link" data-scroll-target="#melyik-környezetben-dolgozunk">Melyik környezetben dolgozunk?</a></li>
+  <li><a href="#letölthető-fájlok" id="toc-letölthető-fájlok" class="nav-link" data-scroll-target="#letölthető-fájlok">Letölthető fájlok</a></li>
+  <li><a href="#szolgáltatáspárok" id="toc-szolgáltatáspárok" class="nav-link" data-scroll-target="#szolgáltatáspárok">Szolgáltatáspárok</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Amazon Web Services</h1>
+<h1 class="title">Amazon Web Services – gyakorlat</h1>
 </div>
 
 
@@ -163,10 +193,153 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A második oktatási alkalom gyakorlati tananyaga később kerül ide. Az Azure-gyakorlat során megismert számítási, hálózati, tárolási és konténeres fogalmakra fogunk építeni.</p>
-<p><a href="../azure/index.html">Microsoft Azure gyakorlat</a></p>
+<div class="hero">
+<p>A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást is.</p>
+</div>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  U["Saját böngésző / SSH"] --&gt;|HTTP / SSH| SG["Security Group"]
+  subgraph V["Amazon VPC"]
+    subgraph P["Publikus subnet"]
+      SG --&gt; E["EC2 · Amazon Linux · web"]
+    end
+  end
+  S["Privát S3 bucket · sales.csv"] --&gt;|időkorlátos URL| E
+  E --&gt; M["CloudWatch · CPU"]
+  S -.-&gt;|opcionális esemény| L["Lambda · jelentés"]
+  L -.-&gt; M2["CloudWatch Logs"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<section id="a-gyakorlat-két-része" class="level2">
+<h2 class="anchored" data-anchor-id="a-gyakorlat-két-része">A gyakorlat két része</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>A – <a href="../aws/alapfeladatok.html">Alapfeladatok</a></th>
+<th>B – <a href="../aws/kiegeszito-feladatok.html">Kiegészítő feladatok</a></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS Academy labor, konzol, IAM</td>
+<td>AWS CloudShell és CLI</td>
+</tr>
+<tr class="even">
+<td>VPC, subnet, útvonal, Security Group</td>
+<td>S3 parancssorból, Python SDK</td>
+</tr>
+<tr class="odd">
+<td>EC2, Amazon Linux, SSH, Apache</td>
+<td>Lambda és JSON tesztesemény</td>
+</tr>
+<tr class="even">
+<td>S3, presigned URL, üzleti adatok</td>
+<td>CSV automatikus feldolgozása, S3 esemény</td>
+</tr>
+<tr class="odd">
+<td>CloudWatch, költségkezelés</td>
+<td>Felhőarchitektúra: EC2 vagy serverless?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Becsült aktív munka:</strong> A blokk 115–140 perc, B blokk 70–90 perc. A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B blokk gyorsabban haladóknak, illetve önálló gyakorlásra szolgál.</p>
+</section>
+<section id="melyik-környezetben-dolgozunk" class="level2">
+<h2 class="anchored" data-anchor-id="melyik-környezetben-dolgozunk">Melyik környezetben dolgozunk?</h2>
+<p>Az oktató jelöli ki a rendelkezésre álló AWS Academy környezetet. Az összefüggő Cloud Business feladatokat egyetlen, saját erőforrások létrehozását engedélyező Learner Lab vagy kijelölt sandbox munkamenetben végezzük. Az irányított Cloud Foundations és Cloud Developing laborok külön környezetben is futhatnak: az ott kapott erőforrásokat ne tekintsd a saját projekt részeinek.</p>
+<p>Ha csak irányított laborok állnak rendelkezésre, az <a href="../aws/academy-laborok.html">AWS Academy laborútvonal</a> alapján dolgozz; az oktató megjelöli a kihagyott vagy bemutatóként elvégzett feladatokat. Ne nyiss személyes, fizetős AWS-fiókot a gyakorlat kedvéért.</p>
+</section>
+<section id="letölthető-fájlok" class="level2">
+<h2 class="anchored" data-anchor-id="letölthető-fájlok">Letölthető fájlok</h2>
+<p>Az Azure-gyakorlat eredeti, fiktív adatait használjuk újra.</p>
+<ul>
+<li><a href="../files/azure/sales.csv">Értékesítési adatok (sales.csv)</a></li>
+<li><a href="../files/azure/cloud-business.zip">Cloud Business weboldal (ZIP)</a></li>
+<li><a href="../files/azure/report.sh">Üzleti jelentés (report.sh)</a></li>
+<li><a href="../files/aws/lambda_function.py">Lambda-függvény forráskódja</a></li>
+<li><a href="../files/aws/test-event.json">Lambda tesztesemény (JSON)</a></li>
+</ul>
+</section>
+<section id="szolgáltatáspárok" class="level2">
+<h2 class="anchored" data-anchor-id="szolgáltatáspárok">Szolgáltatáspárok</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feladat</th>
+<th>Azure</th>
+<th>AWS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hozzáférés</td>
+<td>Entra ID + Azure RBAC</td>
+<td>IAM, átmeneti szerepkör</td>
+</tr>
+<tr class="even">
+<td>Erőforrások csoportosítása</td>
+<td>Resource Group</td>
+<td>Tags, Resource Groups (nem egyenértékű életciklus)</td>
+</tr>
+<tr class="odd">
+<td>Virtuális gép</td>
+<td>Virtual Machine</td>
+<td>EC2 instance</td>
+</tr>
+<tr class="even">
+<td>Lemez</td>
+<td>Managed Disk</td>
+<td>EBS</td>
+</tr>
+<tr class="odd">
+<td>Hálózat</td>
+<td>VNet</td>
+<td>VPC</td>
+</tr>
+<tr class="even">
+<td>Forgalomszűrés</td>
+<td>NSG</td>
+<td>Security Group; subnet szinten külön Network ACL</td>
+</tr>
+<tr class="odd">
+<td>Objektumtárolás</td>
+<td>Blob Storage</td>
+<td>S3</td>
+</tr>
+<tr class="even">
+<td>Időkorlátos megosztás</td>
+<td>SAS</td>
+<td>Presigned URL</td>
+</tr>
+<tr class="odd">
+<td>Monitorozás</td>
+<td>Azure Monitor</td>
+<td>CloudWatch</td>
+</tr>
+<tr class="even">
+<td>Eseményvezérelt kód</td>
+<td>Azure Functions</td>
+<td>Lambda</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../aws/alapfeladatok.html">Alapfeladatok indítása →</a></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

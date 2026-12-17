@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>B – AWS kiegészítő feladatok – Felhős rendszerek</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d47e37883564f85ed5f297e45bf30d6e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Felhős rendszerek</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Kezdőlap</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../azure/index.html"> 
+<span class="menu-text">Microsoft Azure</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../aws/index.html" aria-current="page"> 
+<span class="menu-text">Amazon Web Services</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../aws/kiegeszito-feladatok.html">B – AWS kiegészítő feladatok</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amazon Web Services – gyakorlat</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/alapfeladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A – AWS alapfeladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/kiegeszito-feladatok.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">B – AWS kiegészítő feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AWS Academy laborútvonal</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tartalom</h2>
+   
+  <ul>
+  <li><a href="#b01-aws-cloudshell-és-a-bejelentkezett-identitás" id="toc-b01-aws-cloudshell-és-a-bejelentkezett-identitás" class="nav-link active" data-scroll-target="#b01-aws-cloudshell-és-a-bejelentkezett-identitás">B01 – AWS CloudShell és a bejelentkezett identitás</a></li>
+  <li><a href="#b02-ec2-erőforrások-lekérdezése" id="toc-b02-ec2-erőforrások-lekérdezése" class="nav-link" data-scroll-target="#b02-ec2-erőforrások-lekérdezése">B02 – EC2 erőforrások lekérdezése</a></li>
+  <li><a href="#b03-s3-műveletek-cli-vel" id="toc-b03-s3-műveletek-cli-vel" class="nav-link" data-scroll-target="#b03-s3-műveletek-cli-vel">B03 – S3 műveletek CLI-vel</a></li>
+  <li><a href="#b04-s3-kezelése-python-sdk-val" id="toc-b04-s3-kezelése-python-sdk-val" class="nav-link" data-scroll-target="#b04-s3-kezelése-python-sdk-val">B04 – S3 kezelése Python SDK-val</a></li>
+  <li><a href="#b05-lambda-üzleti-számítás-szerver-nélkül" id="toc-b05-lambda-üzleti-számítás-szerver-nélkül" class="nav-link" data-scroll-target="#b05-lambda-üzleti-számítás-szerver-nélkül">B05 – Lambda: üzleti számítás szerver nélkül</a></li>
+  <li><a href="#b06-lambda-és-az-s3-összekapcsolása" id="toc-b06-lambda-és-az-s3-összekapcsolása" class="nav-link" data-scroll-target="#b06-lambda-és-az-s3-összekapcsolása">B06 – Lambda és az S3 összekapcsolása</a></li>
+  <li><a href="#b07-eseményvezérelt-adatfeldolgozás" id="toc-b07-eseményvezérelt-adatfeldolgozás" class="nav-link" data-scroll-target="#b07-eseményvezérelt-adatfeldolgozás">B07 – Eseményvezérelt adatfeldolgozás</a></li>
+  <li><a href="#b08-architektúradöntés" id="toc-b08-architektúradöntés" class="nav-link" data-scroll-target="#b08-architektúradöntés">B08 – Architektúradöntés</a></li>
+  <li><a href="#lezárás-költség-és-biztonság" id="toc-lezárás-költség-és-biztonság" class="nav-link" data-scroll-target="#lezárás-költség-és-biztonság">Lezárás – költség és biztonság</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">B – AWS kiegészítő feladatok</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hero">
+<p><strong>Cél:</strong> az AWS szolgáltatások kezelése parancssorból és Pythonból, majd egyszerű eseményvezérelt üzleti jelentés elkészítése. A programkód előre adott: a cél a működés értelmezése, nem önálló programozás.</p>
+</div>
+<p>A B01–B04 feladat az A blokk saját erőforrásait használja. Az A blokk után ne töröld a bucketet, ha itt folytatod. Az EC2-t leállíthatod, ha már nincs rá szükség. A B05–B07 külön Cloud Developing laborban is elvégezhető, de ott az oktató által előkészített saját adatokat és szerepkört kell használni; a másik labor bucketjét nem feltételezzük elérhetőnek.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A CloudShell és az SDK nem ad többletjogosultságot a konzolhoz képest. Ha a labor az adott szolgáltatást vagy parancsot nem engedélyezi, használd az irányított Academy labor megfelelő részét vagy az offline tesztet. Ne hozz létre hosszú életű Access Key-t, ne másolj ideiglenes hitelesítő adatokat forráskódba.</p>
+</div>
+</div>
+<section id="b01-aws-cloudshell-és-a-bejelentkezett-identitás" class="level2">
+<h2 class="anchored" data-anchor-id="b01-aws-cloudshell-és-a-bejelentkezett-identitás">B01 – AWS CloudShell és a bejelentkezett identitás</h2>
+<p><strong>Platform:</strong> AWS Console → CloudShell, Bash.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> sts get-caller-identity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> configure get region</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A CloudShell a konzolos sessionből származó hitelesítést használja, amennyiben a labor engedélyezi. A hívások a jelenlegi szerepkör jogosultságai szerint futnak. A regiónak megfelelően állíts be egy helyi változót: az alábbi példa csak akkor helyes, ha a labor régiója <code>us-east-1</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">REGION</span><span class="op">=</span>us-east-1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Ellenőrzés:</strong> tudod, hogy melyik AWS-fiókban és milyen szerepkörrel használod a parancssort. A hitelesítő adatokat nem kell lekérdezni vagy kimásolni.</p>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/using-aws-with-cloudshell.html">AWS dokumentáció: IAM és CloudShell</a></p>
+</section>
+<section id="b02-ec2-erőforrások-lekérdezése" class="level2">
+<h2 class="anchored" data-anchor-id="b02-ec2-erőforrások-lekérdezése">B02 – EC2 erőforrások lekérdezése</h2>
+<p><strong>Platform:</strong> CloudShell Bash.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-instances <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--query</span> <span class="st">'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PrivateIpAddress]'</span> <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Keresd meg a saját EC2 példányod azonosítóját. A helyőrzőbe illeszd be a konzolból kimásolt saját ID-t:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">INSTANCE_ID</span><span class="op">=</span>i-HELYETTESITSD</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> ec2 describe-instance-status <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--instance-ids</span> <span class="st">"</span><span class="va">$INSTANCE_ID</span><span class="st">"</span> <span class="at">--include-all-instances</span> <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hasonlítsd össze a konzolos állapotot az eredménnyel. A Running állapot és az instance/system status checks két külön fogalom. Ha a saját példányt már törölted, a megelőző lépés listáját értelmezd; ne válassz más laborerőforrást.</p>
+<p><strong>Ellenőrzés:</strong> ugyanazt a példányt és állapotot látod a parancssorban és a konzolon.</p>
+</section>
+<section id="b03-s3-műveletek-cli-vel" class="level2">
+<h2 class="anchored" data-anchor-id="b03-s3-műveletek-cli-vel">B03 – S3 műveletek CLI-vel</h2>
+<p><strong>Platform:</strong> CloudShell Bash.</p>
+<p>Cseréld a bucket helyőrzőt a saját bucket pontos nevére.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">BUCKET</span><span class="op">=</span>SAJAT_BUCKET_NEV</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 ls <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/"</span> <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/cloud-business</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/cloud-business</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 cp <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/sales.csv"</span> sales.csv <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sales.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Az <code>aws s3 cp</code> az aktuális IAM szerepkörrel hívja az S3 API-t, ezért nem kell presigned URL vagy statikus hozzáférési kulcs. Másold az eredeti fájlt egy másik key alá, majd listázd a saját bucketedet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 cp sales.csv <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/cli/sales-copy.csv"</span> <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 ls <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/"</span> <span class="at">--recursive</span> <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Ellenőrzés:</strong> a <code>sales.csv</code> és a <code>cli/sales-copy.csv</code> két külön objektum ugyanabban a privát bucketben. A Block Public Access változatlan.</p>
+</section>
+<section id="b04-s3-kezelése-python-sdk-val" class="level2">
+<h2 class="anchored" data-anchor-id="b04-s3-kezelése-python-sdk-val">B04 – S3 kezelése Python SDK-val</h2>
+<p><strong>Platform:</strong> CloudShell Bash.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"import boto3; print(boto3.__version__)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ha a Python SDK elérhető, futtasd a következő kódot egyben. A Python az előző feladat változóiból kapja a régiót és bucketnevet. Ha a <code>boto3</code> nem elérhető, használd az oktató által megadott Cloud Developing fejlesztői környezetet vagy elemezd a kódot.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BUCKET</span> <span class="va">REGION</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;'PY'</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="st">import os</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="st">import boto3</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="st">s3 = boto3.client("s3", region_name=os.environ["REGION"])</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="st">response = s3.get_object(Bucket=os.environ["BUCKET"], Key="sales.csv")</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="st">try:</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="st">    text = response["Body"].read().decode("utf-8-sig")</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="st">finally:</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="st">    response["Body"].close()</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="st">print(text)</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A SDK mögötti API ugyanazokat az AWS-szolgáltatásokat éri el, mint a CLI. Itt a válasz közvetlenül egy Python-programba kerül, amely fel is dolgozhatná.</p>
+<p><strong>Ellenőrzés:</strong> a CSV tartalma megjelenik az SDK hívás eredményeként, külön letöltési link nélkül.</p>
+</section>
+<section id="b05-lambda-üzleti-számítás-szerver-nélkül" class="level2">
+<h2 class="anchored" data-anchor-id="b05-lambda-üzleti-számítás-szerver-nélkül">B05 – Lambda: üzleti számítás szerver nélkül</h2>
+<p><strong>Platform:</strong> AWS Console → Lambda, ugyanabban az engedélyezett régióban.</p>
+<ol type="1">
+<li>Create function → Author from scratch vagy ennek megfelelő lehetőség.</li>
+<li>Név: <code>cloud-business-report</code>, runtime: támogatott Python 3 (például Python 3.12), architektúra: x86-64.</li>
+<li>Execution role: az oktató által előzetesen kijelölt, Lambda futtatására engedélyezett meglévő szerepkör. Ha a labor saját szerepkört ad (például LabRole), csak akkor válaszd, ha a labor útmutatója ezt előírja. Ne hozz létre vagy bővíts szerepkört a jogosultsági korlátozások megkerülésére.</li>
+<li>A Code részen a <code>lambda_function.py</code> tartalmát cseréld le a <a href="../files/aws/lambda_function.py">letölthető forráskódra</a>. A handler beállítása legyen <code>lambda_function.lambda_handler</code>. Deploy.</li>
+<li>Test → Create new test event. Név: <code>sales-test</code>. Másold a <a href="../files/aws/test-event.json">teszt JSON</a> tartalmát a tesztmezőbe, majd futtasd.</li>
+</ol>
+<p>Elvárt válasz:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"total_quantity"</span><span class="fu">:</span> <span class="dv">325</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"total_revenue_huf"</span><span class="fu">:</span> <span class="dv">122000</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"top_product"</span><span class="fu">:</span> <span class="st">"Sandwich"</span><span class="fu">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"top_revenue_huf"</span><span class="fu">:</span> <span class="dv">45000</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A függvény ezen a ponton a JSON-ban átadott CSV-szöveget dolgozza fel, így még nem szükséges S3-hozzáférés. Nem kell virtuális gépet vagy webszervert fenntartani. A Python-függvény hívásakor az AWS biztosítja a futtatókörnyezetet.</p>
+<p>Ha a Lambda létrehozása nem engedélyezett, töltsd le a két fájlt ugyanabba a mappába egy Python 3 környezetben, és végezd el a helyi tesztet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"import json; from lambda_function import lambda_handler; print(lambda_handler(json.load(open('test-event.json', encoding='utf-8')), None))"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A helyi teszt csak a feldolgozó logikát ellenőrzi, nem AWS Lambda futtatást. Windows alatt szükség esetén a <code>python3</code> helyett a <code>python</code> vagy <code>py -3</code> parancsot használd.</p>
+<p><strong>Ellenőrzés:</strong> az eredmény az A13-mal egyezik meg. Jegyezd fel, hogy felhőben vagy helyben teszteltél.</p>
+</section>
+<section id="b06-lambda-és-az-s3-összekapcsolása" class="level2">
+<h2 class="anchored" data-anchor-id="b06-lambda-és-az-s3-összekapcsolása">B06 – Lambda és az S3 összekapcsolása</h2>
+<p><strong>Platform:</strong> Lambda → saját függvény → Test.</p>
+<p>Az előző függvény az S3 objektumesemény formátumát is kezeli. Az oktató előzetesen ellenőrizze, hogy a Lambda execution role rendelkezik-e a fiktív bemeneti objektumra vonatkozó <code>s3:GetObject</code> jogosultsággal (valamint naplózáshoz a szükséges CloudWatch Logs engedélyekkel).</p>
+<p>Hozz létre egy új manuális teszteseményt, és az alábbi példában a bucket neve helyett a saját bucketed nevét add meg:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"Records"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"s3"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"bucket"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"SAJAT_BUCKET_NEV"</span><span class="fu">},</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"object"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"key"</span><span class="fu">:</span> <span class="st">"sales.csv"</span><span class="fu">}</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A JSON csak imitálja az S3 esemény szerkezetét, de a függvény valós S3 API-hívással olvassa ki a meglévő objektumot. Nem adunk meg hozzáférési kulcsot; a Lambda az execution role jogosultságait használja.</p>
+<p>Az eredmény egy listában adja vissza a <code>sales.csv</code> kulcsát és a korábbi négy összesítő értéket. Ha AccessDenied hiba történik, ellenőrizd a függvény szerepkörét, a bucket nevét és key-t az oktatóval. Ne tedd publikussá a bucketet. Ha a szerepkör nem módosítható és hiányzik a szükséges engedély, maradj a B05 tesztnél.</p>
+<p><strong>Ellenőrzés:</strong> a függvény valóban az S3-ban lévő CSV-t dolgozza fel, vagy dokumentáltad a labor jogosultsági korlátját.</p>
+</section>
+<section id="b07-eseményvezérelt-adatfeldolgozás" class="level2">
+<h2 class="anchored" data-anchor-id="b07-eseményvezérelt-adatfeldolgozás">B07 – Eseményvezérelt adatfeldolgozás</h2>
+<p><strong>Platform:</strong> Lambda és S3 konzol, CloudWatch Logs.</p>
+<p>Csak sikeres B06 és az oktató engedélye esetén.</p>
+<ol type="1">
+<li>A saját függvénynél Add trigger → S3.</li>
+<li>Bucket: saját bucket ugyanabban a régióban. Event type: All object create events (vagy az egyszerű feltöltéshez szükséges ObjectCreated esemény).</li>
+<li>Prefix: <code>incoming/</code>; suffix: <code>.csv</code>. Ellenőrizd, hogy a konfiguráció kizárólag erre a saját bemeneti útvonalra vonatkozik. A függvény nem ír vissza objektumot az S3-ba, így nincs önmagát újraindító feltöltési ciklus.</li>
+<li>Ha a labor engedélyezi a trigger létrehozását, hozz létre <code>incoming/</code> mappát a saját bucketben, és töltsd fel oda újra a <a href="../files/azure/sales.csv">sales.csv</a> fájlt.</li>
+<li>A Lambda Monitor lapján nézd meg az Invocations metrikát. A CloudWatch Logs-ban keresd a saját függvény naplócsoportját, és a legutóbbi log streamben a JSON-összesítést. Az aszinkron esemény kézbesítése és a napló megjelenése késhet; ismételt esemény is lehetséges.</li>
+</ol>
+<p>Ha a trigger konfigurációja tiltott, értelmezd a B06 tesztet, vagy az oktató mutassa be az esemény automatikus feldolgozását. A kézi teszt nem egyenértékű automatikus aktiválással.</p>
+<p><strong>Ellenőrzés:</strong> az új CSV feltöltése után kézi Test gomb nélkül futott a függvény, és az összesítés megjelent a naplóban, ha a jogosultságok ezt lehetővé tették.</p>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html">AWS dokumentáció: S3 események és Lambda</a></p>
+</section>
+<section id="b08-architektúradöntés" class="level2">
+<h2 class="anchored" data-anchor-id="b08-architektúradöntés">B08 – Architektúradöntés</h2>
+<p><strong>Platform:</strong> önálló feladat, nincs új erőforrás.</p>
+<p>A vállalkozásnak két igénye van: mindig elérhető weboldal, illetve értékesítési összesítés minden új CSV feltöltésekor.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Megoldás</th>
+<th>Mikor indokolt?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EC2</td>
+<td>saját operációs rendszer és tartósan futó folyamat</td>
+</tr>
+<tr class="even">
+<td>Docker EC2-n</td>
+<td>hordozható, konténeres alkalmazás, saját VM üzemeltetésével</td>
+</tr>
+<tr class="odd">
+<td>Lambda + S3</td>
+<td>rövid, eseményvezérelt számítás, VM menedzselése nélkül</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Melyik megoldással szolgálnád ki a weboldalt a gyakorlatban?</li>
+<li>Melyik megoldással készítenél automatikus jelentést új CSV érkezésekor?</li>
+<li>Milyen Azure szolgáltatásokból állna ugyanez a rendszer?</li>
+<li>Miért fontos a privát bucket, a korlátozott szerepkör és a költségfigyelés?</li>
+</ol>
+<p><strong>Ellenőrzés:</strong> meg tudod indokolni a VM, konténer és eseményvezérelt függvény közötti választást.</p>
+</section>
+<section id="lezárás-költség-és-biztonság" class="level2">
+<h2 class="anchored" data-anchor-id="lezárás-költség-és-biztonság">Lezárás – költség és biztonság</h2>
+<p>Ha létrehoztad a saját Lambda triggert, először távolítsd el a hozzá tartozó eseménykonfigurációt a saját bucketből / függvényből, majd töröld a saját, már nem szükséges Lambda-függvényt és – ha engedélyezett, és nincs rá szükség – a hozzá tartozó saját CloudWatch naplócsoportot. Az előkészített szerepkört ne töröld. A saját EC2 és S3 erőforrásokat az <a href="../aws/alapfeladatok.html#a15-költségek-és-lezárás">A15</a> szerint rendezd; a bucket ürítésekor a létrehozott másolatokra is figyelj. Zárd le a munkamenetet a labor előírása szerint.</p>
+<p><a href="../aws/academy-laborok.html">Academy laborok és alternatív útvonal →</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Felhős rendszerek · Gyakorlati tananyag</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,309 @@
+---
+title: "A – AWS alapfeladatok"
+sidebar: aws
+---
+
+::: {.hero}
+**Cél:** AWS Academy környezetben ugyanannak az üzleti rendszernek a felépítése, amelyet az Azure-gyakorlaton már megismertél. Az A blokkhoz nincs szükség programozási előképzettségre.
+:::
+
+::: {.callout-important}
+A feladatok saját erőforrások létrehozását engedélyező laborban értendők. Mindig tartsd be az adott Academy labor utasításait. Ha a létrehozás jogosultsági hibát ad, ne módosíts IAM-szabályzatokat, ne próbálkozz másik fiókkal vagy régióval önállóan. Használd az oktató által kijelölt irányított laborutat. Privát kulcsot, ideiglenes AWS-hitelesítő adatot és presigned URL-t ne küldj be.
+:::
+
+## A01 – Belépés az AWS Academy laborba
+
+**Platform:** AWS Academy, böngésző.
+
+1. Nyisd meg az oktató által megosztott AWS Academy kurzust, majd a kijelölt Learner Labot (vagy az oktató által megadott másik labort).
+2. Indítsd el a munkamenetet a labor Start Lab vagy ennek megfelelő gombjával. Várd meg a használatra kész állapotot.
+3. A labor felületéről nyisd meg az AWS Management Console-t. Jegyezd fel, mennyi idő maradt a munkamenetből, és ha látható, az oktatási keret állapotát.
+4. Ellenőrizd az oktató által engedélyezett régiót (például US East / N. Virginia, `us-east-1`, csak ha a labor engedi).
+
+**Ellenőrzés:** a konzol megnyílik és tudod, melyik laborban, régióban, melyik időkeretben dolgozol. Ez nem azonos a személyes AWS Free Tier ajánlattal.
+
+## A02 – AWS Console és IAM
+
+**Platform:** AWS Management Console.
+
+Keresd meg az EC2, VPC, S3, IAM és CloudWatch szolgáltatást. A konzol jobb felső részén ellenőrizd a belépett szerepkört. Az IAM-ban, ha jogosult vagy, nézz meg egy meglévő szerepkört és annak funkcióját; ne hozz létre új felhasználót vagy hosszú életű Access Key-t.
+
+| Fogalom | Jelentés |
+|---|---|
+| Account | számlázási és adminisztrációs keret |
+| Region | földrajzi terület |
+| Availability Zone | egy régión belüli elkülönített infrastruktúra |
+| IAM role | adott jogosultságokkal felruházható szerepkör |
+| Tag | kulcs–érték címke, például `Project=CloudBusiness` |
+
+**Ellenőrzés:** magyarázd meg az Account, Region és IAM role különbségét. Miért nem azonos a konzolba való belépés egy EC2 Linux-felhasználóval?
+
+## A03 – VPC és publikus alhálózat
+
+**Platform:** AWS Console → VPC.
+
+A VPC a virtuális hálózat. A subnet AWS-ben egyetlen Availability Zone-hoz tartozik.
+
+1. A Your VPCs és Subnets listában azonosítsd az oktató által engedélyezett hálózatot és publikus subnetet. Jegyezd fel a VPC ID-t, subnet ID-t, CIDR-t és AZ-t.
+2. A kiválasztott subnethez társított Route table Routes lapján keresd a VPC helyi útvonalát (local) és a `0.0.0.0/0` → Internet Gateway (`igw-...`) útvonalat.
+3. Ellenőrizd, hogy az Internet Gateway a VPC-hez kapcsolódik-e. Az EC2 indításakor külön ellenőrizni fogjuk a publikus IPv4-hozzárendelést.
+
+Ha az oktató új hálózat létrehozását kéri, és a labor engedi, a VPC → Create VPC → VPC and more varázslóban válassz egyetlen publikus subnetet, egy AZ-t, NAT Gateway nélkül, VPC endpoints nélkül. Példa: VPC `10.20.0.0/16`, publikus subnet `10.20.1.0/24`. Ha ilyen létrehozás nem engedélyezett, használd a kijelölt meglévő hálózatot. Ne módosíts előkészített hálózatokat saját döntésből.
+
+**Ellenőrzés:** azonosítottál egy publikus subnetet és meg tudod indokolni, miért kell útvonal, publikus IP és biztonsági szabály is az internetes eléréshez.
+
+## A04 – Security Group
+
+**Platform:** EC2 → Security Groups → Create security group.
+
+| Beállítás | Érték |
+|---|---|
+| Name | `cloud-business-sg` (ha szükséges, egyedi név) |
+| VPC | az A03-ban azonosított VPC |
+| SSH | TCP 22, My IP vagy saját publikus IPv4 /32 |
+| HTTP | TCP 80, My IP vagy saját publikus IPv4 /32 |
+| Outbound rules | labor alapértelmezése |
+
+A Security Group állapottartó, és csak engedélyező szabályai vannak; nem pontos megfelelője az Azure NSG-nek. A Network ACL külön, subnet szintű szűrő. Az SSH-t soha ne nyisd meg az egész internet felé. Ha az oktató más kapcsolódási módot ír elő, az ahhoz tartozó szabályokat használd.
+
+**Ellenőrzés:** a Security Group a jó VPC-ben van, saját klienscímedről engedélyezi a két szükséges portot.
+
+## A05 – EC2 Linux instance létrehozása
+
+**Platform:** EC2 → Instances → Launch instances.
+
+| Beállítás | Javasolt érték, ha a labor engedi |
+|---|---|
+| Name | `cloud-business-ec2` |
+| AMI | Amazon Linux 2023, 64-bit x86 |
+| Instance type | `t3.micro` vagy a labor által engedélyezett kis méret |
+| Key pair | saját RSA `.pem` kulcspár vagy az Academy előírt kulcsa |
+| VPC / Subnet | A03 saját vagy kijelölt publikus subnet |
+| Auto-assign public IP | Enable (közvetlen SSH/HTTP esetén) |
+| Security group | A04 Security Group |
+| Storage | egy kis, alapértelmezett EBS root volume, például 8 GiB gp3 |
+| Detailed monitoring | kikapcsolva |
+| Number of instances | 1 |
+
+A kulcspár létrehozásakor a privát kulcsot őrizd saját gépeden, ne küldd el másnak. Ha a labor saját kulcsfájlt ad, a labor útmutatója alapján használd. A root volume-nál ellenőrizd a Delete on termination beállítást. Ne hozz létre felesleges Elastic IP-t vagy további lemezeket.
+
+Launch instance → várd meg a Running állapotot és a status checks sikeres teljesülését. Az Instance summary felületén keresd a Public IPv4 address és a Private IPv4 addresses értékét.
+
+::: {.callout-warning}
+`UnauthorizedOperation`, `AccessDenied` vagy explicit deny esetén a labor szabályzata korlátozhatja például az EC2 indítást, a subnetet, az AMI-t vagy a géptípust. Az oktatóval ellenőrizd a labor saját követelményeit. Ha nem engedélyezett, végezd az [Academy laborútvonal](academy-laborok.qmd) megfelelő feladatát vagy az oktatói bemutatót. Ne kerüld meg a korlátozást.
+:::
+
+**Ellenőrzés:** Running, saját EC2 instance ID, megfelelő hálózat és IP-cím.
+
+## A06 – SSH-kapcsolat
+
+**Platform:** EC2 → Connect → SSH client, saját számítógép PowerShell.
+
+A konzol mutatja a választott AMI-hoz tartozó felhasználónevet és csatlakozási parancsot. Amazon Linux esetén jellemzően `ec2-user`.
+
+```powershell
+$key = "$env:USERPROFILE\Downloads\SAJAT_KULCS.pem"
+$ip = "SAJAT_EC2_PUBLIC_IP"
+Test-NetConnection $ip -Port 22
+ssh -i "$key" ec2-user@$ip
+```
+
+A helyőrzőket cseréld a saját értékeidre. Az első kapcsolatnál ellenőrizd a gépazonosságot az oktató útmutatása szerint. Ha az SSH túl széles kulcsfájl-jogosultságot jelez, a saját kulcsfájl hozzáférését korlátozd magadra az operációs rendszer eszközeivel. Ne másold fel a privát kulcsot az EC2-re.
+
+| Hiba | Első ellenőrzés |
+|---|---|
+| Timeout | Running, publikus IP, route table, Security Group, hálózati ACL |
+| Permission denied (publickey) | megfelelő felhasználó és kulcs, a hozzá tartozó key pair |
+| Unprotected private key file | privát kulcs helyi fájljogosultságai |
+
+Ha a labor kizárólag böngészős EC2 Instance Connect vagy Session Manager elérést támogat, használd a labor utasításait; az A09 fájlátvitelhez az oktató alternatív módot adhat.
+
+**Ellenőrzés:** az EC2 Linux parancssorát látod.
+
+## A07 – Linux alapinformációk
+
+**Platform:** EC2 SSH-terminál (Bash).
+
+```bash
+whoami
+hostname
+cat /etc/os-release
+uname -m
+nproc
+free -h
+df -h
+uptime
+hostname -I
+```
+
+A konzol adataival vesd össze a processzorok számát, memóriát, a privát IP-t és az operációs rendszert. A pontos érték az AMI és a géptípus választásától függ. Az EC2 publikus IP nem feltétlenül szerepel a gép hálózati interfészén.
+
+**Ellenőrzés:** azonosítottad az Amazon Linux rendszert és a VM legfontosabb paramétereit.
+
+## A08 – Apache webszerver
+
+**Platform:** Amazon Linux 2023 Bash, majd saját böngésző.
+
+```bash
+sudo dnf install -y httpd
+sudo systemctl enable --now httpd
+echo "<h1>Cloud Business - AWS</h1>" | sudo tee /var/www/html/index.html >/dev/null
+systemctl is-active httpd
+curl -I http://localhost
+```
+
+Az Azure-gyakorlat Nginx webszervere helyett most Apache HTTP Servert használunk. Helyben HTTP 200 válasz várható. Nyisd meg a `http://SAJAT_EC2_PUBLIC_IP` címet. Ha helyben működik, de távolról nem, ellenőrizd az A03–A04 beállításokat. Ez fiktív adatokat tartalmazó HTTP-oktatási példa; éles szolgáltatásnál HTTPS szükséges.
+
+**Ellenőrzés:** a webszerver aktív és elérhető a böngészőből.
+
+## A09 – Cloud Business weboldal
+
+**Platform:** helyi PowerShell és EC2 Bash.
+
+Töltsd le az előző alkalommal használt [HTML-weboldalt](../files/azure/cloud-business.zip), és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az `index.html` fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.
+
+```powershell
+$key = "$env:USERPROFILE\Downloads\SAJAT_KULCS.pem"
+$ip = "SAJAT_EC2_PUBLIC_IP"
+scp -i "$key" "$env:USERPROFILE\Downloads\index.html" "ec2-user@${ip}:/tmp/cloud-business.html"
+```
+
+EC2 Bash:
+
+```bash
+sudo install -m 644 /tmp/cloud-business.html /var/www/html/index.html
+curl -I http://localhost
+```
+
+Frissítsd a publikus IP-címet a böngészőben. Ha a labor nem támogatja az SCP-t, a forrás HTML-jét az oktató által jóváhagyott fájlátvitellel vagy terminálos szövegszerkesztővel másold a gépre.
+
+**Ellenőrzés:** ugyanaz a Cloud Business weboldal jelenik meg, mint Azure-ban; az EC2 biztosítja a számítási környezetet.
+
+## A10 – Amazon S3 bucket
+
+**Platform:** S3 → Create bucket.
+
+| Beállítás | Érték |
+|---|---|
+| Bucket type | General purpose |
+| Region | EC2 régiója |
+| Bucket name | `cloud-business-` + saját véletlenszerű, egyedi kisbetűs/számos azonosító |
+| Object Ownership | Bucket owner enforced, ACLs disabled |
+| Block Public Access | minden tiltás maradjon bekapcsolva |
+| Versioning | Disabled (ehhez az egyszerű gyakorlathoz) |
+| Default encryption | alapértelmezett SSE-S3 |
+| Object Lock | kikapcsolva |
+
+A bucket neve globálisan egyedi az adott AWS-partíción belül. A bucket nem ugyanaz, mint egy Azure Storage Account: az S3-ban közvetlenül bucketekben tároljuk az objektumokat.
+
+**Ellenőrzés:** a saját bucket megnyitható, és a Block Public Access aktív.
+
+## A11 – Privát objektum feltöltése
+
+**Platform:** S3 konzol.
+
+1. Töltsd le a [sales.csv](../files/azure/sales.csv) fájlt.
+2. Saját bucket → Objects → Upload → Add files → válaszd ki a CSV-t → Upload.
+3. Kattints a fájl nevére, vizsgáld meg az Object URL-t, méretet és key-t.
+4. Próbáld ki a konzol Download funkcióját. Ezután a normál Object URL-t nyisd meg inkognitóablakban, bejelentkezés nélkül.
+
+**Ellenőrzés:** a konzolból letölthető, a normál URL névtelenül nem érhető el. Az S3 key ebben a példában `sales.csv`. Ne kapcsold ki a nyilvános hozzáférés tiltását, ha hibát kapsz.
+
+## A12 – Időkorlátos megosztás (presigned URL)
+
+**Platform:** S3 konzol, böngésző.
+
+A presigned URL az Azure SAS URL-hez hasonlóan lejáró hozzáférést biztosít egy művelethez.
+
+1. A saját bucket Objects listájában jelöld ki a `sales.csv` objektumot.
+2. Object actions → Share with a presigned URL.
+3. Érvényesség: 1 óra (a labor ideiglenes hitelesítő adatainak lejárata ezt rövidítheti).
+4. Generáld a linket, és nyisd meg inkognitóablakban. A CSV letölthető anélkül, hogy a bucket nyilvánossá válna.
+
+A link birtokosa annak lejártáig hozzáférhet az objektumhoz, így ne küldd be és ne jelenítsd meg képernyőképen.
+
+**Ellenőrzés:** normál Object URL-lel nincs hozzáférés, érvényes presigned URL-lel van.
+
+[AWS dokumentáció: presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+
+## A13 – Értékesítési adatok feldolgozása
+
+**Platform:** EC2 Bash.
+
+```bash
+mkdir -p ~/business-data
+cd ~/business-data
+```
+
+A következő sort külön futtasd, majd illeszd be a linket és nyomj Entert.
+
+```bash
+read -rs -p "S3 presigned URL: " S3_URL
+```
+
+Utána futtasd a maradék parancsokat.
+
+```bash
+echo
+curl -fL "$S3_URL" -o sales.csv
+unset S3_URL
+cat sales.csv
+```
+
+A `read` után Enterrel válaszd le a linket; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.
+
+```bash
+awk -F';' 'NR>1 {s+=$2} END {print s}' sales.csv
+awk -F';' 'NR>1 {s+=$3} END {print s}' sales.csv
+tail -n +2 sales.csv | sort -t';' -k3,3nr
+```
+
+| Eredmény | Érték |
+|---|---|
+| Összmennyiség | 325 |
+| Összes árbevétel | 122 000 Ft |
+| Legnagyobb árbevételű termék | Sandwich (45 000 Ft) |
+
+**Ellenőrzés:** az Azure-gyakorlatban kapott eredményekkel megegyező értékeket kapsz; most az S3 tárolja az adatot, az EC2 dolgozza fel.
+
+## A14 – CloudWatch monitorozás
+
+**Platform:** EC2 → Instances → saját gép → Monitoring, illetve CloudWatch → Metrics → All metrics → EC2 → Per-Instance Metrics.
+
+Elsőként vizsgáld meg a CPUUtilization grafikont. A basic monitoring a CPU metrikáját jellemzően 5 perces felbontásban közli, ezért a rövid terhelés esetleg kevésbé látszik. Ne kapcsolj be díjköteles részletes monitorozást.
+
+EC2 Bash, ha az oktató engedélyezi a rövid terhelési próbát:
+
+```bash
+timeout 240s yes > /dev/null &
+top
+```
+
+A `top`-ból `q`-val lépj ki. A háttérterhelés négy perc után megszűnik. Válassz körülbelül egyórás időtartományt, 5 perces periódust, Average vagy Maximum statisztikát a grafikonon. Térj vissza pár perccel később, ha még nem érkezett metrika. Burstable instance esetén a CPU-kreditek is befolyásolják a teljesítményt.
+
+**Ellenőrzés:** a `top` mutatja az aktív folyamatot; a CloudWatch-ban azonosítottad a saját instance metrikáját. A CPU-csúcs megjelenése nem feltétel, ha a metrika késve érkezik.
+
+[AWS dokumentáció: EC2 alap- és részletes monitorozás](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch-new.html)
+
+## A15 – Költségek és lezárás
+
+**Platform:** Academy laborpanel, AWS Console.
+
+Ha a jogosultság engedi, nézd meg a Billing and Cost Management, Cost Explorer vagy Budgets felületet. Academy környezetben ezek tiltottak lehetnek: ilyenkor az elérhető laboridőt és oktatási keretet ellenőrizd. Az adatok késhetnek.
+
+| Erőforrás | Mi okozhat költséget? |
+|---|---|
+| EC2 | futási idő, méret |
+| EBS | lefoglalt tároló, snapshot, I/O-beállítás |
+| Publikus IPv4 | cím használata/foglalása |
+| S3 | tárolás, műveletek, adatforgalom |
+| NAT Gateway | idő és adatfeldolgozás (itt nem hozunk létre) |
+| CloudWatch | például részletes metrikák, naplózás |
+
+Ha folytatod a B blokkot, tartsd meg a szükséges saját bucketet, és az EC2-t csak akkor futtasd tovább, ha szükséges. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.
+
+Végleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ne feltételezd, hogy az End Lab minden erőforrást véglegesen töröl vagy hogy a munkád megmarad.
+
+**Ellenőrzés:** a szükségtelen saját erőforrások nem maradtak aktívak, tudod, hogy a Stop és a Terminate különbözik.
+
+[Kiegészítő feladatok →](kiegeszito-feladatok.qmd)

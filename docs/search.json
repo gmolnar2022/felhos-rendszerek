@@ -58,14 +58,289 @@
     ]
   },
   {
-    "objectID": "aws/index.html",
-    "href": "aws/index.html",
-    "title": "Amazon Web Services",
+    "objectID": "aws/kiegeszito-feladatok.html",
+    "href": "aws/kiegeszito-feladatok.html",
+    "title": "B – AWS kiegészítő feladatok",
     "section": "",
-    "text": "A második oktatási alkalom gyakorlati tananyaga később kerül ide. Az Azure-gyakorlat során megismert számítási, hálózati, tárolási és konténeres fogalmakra fogunk építeni.\nMicrosoft Azure gyakorlat",
+    "text": "Cél: az AWS szolgáltatások kezelése parancssorból és Pythonból, majd egyszerű eseményvezérelt üzleti jelentés elkészítése. A programkód előre adott: a cél a működés értelmezése, nem önálló programozás.\nA B01–B04 feladat az A blokk saját erőforrásait használja. Az A blokk után ne töröld a bucketet, ha itt folytatod. Az EC2-t leállíthatod, ha már nincs rá szükség. A B05–B07 külön Cloud Developing laborban is elvégezhető, de ott az oktató által előkészített saját adatokat és szerepkört kell használni; a másik labor bucketjét nem feltételezzük elérhetőnek.",
     "crumbs": [
       "Kezdőlap",
-      "Amazon Web Services"
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b01-aws-cloudshell-és-a-bejelentkezett-identitás",
+    "href": "aws/kiegeszito-feladatok.html#b01-aws-cloudshell-és-a-bejelentkezett-identitás",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B01 – AWS CloudShell és a bejelentkezett identitás",
+    "text": "B01 – AWS CloudShell és a bejelentkezett identitás\nPlatform: AWS Console → CloudShell, Bash.\naws --version\naws sts get-caller-identity\naws configure get region\nA CloudShell a konzolos sessionből származó hitelesítést használja, amennyiben a labor engedélyezi. A hívások a jelenlegi szerepkör jogosultságai szerint futnak. A regiónak megfelelően állíts be egy helyi változót: az alábbi példa csak akkor helyes, ha a labor régiója us-east-1.\nREGION=us-east-1\nEllenőrzés: tudod, hogy melyik AWS-fiókban és milyen szerepkörrel használod a parancssort. A hitelesítő adatokat nem kell lekérdezni vagy kimásolni.\nAWS dokumentáció: IAM és CloudShell",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b02-ec2-erőforrások-lekérdezése",
+    "href": "aws/kiegeszito-feladatok.html#b02-ec2-erőforrások-lekérdezése",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B02 – EC2 erőforrások lekérdezése",
+    "text": "B02 – EC2 erőforrások lekérdezése\nPlatform: CloudShell Bash.\naws ec2 describe-instances --region \"$REGION\" \\\n  --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PrivateIpAddress]' \\\n  --output table\nKeresd meg a saját EC2 példányod azonosítóját. A helyőrzőbe illeszd be a konzolból kimásolt saját ID-t:\nINSTANCE_ID=i-HELYETTESITSD\naws ec2 describe-instance-status --region \"$REGION\" \\\n  --instance-ids \"$INSTANCE_ID\" --include-all-instances \\\n  --output table\nHasonlítsd össze a konzolos állapotot az eredménnyel. A Running állapot és az instance/system status checks két külön fogalom. Ha a saját példányt már törölted, a megelőző lépés listáját értelmezd; ne válassz más laborerőforrást.\nEllenőrzés: ugyanazt a példányt és állapotot látod a parancssorban és a konzolon.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b03-s3-műveletek-cli-vel",
+    "href": "aws/kiegeszito-feladatok.html#b03-s3-műveletek-cli-vel",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B03 – S3 műveletek CLI-vel",
+    "text": "B03 – S3 műveletek CLI-vel\nPlatform: CloudShell Bash.\nCseréld a bucket helyőrzőt a saját bucket pontos nevére.\nBUCKET=SAJAT_BUCKET_NEV\naws s3 ls \"s3://$BUCKET/\" --region \"$REGION\"\nmkdir -p ~/cloud-business\ncd ~/cloud-business\naws s3 cp \"s3://$BUCKET/sales.csv\" sales.csv --region \"$REGION\"\ncat sales.csv\nAz aws s3 cp az aktuális IAM szerepkörrel hívja az S3 API-t, ezért nem kell presigned URL vagy statikus hozzáférési kulcs. Másold az eredeti fájlt egy másik key alá, majd listázd a saját bucketedet:\naws s3 cp sales.csv \"s3://$BUCKET/cli/sales-copy.csv\" --region \"$REGION\"\naws s3 ls \"s3://$BUCKET/\" --recursive --region \"$REGION\"\nEllenőrzés: a sales.csv és a cli/sales-copy.csv két külön objektum ugyanabban a privát bucketben. A Block Public Access változatlan.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b04-s3-kezelése-python-sdk-val",
+    "href": "aws/kiegeszito-feladatok.html#b04-s3-kezelése-python-sdk-val",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B04 – S3 kezelése Python SDK-val",
+    "text": "B04 – S3 kezelése Python SDK-val\nPlatform: CloudShell Bash.\npython3 -c \"import boto3; print(boto3.__version__)\"\nHa a Python SDK elérhető, futtasd a következő kódot egyben. A Python az előző feladat változóiból kapja a régiót és bucketnevet. Ha a boto3 nem elérhető, használd az oktató által megadott Cloud Developing fejlesztői környezetet vagy elemezd a kódot.\nexport BUCKET REGION\npython3 - &lt;&lt;'PY'\nimport os\nimport boto3\n\ns3 = boto3.client(\"s3\", region_name=os.environ[\"REGION\"])\nresponse = s3.get_object(Bucket=os.environ[\"BUCKET\"], Key=\"sales.csv\")\ntry:\n    text = response[\"Body\"].read().decode(\"utf-8-sig\")\nfinally:\n    response[\"Body\"].close()\nprint(text)\nPY\nA SDK mögötti API ugyanazokat az AWS-szolgáltatásokat éri el, mint a CLI. Itt a válasz közvetlenül egy Python-programba kerül, amely fel is dolgozhatná.\nEllenőrzés: a CSV tartalma megjelenik az SDK hívás eredményeként, külön letöltési link nélkül.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b05-lambda-üzleti-számítás-szerver-nélkül",
+    "href": "aws/kiegeszito-feladatok.html#b05-lambda-üzleti-számítás-szerver-nélkül",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B05 – Lambda: üzleti számítás szerver nélkül",
+    "text": "B05 – Lambda: üzleti számítás szerver nélkül\nPlatform: AWS Console → Lambda, ugyanabban az engedélyezett régióban.\n\nCreate function → Author from scratch vagy ennek megfelelő lehetőség.\nNév: cloud-business-report, runtime: támogatott Python 3 (például Python 3.12), architektúra: x86-64.\nExecution role: az oktató által előzetesen kijelölt, Lambda futtatására engedélyezett meglévő szerepkör. Ha a labor saját szerepkört ad (például LabRole), csak akkor válaszd, ha a labor útmutatója ezt előírja. Ne hozz létre vagy bővíts szerepkört a jogosultsági korlátozások megkerülésére.\nA Code részen a lambda_function.py tartalmát cseréld le a letölthető forráskódra. A handler beállítása legyen lambda_function.lambda_handler. Deploy.\nTest → Create new test event. Név: sales-test. Másold a teszt JSON tartalmát a tesztmezőbe, majd futtasd.\n\nElvárt válasz:\n{\n  \"total_quantity\": 325,\n  \"total_revenue_huf\": 122000,\n  \"top_product\": \"Sandwich\",\n  \"top_revenue_huf\": 45000\n}\nA függvény ezen a ponton a JSON-ban átadott CSV-szöveget dolgozza fel, így még nem szükséges S3-hozzáférés. Nem kell virtuális gépet vagy webszervert fenntartani. A Python-függvény hívásakor az AWS biztosítja a futtatókörnyezetet.\nHa a Lambda létrehozása nem engedélyezett, töltsd le a két fájlt ugyanabba a mappába egy Python 3 környezetben, és végezd el a helyi tesztet:\npython3 -c \"import json; from lambda_function import lambda_handler; print(lambda_handler(json.load(open('test-event.json', encoding='utf-8')), None))\"\nA helyi teszt csak a feldolgozó logikát ellenőrzi, nem AWS Lambda futtatást. Windows alatt szükség esetén a python3 helyett a python vagy py -3 parancsot használd.\nEllenőrzés: az eredmény az A13-mal egyezik meg. Jegyezd fel, hogy felhőben vagy helyben teszteltél.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b06-lambda-és-az-s3-összekapcsolása",
+    "href": "aws/kiegeszito-feladatok.html#b06-lambda-és-az-s3-összekapcsolása",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B06 – Lambda és az S3 összekapcsolása",
+    "text": "B06 – Lambda és az S3 összekapcsolása\nPlatform: Lambda → saját függvény → Test.\nAz előző függvény az S3 objektumesemény formátumát is kezeli. Az oktató előzetesen ellenőrizze, hogy a Lambda execution role rendelkezik-e a fiktív bemeneti objektumra vonatkozó s3:GetObject jogosultsággal (valamint naplózáshoz a szükséges CloudWatch Logs engedélyekkel).\nHozz létre egy új manuális teszteseményt, és az alábbi példában a bucket neve helyett a saját bucketed nevét add meg:\n{\n  \"Records\": [\n    {\n      \"s3\": {\n        \"bucket\": {\"name\": \"SAJAT_BUCKET_NEV\"},\n        \"object\": {\"key\": \"sales.csv\"}\n      }\n    }\n  ]\n}\nA JSON csak imitálja az S3 esemény szerkezetét, de a függvény valós S3 API-hívással olvassa ki a meglévő objektumot. Nem adunk meg hozzáférési kulcsot; a Lambda az execution role jogosultságait használja.\nAz eredmény egy listában adja vissza a sales.csv kulcsát és a korábbi négy összesítő értéket. Ha AccessDenied hiba történik, ellenőrizd a függvény szerepkörét, a bucket nevét és key-t az oktatóval. Ne tedd publikussá a bucketet. Ha a szerepkör nem módosítható és hiányzik a szükséges engedély, maradj a B05 tesztnél.\nEllenőrzés: a függvény valóban az S3-ban lévő CSV-t dolgozza fel, vagy dokumentáltad a labor jogosultsági korlátját.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b07-eseményvezérelt-adatfeldolgozás",
+    "href": "aws/kiegeszito-feladatok.html#b07-eseményvezérelt-adatfeldolgozás",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B07 – Eseményvezérelt adatfeldolgozás",
+    "text": "B07 – Eseményvezérelt adatfeldolgozás\nPlatform: Lambda és S3 konzol, CloudWatch Logs.\nCsak sikeres B06 és az oktató engedélye esetén.\n\nA saját függvénynél Add trigger → S3.\nBucket: saját bucket ugyanabban a régióban. Event type: All object create events (vagy az egyszerű feltöltéshez szükséges ObjectCreated esemény).\nPrefix: incoming/; suffix: .csv. Ellenőrizd, hogy a konfiguráció kizárólag erre a saját bemeneti útvonalra vonatkozik. A függvény nem ír vissza objektumot az S3-ba, így nincs önmagát újraindító feltöltési ciklus.\nHa a labor engedélyezi a trigger létrehozását, hozz létre incoming/ mappát a saját bucketben, és töltsd fel oda újra a sales.csv fájlt.\nA Lambda Monitor lapján nézd meg az Invocations metrikát. A CloudWatch Logs-ban keresd a saját függvény naplócsoportját, és a legutóbbi log streamben a JSON-összesítést. Az aszinkron esemény kézbesítése és a napló megjelenése késhet; ismételt esemény is lehetséges.\n\nHa a trigger konfigurációja tiltott, értelmezd a B06 tesztet, vagy az oktató mutassa be az esemény automatikus feldolgozását. A kézi teszt nem egyenértékű automatikus aktiválással.\nEllenőrzés: az új CSV feltöltése után kézi Test gomb nélkül futott a függvény, és az összesítés megjelent a naplóban, ha a jogosultságok ezt lehetővé tették.\nAWS dokumentáció: S3 események és Lambda",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#b08-architektúradöntés",
+    "href": "aws/kiegeszito-feladatok.html#b08-architektúradöntés",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "B08 – Architektúradöntés",
+    "text": "B08 – Architektúradöntés\nPlatform: önálló feladat, nincs új erőforrás.\nA vállalkozásnak két igénye van: mindig elérhető weboldal, illetve értékesítési összesítés minden új CSV feltöltésekor.\n\n\n\n\n\n\n\nMegoldás\nMikor indokolt?\n\n\n\n\nEC2\nsaját operációs rendszer és tartósan futó folyamat\n\n\nDocker EC2-n\nhordozható, konténeres alkalmazás, saját VM üzemeltetésével\n\n\nLambda + S3\nrövid, eseményvezérelt számítás, VM menedzselése nélkül\n\n\n\n\nMelyik megoldással szolgálnád ki a weboldalt a gyakorlatban?\nMelyik megoldással készítenél automatikus jelentést új CSV érkezésekor?\nMilyen Azure szolgáltatásokból állna ugyanez a rendszer?\nMiért fontos a privát bucket, a korlátozott szerepkör és a költségfigyelés?\n\nEllenőrzés: meg tudod indokolni a VM, konténer és eseményvezérelt függvény közötti választást.",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/kiegeszito-feladatok.html#lezárás-költség-és-biztonság",
+    "href": "aws/kiegeszito-feladatok.html#lezárás-költség-és-biztonság",
+    "title": "B – AWS kiegészítő feladatok",
+    "section": "Lezárás – költség és biztonság",
+    "text": "Lezárás – költség és biztonság\nHa létrehoztad a saját Lambda triggert, először távolítsd el a hozzá tartozó eseménykonfigurációt a saját bucketből / függvényből, majd töröld a saját, már nem szükséges Lambda-függvényt és – ha engedélyezett, és nincs rá szükség – a hozzá tartozó saját CloudWatch naplócsoportot. Az előkészített szerepkört ne töröld. A saját EC2 és S3 erőforrásokat az A15 szerint rendezd; a bucket ürítésekor a létrehozott másolatokra is figyelj. Zárd le a munkamenetet a labor előírása szerint.\nAcademy laborok és alternatív útvonal →",
+    "crumbs": [
+      "Kezdőlap",
+      "B – AWS kiegészítő feladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html",
+    "href": "aws/alapfeladatok.html",
+    "title": "A – AWS alapfeladatok",
+    "section": "",
+    "text": "Cél: AWS Academy környezetben ugyanannak az üzleti rendszernek a felépítése, amelyet az Azure-gyakorlaton már megismertél. Az A blokkhoz nincs szükség programozási előképzettségre.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a01-belépés-az-aws-academy-laborba",
+    "href": "aws/alapfeladatok.html#a01-belépés-az-aws-academy-laborba",
+    "title": "A – AWS alapfeladatok",
+    "section": "A01 – Belépés az AWS Academy laborba",
+    "text": "A01 – Belépés az AWS Academy laborba\nPlatform: AWS Academy, böngésző.\n\nNyisd meg az oktató által megosztott AWS Academy kurzust, majd a kijelölt Learner Labot (vagy az oktató által megadott másik labort).\nIndítsd el a munkamenetet a labor Start Lab vagy ennek megfelelő gombjával. Várd meg a használatra kész állapotot.\nA labor felületéről nyisd meg az AWS Management Console-t. Jegyezd fel, mennyi idő maradt a munkamenetből, és ha látható, az oktatási keret állapotát.\nEllenőrizd az oktató által engedélyezett régiót (például US East / N. Virginia, us-east-1, csak ha a labor engedi).\n\nEllenőrzés: a konzol megnyílik és tudod, melyik laborban, régióban, melyik időkeretben dolgozol. Ez nem azonos a személyes AWS Free Tier ajánlattal.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a02-aws-console-és-iam",
+    "href": "aws/alapfeladatok.html#a02-aws-console-és-iam",
+    "title": "A – AWS alapfeladatok",
+    "section": "A02 – AWS Console és IAM",
+    "text": "A02 – AWS Console és IAM\nPlatform: AWS Management Console.\nKeresd meg az EC2, VPC, S3, IAM és CloudWatch szolgáltatást. A konzol jobb felső részén ellenőrizd a belépett szerepkört. Az IAM-ban, ha jogosult vagy, nézz meg egy meglévő szerepkört és annak funkcióját; ne hozz létre új felhasználót vagy hosszú életű Access Key-t.\n\n\n\nFogalom\nJelentés\n\n\n\n\nAccount\nszámlázási és adminisztrációs keret\n\n\nRegion\nföldrajzi terület\n\n\nAvailability Zone\negy régión belüli elkülönített infrastruktúra\n\n\nIAM role\nadott jogosultságokkal felruházható szerepkör\n\n\nTag\nkulcs–érték címke, például Project=CloudBusiness\n\n\n\nEllenőrzés: magyarázd meg az Account, Region és IAM role különbségét. Miért nem azonos a konzolba való belépés egy EC2 Linux-felhasználóval?",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a03-vpc-és-publikus-alhálózat",
+    "href": "aws/alapfeladatok.html#a03-vpc-és-publikus-alhálózat",
+    "title": "A – AWS alapfeladatok",
+    "section": "A03 – VPC és publikus alhálózat",
+    "text": "A03 – VPC és publikus alhálózat\nPlatform: AWS Console → VPC.\nA VPC a virtuális hálózat. A subnet AWS-ben egyetlen Availability Zone-hoz tartozik.\n\nA Your VPCs és Subnets listában azonosítsd az oktató által engedélyezett hálózatot és publikus subnetet. Jegyezd fel a VPC ID-t, subnet ID-t, CIDR-t és AZ-t.\nA kiválasztott subnethez társított Route table Routes lapján keresd a VPC helyi útvonalát (local) és a 0.0.0.0/0 → Internet Gateway (igw-...) útvonalat.\nEllenőrizd, hogy az Internet Gateway a VPC-hez kapcsolódik-e. Az EC2 indításakor külön ellenőrizni fogjuk a publikus IPv4-hozzárendelést.\n\nHa az oktató új hálózat létrehozását kéri, és a labor engedi, a VPC → Create VPC → VPC and more varázslóban válassz egyetlen publikus subnetet, egy AZ-t, NAT Gateway nélkül, VPC endpoints nélkül. Példa: VPC 10.20.0.0/16, publikus subnet 10.20.1.0/24. Ha ilyen létrehozás nem engedélyezett, használd a kijelölt meglévő hálózatot. Ne módosíts előkészített hálózatokat saját döntésből.\nEllenőrzés: azonosítottál egy publikus subnetet és meg tudod indokolni, miért kell útvonal, publikus IP és biztonsági szabály is az internetes eléréshez.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a04-security-group",
+    "href": "aws/alapfeladatok.html#a04-security-group",
+    "title": "A – AWS alapfeladatok",
+    "section": "A04 – Security Group",
+    "text": "A04 – Security Group\nPlatform: EC2 → Security Groups → Create security group.\n\n\n\nBeállítás\nÉrték\n\n\n\n\nName\ncloud-business-sg (ha szükséges, egyedi név)\n\n\nVPC\naz A03-ban azonosított VPC\n\n\nSSH\nTCP 22, My IP vagy saját publikus IPv4 /32\n\n\nHTTP\nTCP 80, My IP vagy saját publikus IPv4 /32\n\n\nOutbound rules\nlabor alapértelmezése\n\n\n\nA Security Group állapottartó, és csak engedélyező szabályai vannak; nem pontos megfelelője az Azure NSG-nek. A Network ACL külön, subnet szintű szűrő. Az SSH-t soha ne nyisd meg az egész internet felé. Ha az oktató más kapcsolódási módot ír elő, az ahhoz tartozó szabályokat használd.\nEllenőrzés: a Security Group a jó VPC-ben van, saját klienscímedről engedélyezi a két szükséges portot.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a05-ec2-linux-instance-létrehozása",
+    "href": "aws/alapfeladatok.html#a05-ec2-linux-instance-létrehozása",
+    "title": "A – AWS alapfeladatok",
+    "section": "A05 – EC2 Linux instance létrehozása",
+    "text": "A05 – EC2 Linux instance létrehozása\nPlatform: EC2 → Instances → Launch instances.\n\n\n\n\n\n\n\nBeállítás\nJavasolt érték, ha a labor engedi\n\n\n\n\nName\ncloud-business-ec2\n\n\nAMI\nAmazon Linux 2023, 64-bit x86\n\n\nInstance type\nt3.micro vagy a labor által engedélyezett kis méret\n\n\nKey pair\nsaját RSA .pem kulcspár vagy az Academy előírt kulcsa\n\n\nVPC / Subnet\nA03 saját vagy kijelölt publikus subnet\n\n\nAuto-assign public IP\nEnable (közvetlen SSH/HTTP esetén)\n\n\nSecurity group\nA04 Security Group\n\n\nStorage\negy kis, alapértelmezett EBS root volume, például 8 GiB gp3\n\n\nDetailed monitoring\nkikapcsolva\n\n\nNumber of instances\n1\n\n\n\nA kulcspár létrehozásakor a privát kulcsot őrizd saját gépeden, ne küldd el másnak. Ha a labor saját kulcsfájlt ad, a labor útmutatója alapján használd. A root volume-nál ellenőrizd a Delete on termination beállítást. Ne hozz létre felesleges Elastic IP-t vagy további lemezeket.\nLaunch instance → várd meg a Running állapotot és a status checks sikeres teljesülését. Az Instance summary felületén keresd a Public IPv4 address és a Private IPv4 addresses értékét.\n\n\n\n\n\n\nWarning\n\n\n\nUnauthorizedOperation, AccessDenied vagy explicit deny esetén a labor szabályzata korlátozhatja például az EC2 indítást, a subnetet, az AMI-t vagy a géptípust. Az oktatóval ellenőrizd a labor saját követelményeit. Ha nem engedélyezett, végezd az Academy laborútvonal megfelelő feladatát vagy az oktatói bemutatót. Ne kerüld meg a korlátozást.\n\n\nEllenőrzés: Running, saját EC2 instance ID, megfelelő hálózat és IP-cím.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a06-ssh-kapcsolat",
+    "href": "aws/alapfeladatok.html#a06-ssh-kapcsolat",
+    "title": "A – AWS alapfeladatok",
+    "section": "A06 – SSH-kapcsolat",
+    "text": "A06 – SSH-kapcsolat\nPlatform: EC2 → Connect → SSH client, saját számítógép PowerShell.\nA konzol mutatja a választott AMI-hoz tartozó felhasználónevet és csatlakozási parancsot. Amazon Linux esetén jellemzően ec2-user.\n$key = \"$env:USERPROFILE\\Downloads\\SAJAT_KULCS.pem\"\n$ip = \"SAJAT_EC2_PUBLIC_IP\"\nTest-NetConnection $ip -Port 22\nssh -i \"$key\" ec2-user@$ip\nA helyőrzőket cseréld a saját értékeidre. Az első kapcsolatnál ellenőrizd a gépazonosságot az oktató útmutatása szerint. Ha az SSH túl széles kulcsfájl-jogosultságot jelez, a saját kulcsfájl hozzáférését korlátozd magadra az operációs rendszer eszközeivel. Ne másold fel a privát kulcsot az EC2-re.\n\n\n\n\n\n\n\nHiba\nElső ellenőrzés\n\n\n\n\nTimeout\nRunning, publikus IP, route table, Security Group, hálózati ACL\n\n\nPermission denied (publickey)\nmegfelelő felhasználó és kulcs, a hozzá tartozó key pair\n\n\nUnprotected private key file\nprivát kulcs helyi fájljogosultságai\n\n\n\nHa a labor kizárólag böngészős EC2 Instance Connect vagy Session Manager elérést támogat, használd a labor utasításait; az A09 fájlátvitelhez az oktató alternatív módot adhat.\nEllenőrzés: az EC2 Linux parancssorát látod.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a07-linux-alapinformációk",
+    "href": "aws/alapfeladatok.html#a07-linux-alapinformációk",
+    "title": "A – AWS alapfeladatok",
+    "section": "A07 – Linux alapinformációk",
+    "text": "A07 – Linux alapinformációk\nPlatform: EC2 SSH-terminál (Bash).\nwhoami\nhostname\ncat /etc/os-release\nuname -m\nnproc\nfree -h\ndf -h\nuptime\nhostname -I\nA konzol adataival vesd össze a processzorok számát, memóriát, a privát IP-t és az operációs rendszert. A pontos érték az AMI és a géptípus választásától függ. Az EC2 publikus IP nem feltétlenül szerepel a gép hálózati interfészén.\nEllenőrzés: azonosítottad az Amazon Linux rendszert és a VM legfontosabb paramétereit.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a08-apache-webszerver",
+    "href": "aws/alapfeladatok.html#a08-apache-webszerver",
+    "title": "A – AWS alapfeladatok",
+    "section": "A08 – Apache webszerver",
+    "text": "A08 – Apache webszerver\nPlatform: Amazon Linux 2023 Bash, majd saját böngésző.\nsudo dnf install -y httpd\nsudo systemctl enable --now httpd\necho \"&lt;h1&gt;Cloud Business - AWS&lt;/h1&gt;\" | sudo tee /var/www/html/index.html &gt;/dev/null\nsystemctl is-active httpd\ncurl -I http://localhost\nAz Azure-gyakorlat Nginx webszervere helyett most Apache HTTP Servert használunk. Helyben HTTP 200 válasz várható. Nyisd meg a http://SAJAT_EC2_PUBLIC_IP címet. Ha helyben működik, de távolról nem, ellenőrizd az A03–A04 beállításokat. Ez fiktív adatokat tartalmazó HTTP-oktatási példa; éles szolgáltatásnál HTTPS szükséges.\nEllenőrzés: a webszerver aktív és elérhető a böngészőből.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a09-cloud-business-weboldal",
+    "href": "aws/alapfeladatok.html#a09-cloud-business-weboldal",
+    "title": "A – AWS alapfeladatok",
+    "section": "A09 – Cloud Business weboldal",
+    "text": "A09 – Cloud Business weboldal\nPlatform: helyi PowerShell és EC2 Bash.\nTöltsd le az előző alkalommal használt HTML-weboldalt, és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az index.html fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.\n$key = \"$env:USERPROFILE\\Downloads\\SAJAT_KULCS.pem\"\n$ip = \"SAJAT_EC2_PUBLIC_IP\"\nscp -i \"$key\" \"$env:USERPROFILE\\Downloads\\index.html\" \"ec2-user@${ip}:/tmp/cloud-business.html\"\nEC2 Bash:\nsudo install -m 644 /tmp/cloud-business.html /var/www/html/index.html\ncurl -I http://localhost\nFrissítsd a publikus IP-címet a böngészőben. Ha a labor nem támogatja az SCP-t, a forrás HTML-jét az oktató által jóváhagyott fájlátvitellel vagy terminálos szövegszerkesztővel másold a gépre.\nEllenőrzés: ugyanaz a Cloud Business weboldal jelenik meg, mint Azure-ban; az EC2 biztosítja a számítási környezetet.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a10-amazon-s3-bucket",
+    "href": "aws/alapfeladatok.html#a10-amazon-s3-bucket",
+    "title": "A – AWS alapfeladatok",
+    "section": "A10 – Amazon S3 bucket",
+    "text": "A10 – Amazon S3 bucket\nPlatform: S3 → Create bucket.\n\n\n\n\n\n\n\nBeállítás\nÉrték\n\n\n\n\nBucket type\nGeneral purpose\n\n\nRegion\nEC2 régiója\n\n\nBucket name\ncloud-business- + saját véletlenszerű, egyedi kisbetűs/számos azonosító\n\n\nObject Ownership\nBucket owner enforced, ACLs disabled\n\n\nBlock Public Access\nminden tiltás maradjon bekapcsolva\n\n\nVersioning\nDisabled (ehhez az egyszerű gyakorlathoz)\n\n\nDefault encryption\nalapértelmezett SSE-S3\n\n\nObject Lock\nkikapcsolva\n\n\n\nA bucket neve globálisan egyedi az adott AWS-partíción belül. A bucket nem ugyanaz, mint egy Azure Storage Account: az S3-ban közvetlenül bucketekben tároljuk az objektumokat.\nEllenőrzés: a saját bucket megnyitható, és a Block Public Access aktív.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a11-privát-objektum-feltöltése",
+    "href": "aws/alapfeladatok.html#a11-privát-objektum-feltöltése",
+    "title": "A – AWS alapfeladatok",
+    "section": "A11 – Privát objektum feltöltése",
+    "text": "A11 – Privát objektum feltöltése\nPlatform: S3 konzol.\n\nTöltsd le a sales.csv fájlt.\nSaját bucket → Objects → Upload → Add files → válaszd ki a CSV-t → Upload.\nKattints a fájl nevére, vizsgáld meg az Object URL-t, méretet és key-t.\nPróbáld ki a konzol Download funkcióját. Ezután a normál Object URL-t nyisd meg inkognitóablakban, bejelentkezés nélkül.\n\nEllenőrzés: a konzolból letölthető, a normál URL névtelenül nem érhető el. Az S3 key ebben a példában sales.csv. Ne kapcsold ki a nyilvános hozzáférés tiltását, ha hibát kapsz.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a12-időkorlátos-megosztás-presigned-url",
+    "href": "aws/alapfeladatok.html#a12-időkorlátos-megosztás-presigned-url",
+    "title": "A – AWS alapfeladatok",
+    "section": "A12 – Időkorlátos megosztás (presigned URL)",
+    "text": "A12 – Időkorlátos megosztás (presigned URL)\nPlatform: S3 konzol, böngésző.\nA presigned URL az Azure SAS URL-hez hasonlóan lejáró hozzáférést biztosít egy művelethez.\n\nA saját bucket Objects listájában jelöld ki a sales.csv objektumot.\nObject actions → Share with a presigned URL.\nÉrvényesség: 1 óra (a labor ideiglenes hitelesítő adatainak lejárata ezt rövidítheti).\nGeneráld a linket, és nyisd meg inkognitóablakban. A CSV letölthető anélkül, hogy a bucket nyilvánossá válna.\n\nA link birtokosa annak lejártáig hozzáférhet az objektumhoz, így ne küldd be és ne jelenítsd meg képernyőképen.\nEllenőrzés: normál Object URL-lel nincs hozzáférés, érvényes presigned URL-lel van.\nAWS dokumentáció: presigned URL",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a13-értékesítési-adatok-feldolgozása",
+    "href": "aws/alapfeladatok.html#a13-értékesítési-adatok-feldolgozása",
+    "title": "A – AWS alapfeladatok",
+    "section": "A13 – Értékesítési adatok feldolgozása",
+    "text": "A13 – Értékesítési adatok feldolgozása\nPlatform: EC2 Bash.\nmkdir -p ~/business-data\ncd ~/business-data\nA következő sort külön futtasd, majd illeszd be a linket és nyomj Entert.\nread -rs -p \"S3 presigned URL: \" S3_URL\nUtána futtasd a maradék parancsokat.\necho\ncurl -fL \"$S3_URL\" -o sales.csv\nunset S3_URL\ncat sales.csv\nA read után Enterrel válaszd le a linket; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.\nawk -F';' 'NR&gt;1 {s+=$2} END {print s}' sales.csv\nawk -F';' 'NR&gt;1 {s+=$3} END {print s}' sales.csv\ntail -n +2 sales.csv | sort -t';' -k3,3nr\n\n\n\nEredmény\nÉrték\n\n\n\n\nÖsszmennyiség\n325\n\n\nÖsszes árbevétel\n122 000 Ft\n\n\nLegnagyobb árbevételű termék\nSandwich (45 000 Ft)\n\n\n\nEllenőrzés: az Azure-gyakorlatban kapott eredményekkel megegyező értékeket kapsz; most az S3 tárolja az adatot, az EC2 dolgozza fel.",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a14-cloudwatch-monitorozás",
+    "href": "aws/alapfeladatok.html#a14-cloudwatch-monitorozás",
+    "title": "A – AWS alapfeladatok",
+    "section": "A14 – CloudWatch monitorozás",
+    "text": "A14 – CloudWatch monitorozás\nPlatform: EC2 → Instances → saját gép → Monitoring, illetve CloudWatch → Metrics → All metrics → EC2 → Per-Instance Metrics.\nElsőként vizsgáld meg a CPUUtilization grafikont. A basic monitoring a CPU metrikáját jellemzően 5 perces felbontásban közli, ezért a rövid terhelés esetleg kevésbé látszik. Ne kapcsolj be díjköteles részletes monitorozást.\nEC2 Bash, ha az oktató engedélyezi a rövid terhelési próbát:\ntimeout 240s yes &gt; /dev/null &\ntop\nA top-ból q-val lépj ki. A háttérterhelés négy perc után megszűnik. Válassz körülbelül egyórás időtartományt, 5 perces periódust, Average vagy Maximum statisztikát a grafikonon. Térj vissza pár perccel később, ha még nem érkezett metrika. Burstable instance esetén a CPU-kreditek is befolyásolják a teljesítményt.\nEllenőrzés: a top mutatja az aktív folyamatot; a CloudWatch-ban azonosítottad a saját instance metrikáját. A CPU-csúcs megjelenése nem feltétel, ha a metrika késve érkezik.\nAWS dokumentáció: EC2 alap- és részletes monitorozás",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
+    ]
+  },
+  {
+    "objectID": "aws/alapfeladatok.html#a15-költségek-és-lezárás",
+    "href": "aws/alapfeladatok.html#a15-költségek-és-lezárás",
+    "title": "A – AWS alapfeladatok",
+    "section": "A15 – Költségek és lezárás",
+    "text": "A15 – Költségek és lezárás\nPlatform: Academy laborpanel, AWS Console.\nHa a jogosultság engedi, nézd meg a Billing and Cost Management, Cost Explorer vagy Budgets felületet. Academy környezetben ezek tiltottak lehetnek: ilyenkor az elérhető laboridőt és oktatási keretet ellenőrizd. Az adatok késhetnek.\n\n\n\nErőforrás\nMi okozhat költséget?\n\n\n\n\nEC2\nfutási idő, méret\n\n\nEBS\nlefoglalt tároló, snapshot, I/O-beállítás\n\n\nPublikus IPv4\ncím használata/foglalása\n\n\nS3\ntárolás, műveletek, adatforgalom\n\n\nNAT Gateway\nidő és adatfeldolgozás (itt nem hozunk létre)\n\n\nCloudWatch\npéldául részletes metrikák, naplózás\n\n\n\nHa folytatod a B blokkot, tartsd meg a szükséges saját bucketet, és az EC2-t csak akkor futtasd tovább, ha szükséges. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.\nVégleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ne feltételezd, hogy az End Lab minden erőforrást véglegesen töröl vagy hogy a munkád megmarad.\nEllenőrzés: a szükségtelen saját erőforrások nem maradtak aktívak, tudod, hogy a Stop és a Terminate különbözik.\nKiegészítő feladatok →",
+    "crumbs": [
+      "Kezdőlap",
+      "A – AWS alapfeladatok"
     ]
   },
   {
@@ -74,6 +349,116 @@
     "title": "About",
     "section": "",
     "text": "About this site"
+  },
+  {
+    "objectID": "aws/academy-laborok.html",
+    "href": "aws/academy-laborok.html",
+    "title": "AWS Academy laborútvonal",
+    "section": "",
+    "text": "Az AWS Academy irányított laborjai részben vagy teljes egészében kiválthatják a saját Cloud Business feladatokat. Az oktató jelöli ki, melyik labor és meddig teljesítendő. Az irányított labor külön AWS-környezetet biztosíthat; kövesd annak saját utasításait, ne másold át automatikusan a jelen tananyag erőforrásneveit, hálózatait vagy jogosultságait.",
+    "crumbs": [
+      "Kezdőlap",
+      "AWS Academy laborútvonal"
+    ]
+  },
+  {
+    "objectID": "aws/academy-laborok.html#cloud-foundations-alapozó-laborok",
+    "href": "aws/academy-laborok.html#cloud-foundations-alapozó-laborok",
+    "title": "AWS Academy laborútvonal",
+    "section": "Cloud Foundations – alapozó laborok",
+    "text": "Cloud Foundations – alapozó laborok\nA konkrét laborcímek és sorszámok kurzusverziótól függhetnek. A 10–11. heti IT-Architektúra előadás alapján a hálózati és EC2 laborok különösen jól illenek a gyakorlatba.\n\n\n\n\n\n\n\n\nTéma az Academy kurzusban\nSaját feladat\nMit ellenőrizz a laborban?\n\n\n\n\nIAM / hozzáférés\nA01–A02\nmilyen szerepkörrel dolgozol, mi a jogosultság szerepe?\n\n\nVPC és webkiszolgáló (az előadásban Lab 2)\nA03–A04, A08\nVPC, subnet, útvonal, Security Group, weboldal elérhetősége\n\n\nEC2 példány indítása (az előadásban Lab 3)\nA05–A09\nAMI, instance type, EBS, állapot, elérési mód\n\n\nEBS, ha külön laborban szerepel\nA05, A07\nlemez és instance kapcsolatának értelmezése\n\n\nMonitorozás és skálázás (az előadásban Lab 6)\nA14, B08 kiegészítés\nCloudWatch metrika, skálázás és terheléselosztás fogalma\n\n\nS3 / objektumtárolás\nA10–A13\naz S3 saját feladatként, ha a kijelölt sandbox engedi\n\n\n\nAz irányított VPC-labor összetettebb topológiát (privát subnetet, NAT Gatewayt, több AZ-t) is kérhet; ott a hivatalos utasításokat kövesd. A saját, egyszerű Cloud Business környezetben ilyen erőforrások létrehozása nem szükséges.",
+    "crumbs": [
+      "Kezdőlap",
+      "AWS Academy laborútvonal"
+    ]
+  },
+  {
+    "objectID": "aws/academy-laborok.html#cloud-developing-fejlesztői-kiegészítés",
+    "href": "aws/academy-laborok.html#cloud-developing-fejlesztői-kiegészítés",
+    "title": "AWS Academy laborútvonal",
+    "section": "Cloud Developing – fejlesztői kiegészítés",
+    "text": "Cloud Developing – fejlesztői kiegészítés\n\n\n\n\n\n\n\n\nLabor témája (ha elérhető a kurzusban)\nSaját feladat\nTanulási cél\n\n\n\n\nAWS SDK / CloudShell vagy fejlesztői környezet\nB01–B04\nCLI és SDK közötti különbség, átmeneti hitelesítés\n\n\nS3 műveletek SDK-val\nB03–B04\nobjektum lekérdezése Pythonból\n\n\nLambda / serverless\nB05–B06\nJSON-esemény, handler, execution role\n\n\nS3 esemény által indított feldolgozás\nB07\ntrigger, aszinkron futás, napló\n\n\nAPI Gateway vagy DynamoDB\ntovábbi önálló tanulás\nAPI és adatbázis integráció; az órai alapfeladatnak nem feltétele\n\n\n\nAz adott kurzus laborfeladatai a saját Academy kurzusodban találhatók. A jelen oldalon nem másoljuk át a zárt laborleírásokat, és nem feltételezünk minden kurzusverzióban azonos sorszámokat.",
+    "crumbs": [
+      "Kezdőlap",
+      "AWS Academy laborútvonal"
+    ]
+  },
+  {
+    "objectID": "aws/academy-laborok.html#választható-teljesítési-út",
+    "href": "aws/academy-laborok.html#választható-teljesítési-út",
+    "title": "AWS Academy laborútvonal",
+    "section": "Választható teljesítési út",
+    "text": "Választható teljesítési út\n\nSaját sandbox esetén: A01–A15 összefüggő Cloud Business gyakorlat, B01–B08 opcionális.\nIrányított labor esetén: a kijelölt VPC/EC2 labor alapján teljesítsd a megfelelő célokat. Az oktató dönti el, hogy a többi feladatot melyik külön laborban, önálló sandboxban vagy bemutatóként dolgozzuk fel. A B05 helyi Python-teszt önállóan is használható.\nJogosultsági hiba esetén: jegyezd fel a szolgáltatást és a hiba rövid típusát (titkok nélkül); az oktató jelzi a helyettesítő feladatot. Ne módosíts IAM-szabályokat és ne válts fizetős fiókra.\n\nMinden labor után ellenőrizd a leadás/lezárás előírt lépéseit. Az előkészített erőforrásokat ne töröld vagy oszd meg az útmutatóval ellentétes módon.",
+    "crumbs": [
+      "Kezdőlap",
+      "AWS Academy laborútvonal"
+    ]
+  },
+  {
+    "objectID": "aws/academy-laborok.html#rövid-önellenőrzés",
+    "href": "aws/academy-laborok.html#rövid-önellenőrzés",
+    "title": "AWS Academy laborútvonal",
+    "section": "Rövid önellenőrzés",
+    "text": "Rövid önellenőrzés\n\nMi különbözteti meg a VPC-t a subnettől? Miért nem elég önmagában a publikus IP?\nHogyan különbözik az IAM szerepkör és az SSH-kulcspár?\nHogyan érhető el egy privát S3 objektum átmenetileg?\nMi változik, ha az EC2-n futtatott adatfeldolgozást Lambda végzi?\n\nAWS Academy hivatalos kurzusáttekintés",
+    "crumbs": [
+      "Kezdőlap",
+      "AWS Academy laborútvonal"
+    ]
+  },
+  {
+    "objectID": "aws/index.html",
+    "href": "aws/index.html",
+    "title": "Amazon Web Services – gyakorlat",
+    "section": "",
+    "text": "A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást is.\nflowchart LR\n  U[\"Saját böngésző / SSH\"] --&gt;|HTTP / SSH| SG[\"Security Group\"]\n  subgraph V[\"Amazon VPC\"]\n    subgraph P[\"Publikus subnet\"]\n      SG --&gt; E[\"EC2 · Amazon Linux · web\"]\n    end\n  end\n  S[\"Privát S3 bucket · sales.csv\"] --&gt;|időkorlátos URL| E\n  E --&gt; M[\"CloudWatch · CPU\"]\n  S -.-&gt;|opcionális esemény| L[\"Lambda · jelentés\"]\n  L -.-&gt; M2[\"CloudWatch Logs\"]",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "aws/index.html#a-gyakorlat-két-része",
+    "href": "aws/index.html#a-gyakorlat-két-része",
+    "title": "Amazon Web Services – gyakorlat",
+    "section": "A gyakorlat két része",
+    "text": "A gyakorlat két része\n\n\n\nA – Alapfeladatok\nB – Kiegészítő feladatok\n\n\n\n\nAWS Academy labor, konzol, IAM\nAWS CloudShell és CLI\n\n\nVPC, subnet, útvonal, Security Group\nS3 parancssorból, Python SDK\n\n\nEC2, Amazon Linux, SSH, Apache\nLambda és JSON tesztesemény\n\n\nS3, presigned URL, üzleti adatok\nCSV automatikus feldolgozása, S3 esemény\n\n\nCloudWatch, költségkezelés\nFelhőarchitektúra: EC2 vagy serverless?\n\n\n\nBecsült aktív munka: A blokk 115–140 perc, B blokk 70–90 perc. A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B blokk gyorsabban haladóknak, illetve önálló gyakorlásra szolgál.",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "aws/index.html#melyik-környezetben-dolgozunk",
+    "href": "aws/index.html#melyik-környezetben-dolgozunk",
+    "title": "Amazon Web Services – gyakorlat",
+    "section": "Melyik környezetben dolgozunk?",
+    "text": "Melyik környezetben dolgozunk?\nAz oktató jelöli ki a rendelkezésre álló AWS Academy környezetet. Az összefüggő Cloud Business feladatokat egyetlen, saját erőforrások létrehozását engedélyező Learner Lab vagy kijelölt sandbox munkamenetben végezzük. Az irányított Cloud Foundations és Cloud Developing laborok külön környezetben is futhatnak: az ott kapott erőforrásokat ne tekintsd a saját projekt részeinek.\nHa csak irányított laborok állnak rendelkezésre, az AWS Academy laborútvonal alapján dolgozz; az oktató megjelöli a kihagyott vagy bemutatóként elvégzett feladatokat. Ne nyiss személyes, fizetős AWS-fiókot a gyakorlat kedvéért.",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "aws/index.html#letölthető-fájlok",
+    "href": "aws/index.html#letölthető-fájlok",
+    "title": "Amazon Web Services – gyakorlat",
+    "section": "Letölthető fájlok",
+    "text": "Letölthető fájlok\nAz Azure-gyakorlat eredeti, fiktív adatait használjuk újra.\n\nÉrtékesítési adatok (sales.csv)\nCloud Business weboldal (ZIP)\nÜzleti jelentés (report.sh)\nLambda-függvény forráskódja\nLambda tesztesemény (JSON)",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services – gyakorlat"
+    ]
+  },
+  {
+    "objectID": "aws/index.html#szolgáltatáspárok",
+    "href": "aws/index.html#szolgáltatáspárok",
+    "title": "Amazon Web Services – gyakorlat",
+    "section": "Szolgáltatáspárok",
+    "text": "Szolgáltatáspárok\n\n\n\n\n\n\n\n\nFeladat\nAzure\nAWS\n\n\n\n\nHozzáférés\nEntra ID + Azure RBAC\nIAM, átmeneti szerepkör\n\n\nErőforrások csoportosítása\nResource Group\nTags, Resource Groups (nem egyenértékű életciklus)\n\n\nVirtuális gép\nVirtual Machine\nEC2 instance\n\n\nLemez\nManaged Disk\nEBS\n\n\nHálózat\nVNet\nVPC\n\n\nForgalomszűrés\nNSG\nSecurity Group; subnet szinten külön Network ACL\n\n\nObjektumtárolás\nBlob Storage\nS3\n\n\nIdőkorlátos megosztás\nSAS\nPresigned URL\n\n\nMonitorozás\nAzure Monitor\nCloudWatch\n\n\nEseményvezérelt kód\nAzure Functions\nLambda\n\n\n\nAlapfeladatok indítása →",
+    "crumbs": [
+      "Kezdőlap",
+      "Amazon Web Services – gyakorlat"
+    ]
   },
   {
     "objectID": "azure/alapfeladatok.html",
