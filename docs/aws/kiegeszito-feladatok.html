@@ -182,6 +182,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../aws/konteneres-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C – AWS konténeres feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">AWS Academy laborútvonal</span></a>
   </div>
@@ -233,7 +239,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="hero">
 <p><strong>Cél:</strong> az AWS szolgáltatások kezelése parancssorból és Pythonból, majd egyszerű eseményvezérelt üzleti jelentés elkészítése. A programkód előre adott: a cél a működés értelmezése, nem önálló programozás.</p>
 </div>
-<p>A B01–B04 feladat az A blokk saját erőforrásait használja. Az A blokk után ne töröld a bucketet, ha itt folytatod. Az EC2-t leállíthatod, ha már nincs rá szükség. A B05–B07 külön Cloud Developing laborban is elvégezhető, de ott az oktató által előkészített saját adatokat és szerepkört kell használni; a másik labor bucketjét nem feltételezzük elérhetőnek.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/aws-b-overview.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>A B blokk áttekintése: CloudShell, CLI, SDK, S3 és Lambda-feldolgozás</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Előfeltételek – otthoni folytatás">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Előfeltételek – otthoni folytatás
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A B blokk fő munkakörnyezete <strong>az AWS CloudShell, illetve az AWS Management Console</strong>, nem az EC2 gép Bash terminálja.</p>
+<ol type="1">
+<li>Lépj be ugyanabba az AWS Academy laborba, amelyben az A blokkot végezted. Indítsd újra a munkamenetet (Start Lab), nyisd meg a konzolt, ellenőrizd a régiót. A kurzusnak még aktívnak kell lennie.</li>
+<li><strong>B01–B04:</strong> nyisd meg a CloudShellt (a konzol terminál ikonjával). Nem kell SSH-kapcsolat vagy futó virtuális gép. A B02-höz az A blokk meglévő EC2 példányának Instance ID-ja szükséges; a leállított példány is lekérdezhető.</li>
+<li><strong>B03–B04, B06–B07:</strong> legyen meg a saját privát S3 bucket és benne a pontosan <code>sales.csv</code> nevű objektum. Ha nem maradtak meg, az <a href="../aws/alapfeladatok.html#a10-amazon-s3-bucket">A10–A11</a> alapján hozd létre újra és töltsd fel a fájlt. Az eredeti CSV <a href="../files/azure/sales.csv">innen letölthető</a>.</li>
+<li>Új CloudShell munkamenetben a korábbi Bash-változók nem feltétlenül léteznek. Futtasd újra a B01 régióbeállítását, majd a megfelelő feladatban add meg a saját <code>INSTANCE_ID</code> és <code>BUCKET</code> értékét. Ellenőrizd, hogy a CloudShell és az erőforrások ugyanabban a régióban vannak.</li>
+<li><strong>B05–B07:</strong> a Lambda függvényt a konzolban hozzuk létre; a tesztelt Academy környezetben a meglévő LabRole szerepkör működött. Ha korábban már létrehoztad, ellenőrizd, megmaradt-e a függvény.</li>
+</ol>
+<p>Ha a B02-höz tartozó EC2 példányt törölted, a lekérdezést az oktatóval egyeztesd, vagy az <a href="../aws/alapfeladatok.html#a03-vpc-és-publikus-alhálózat">A03–A05</a> alapján hozd létre újra. A B blokk egyéb feladatai emiatt nem igényelnek új VM-et. A B05 helyi Python-tesztje AWS-hozzáférés nélkül is futtatható, de az nem helyettesíti a felhős tesztet.</p>
+<p>Ha másik kijelölt Cloud Developing laborban folytatod, ne feltételezd, hogy az előző labor erőforrásai elérhetők. Ha a kurzus lejárt vagy a labor eltűnt, szólj az oktatónak; ne nyiss személyes, fizetős AWS-fiókot.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -252,9 +285,12 @@ Important
 <p><strong>Platform:</strong> AWS Console → CloudShell, Bash.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> <span class="at">--version</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> sts get-caller-identity</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> configure get region</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A CloudShell a konzolos sessionből származó hitelesítést használja, amennyiben a labor engedélyezi. A hívások a jelenlegi szerepkör jogosultságai szerint futnak. A regiónak megfelelően állíts be egy helyi változót: az alábbi példa csak akkor helyes, ha a labor régiója <code>us-east-1</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">REGION</span><span class="op">=</span>us-east-1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> configure list</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$AWS_REGION</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A CloudShell a konzolos sessionből származó hitelesítést használja, amennyiben a labor engedélyezi. A hívások a jelenlegi szerepkör jogosultságai szerint futnak. Az <code>aws configure get region</code> üres eredményt adhat, mert csak a konfigurációs fájlt olvassa. A CloudShell aktuális régióját a környezeti változóban kapjuk.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">REGION</span><span class="op">=</span><span class="va">$AWS_REGION</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ellenőrizd, hogy a saját EC2 és S3 régiójával egyezik-e. Ha a változó üres vagy más régiót mutat, a konzol régióválasztója alapján add meg a helyes régiót (például <code>REGION=us-east-1</code> csak abban a régióban).</p>
 <p><strong>Ellenőrzés:</strong> tudod, hogy melyik AWS-fiókban és milyen szerepkörrel használod a parancssort. A hitelesítő adatokat nem kell lekérdezni vagy kimásolni.</p>
 <p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/using-aws-with-cloudshell.html">AWS dokumentáció: IAM és CloudShell</a></p>
 </section>
@@ -285,7 +321,7 @@ Important
 <p>Az <code>aws s3 cp</code> az aktuális IAM szerepkörrel hívja az S3 API-t, ezért nem kell presigned URL vagy statikus hozzáférési kulcs. Másold az eredeti fájlt egy másik key alá, majd listázd a saját bucketedet:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 cp sales.csv <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/cli/sales-copy.csv"</span> <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">aws</span> s3 ls <span class="st">"s3://</span><span class="va">$BUCKET</span><span class="st">/"</span> <span class="at">--recursive</span> <span class="at">--region</span> <span class="st">"</span><span class="va">$REGION</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Ellenőrzés:</strong> a <code>sales.csv</code> és a <code>cli/sales-copy.csv</code> két külön objektum ugyanabban a privát bucketben. A Block Public Access változatlan.</p>
+<p><strong>Ellenőrzés:</strong> a <code>sales.csv</code> és a <code>cli/sales-copy.csv</code> két külön objektum ugyanabban a privát bucketben. A Block Public Access változatlan. Ha a listában <code>sales (1).csv</code> vagy hasonló név szerepel, töltsd fel vagy másold át a saját objektumot pontosan <code>sales.csv</code> kulcs alá. A B04 és B06 ezt a kulcsot keresik.</p>
 </section>
 <section id="b04-s3-kezelése-python-sdk-val" class="level2">
 <h2 class="anchored" data-anchor-id="b04-s3-kezelése-python-sdk-val">B04 – S3 kezelése Python SDK-val</h2>
@@ -305,7 +341,7 @@ Important
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="st">    response["Body"].close()</span></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="st">print(text)</span></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A SDK mögötti API ugyanazokat az AWS-szolgáltatásokat éri el, mint a CLI. Itt a válasz közvetlenül egy Python-programba kerül, amely fel is dolgozhatná.</p>
+<p>A SDK mögötti API ugyanazokat az AWS-szolgáltatásokat éri el, mint a CLI. <code>NoSuchKey</code> hiba esetén listázd a saját bucket tartalmát: <code>aws s3 ls "s3://$BUCKET/" --recursive --region "$REGION"</code>. Ellenőrizd, hogy az objektum pontos neve <code>sales.csv</code> (nem például <code>sales (2).csv</code>). Itt a válasz közvetlenül egy Python-programba kerül, amely fel is dolgozhatná.</p>
 <p><strong>Ellenőrzés:</strong> a CSV tartalma megjelenik az SDK hívás eredményeként, külön letöltési link nélkül.</p>
 </section>
 <section id="b05-lambda-üzleti-számítás-szerver-nélkül" class="level2">
@@ -314,10 +350,14 @@ Important
 <ol type="1">
 <li>Create function → Author from scratch vagy ennek megfelelő lehetőség.</li>
 <li>Név: <code>cloud-business-report</code>, runtime: támogatott Python 3 (például Python 3.12), architektúra: x86-64.</li>
-<li>Execution role: az oktató által előzetesen kijelölt, Lambda futtatására engedélyezett meglévő szerepkör. Ha a labor saját szerepkört ad (például LabRole), csak akkor válaszd, ha a labor útmutatója ezt előírja. Ne hozz létre vagy bővíts szerepkört a jogosultsági korlátozások megkerülésére.</li>
-<li>A Code részen a <code>lambda_function.py</code> tartalmát cseréld le a <a href="../files/aws/lambda_function.py">letölthető forráskódra</a>. A handler beállítása legyen <code>lambda_function.lambda_handler</code>. Deploy.</li>
+<li>A létrehozó felületen <strong>Additional settings → Custom execution role → Use an existing role</strong> (vagy Use another role). A tesztelt Academy környezetben a meglévő <strong>LabRole</strong> szerepkör működött. Az alapértelmezett új szerepkör létrehozása <code>iam:CreateRole</code> hibát adhat. Ha a LabRole nem elérhető, az oktató jelöli ki az engedélyezett meglévő szerepkört. Ne hozz létre új IAM-szerepkört.</li>
+<li>Létrehozás után <strong>Configuration → General configuration → Edit</strong>: a Timeout értéke legyen <strong>0 min 30 sec</strong>, Memory maradhat 128 MB. Save. A B06 S3-lekérdezésnél a 3 másodperces alapérték időtúllépést okozhat.</li>
+<li>A <strong>Code</strong> fülön nyisd meg a <code>lambda_function.py</code> fájlt, jelöld ki a teljes eredeti kódot, és cseréld le a <a href="../files/aws/lambda_function.py">letölthető forráskódra</a>.</li>
+<li>A Code fülön lent a <strong>Runtime settings → Handler</strong> értéke legyen <code>lambda_function.lambda_handler</code> (alapértelmezésben ez már megfelelő).</li>
+<li><strong>Kattints a Deploy gombra a Code fülön!</strong> Csak ezzel kerül élesítésre a módosított függvény. A mentés és a Test nem helyettesíti a Deploy lépést.</li>
 <li>Test → Create new test event. Név: <code>sales-test</code>. Másold a <a href="../files/aws/test-event.json">teszt JSON</a> tartalmát a tesztmezőbe, majd futtasd.</li>
 </ol>
+<p>Ha a válasz <code>Hello from Lambda!</code>, ellenőrizd a Code fülön a beillesztett kódot, és kattints a Deploy gombra, majd ismételd meg a tesztet.</p>
 <p>Elvárt válasz:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"total_quantity"</span><span class="fu">:</span> <span class="dv">325</span><span class="fu">,</span></span>
@@ -347,7 +387,7 @@ Important
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A JSON csak imitálja az S3 esemény szerkezetét, de a függvény valós S3 API-hívással olvassa ki a meglévő objektumot. Nem adunk meg hozzáférési kulcsot; a Lambda az execution role jogosultságait használja.</p>
-<p>Az eredmény egy listában adja vissza a <code>sales.csv</code> kulcsát és a korábbi négy összesítő értéket. Ha AccessDenied hiba történik, ellenőrizd a függvény szerepkörét, a bucket nevét és key-t az oktatóval. Ne tedd publikussá a bucketet. Ha a szerepkör nem módosítható és hiányzik a szükséges engedély, maradj a B05 tesztnél.</p>
+<p>Az eredmény egy listában adja vissza a <code>sales.csv</code> kulcsát és a korábbi négy összesítő értéket. Ha <code>Sandbox.Timedout</code> (3 másodperc) a hiba, állítsd a Timeout értékét 30 másodpercre a B05 szerint. Ha AccessDenied hiba történik, ellenőrizd a függvény szerepkörét, a bucket nevét és key-t az oktatóval. Ne tedd publikussá a bucketet. Ha a szerepkör nem módosítható és hiányzik a szükséges engedély, maradj a B05 tesztnél.</p>
 <p><strong>Ellenőrzés:</strong> a függvény valóban az S3-ban lévő CSV-t dolgozza fel, vagy dokumentáltad a labor jogosultsági korlátját.</p>
 </section>
 <section id="b07-eseményvezérelt-adatfeldolgozás" class="level2">
@@ -359,7 +399,7 @@ Important
 <li>Bucket: saját bucket ugyanabban a régióban. Event type: All object create events (vagy az egyszerű feltöltéshez szükséges ObjectCreated esemény).</li>
 <li>Prefix: <code>incoming/</code>; suffix: <code>.csv</code>. Ellenőrizd, hogy a konfiguráció kizárólag erre a saját bemeneti útvonalra vonatkozik. A függvény nem ír vissza objektumot az S3-ba, így nincs önmagát újraindító feltöltési ciklus.</li>
 <li>Ha a labor engedélyezi a trigger létrehozását, hozz létre <code>incoming/</code> mappát a saját bucketben, és töltsd fel oda újra a <a href="../files/azure/sales.csv">sales.csv</a> fájlt.</li>
-<li>A Lambda Monitor lapján nézd meg az Invocations metrikát. A CloudWatch Logs-ban keresd a saját függvény naplócsoportját, és a legutóbbi log streamben a JSON-összesítést. Az aszinkron esemény kézbesítése és a napló megjelenése késhet; ismételt esemény is lehetséges.</li>
+<li>A Lambda Monitor lapján nézd meg az Invocations metrikát. Menj a <strong>CloudWatch → Logs → Log groups → /aws/lambda/cloud-business-report → Log streams</strong> felületre. Ha eltérő függvénynevet választottál, a log group neve is eltér. Rendezd a stream-eket a legutóbbi esemény ideje szerint. A <code>START</code>, <code>END</code> és <code>REPORT</code> rendszerüzenetek között keresd a feltöltött objektum kulcsát (például <code>incoming/sales.csv</code>) és a JSON-összesítést. Az eredmény naplóbejegyzés, nem külön S3 fájl. A trigger a prefixet és a .csv végződést ellenőrzi, ezért az <code>incoming/sales (3).csv</code> is megfelelő teszt. Az aszinkron esemény kézbesítése és a napló megjelenése késhet; ismételt esemény is lehetséges.</li>
 </ol>
 <p>Ha a trigger konfigurációja tiltott, értelmezd a B06 tesztet, vagy az oktató mutassa be az esemény automatikus feldolgozását. A kézi teszt nem egyenértékű automatikus aktiválással.</p>
 <p><strong>Ellenőrzés:</strong> az új CSV feltöltése után kézi Test gomb nélkül futott a függvény, és az összesítés megjelent a naplóban, ha a jogosultságok ezt lehetővé tették.</p>
@@ -405,8 +445,9 @@ Important
 </section>
 <section id="lezárás-költség-és-biztonság" class="level2">
 <h2 class="anchored" data-anchor-id="lezárás-költség-és-biztonság">Lezárás – költség és biztonság</h2>
-<p>Ha létrehoztad a saját Lambda triggert, először távolítsd el a hozzá tartozó eseménykonfigurációt a saját bucketből / függvényből, majd töröld a saját, már nem szükséges Lambda-függvényt és – ha engedélyezett, és nincs rá szükség – a hozzá tartozó saját CloudWatch naplócsoportot. Az előkészített szerepkört ne töröld. A saját EC2 és S3 erőforrásokat az <a href="../aws/alapfeladatok.html#a15-költségek-és-lezárás">A15</a> szerint rendezd; a bucket ürítésekor a létrehozott másolatokra is figyelj. Zárd le a munkamenetet a labor előírása szerint.</p>
-<p><a href="../aws/academy-laborok.html">Academy laborok és alternatív útvonal →</a></p>
+<p>Ha később folytatod a B blokkot, ne töröld a még szükséges S3 vagy Lambda erőforrásokat. Ha a C blokkot otthon folytatod, a saját EC2-t ne töröld, csak állítsd le az óra végén (Stop), majd otthon indítsd újra. A labor munkamenetét a saját Academy szabályai szerint zárd le; az erőforrások megőrzése és az újraindítás a labor típusától és lejáratától függ.</p>
+<p>Ha a B blokkot végleg befejezted és létrehoztad a saját Lambda triggert, először távolítsd el a hozzá tartozó eseménykonfigurációt a saját bucketből / függvényből, majd töröld a saját, már nem szükséges Lambda-függvényt és – ha engedélyezett, és nincs rá szükség – a hozzá tartozó saját CloudWatch naplócsoportot. Az előkészített szerepkört ne töröld. A már nem használt saját EC2 és S3 erőforrásokat az <a href="../aws/alapfeladatok.html#a15-költségek-és-lezárás">A15</a> szerint rendezd; a bucket ürítésekor a létrehozott másolatokra is figyelj. A végleges erőforrás-törlésre csak az összes folytatni kívánt gyakorlat után kerüljön sor.</p>
+<p><a href="../aws/konteneres-feladatok.html">C – Konténeres feladatok →</a> · <a href="../aws/academy-laborok.html">Academy laborok és alternatív útvonal →</a></p>
 
 
 </section>

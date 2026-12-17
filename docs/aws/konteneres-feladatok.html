@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>C – AWS konténeres feladatok – Felhős rendszerek</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d47e37883564f85ed5f297e45bf30d6e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Felhős rendszerek</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Kezdőlap</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../azure/index.html"> 
+<span class="menu-text">Microsoft Azure</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../aws/index.html" aria-current="page"> 
+<span class="menu-text">Amazon Web Services</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../aws/konteneres-feladatok.html">C – AWS konténeres feladatok</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Amazon Web Services – gyakorlat</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/alapfeladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A – AWS alapfeladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/kiegeszito-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B – AWS kiegészítő feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/konteneres-feladatok.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">C – AWS konténeres feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AWS Academy laborútvonal</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tartalom</h2>
+   
+  <ul>
+  <li><a href="#c01-security-group-konténeres-webalkalmazás-elérése" id="toc-c01-security-group-konténeres-webalkalmazás-elérése" class="nav-link active" data-scroll-target="#c01-security-group-konténeres-webalkalmazás-elérése">C01 – Security Group: konténeres webalkalmazás elérése</a></li>
+  <li><a href="#c02-docker-és-git-telepítése" id="toc-c02-docker-és-git-telepítése" class="nav-link" data-scroll-target="#c02-docker-és-git-telepítése">C02 – Docker és Git telepítése</a></li>
+  <li><a href="#c03-coffee-shop-projekt-átvitele" id="toc-c03-coffee-shop-projekt-átvitele" class="nav-link" data-scroll-target="#c03-coffee-shop-projekt-átvitele">C03 – Coffee Shop projekt átvitele</a></li>
+  <li><a href="#c04-git-és-saját-docker-image" id="toc-c04-git-és-saját-docker-image" class="nav-link" data-scroll-target="#c04-git-és-saját-docker-image">C04 – Git és saját Docker-image</a></li>
+  <li><a href="#c05-docker-hálózat-volume-és-redis" id="toc-c05-docker-hálózat-volume-és-redis" class="nav-link" data-scroll-target="#c05-docker-hálózat-volume-és-redis">C05 – Docker-hálózat, volume és Redis</a></li>
+  <li><a href="#c06-webalkalmazás-futtatása" id="toc-c06-webalkalmazás-futtatása" class="nav-link" data-scroll-target="#c06-webalkalmazás-futtatása">C06 – Webalkalmazás futtatása</a></li>
+  <li><a href="#c07-az-adatok-tartós-tárolásának-ellenőrzése" id="toc-c07-az-adatok-tartós-tárolásának-ellenőrzése" class="nav-link" data-scroll-target="#c07-az-adatok-tartós-tárolásának-ellenőrzése">C07 – Az adatok tartós tárolásának ellenőrzése</a></li>
+  <li><a href="#c08-docker-ec2-n-és-menedzselt-konténerszolgáltatások" id="toc-c08-docker-ec2-n-és-menedzselt-konténerszolgáltatások" class="nav-link" data-scroll-target="#c08-docker-ec2-n-és-menedzselt-konténerszolgáltatások">C08 – Docker EC2-n és menedzselt konténerszolgáltatások</a></li>
+  <li><a href="#lezárás-költség-és-biztonság" id="toc-lezárás-költség-és-biztonság" class="nav-link" data-scroll-target="#lezárás-költség-és-biztonság">Lezárás – költség és biztonság</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">C – AWS konténeres feladatok</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hero">
+<p><strong>Cél:</strong> a korábbi IT-Architektúra AWS Sandbox gyakorlat mintájára saját Docker-image készítése, többkonténeres webalkalmazás futtatása és az adatok megőrzése. A meglévő Amazon Linux EC2 virtuális gépet használjuk, így nincs szükség új virtuális gépre.</p>
+</div>
+<p>A teljes blokk becsült aktív ideje 35–45 perc, a letöltések és az első image build idején felül. Az A blokk meglévő gépe és az SSH-kapcsolat elegendő; a B blokk (S3 és Lambda) nem előfeltétel. A forráskódot készen kapod, nem kell Python-programot írni.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/aws-c-overview.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>A C blokk áttekintése: saját EC2, Apache, Docker-image, két konténer és Redis volume</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Előfeltételek – otthoni folytatás">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Előfeltételek – otthoni folytatás
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A C blokk Linux-parancsait <strong>a saját, futó EC2 virtuális gép SSH-termináljában (Bash)</strong> kell futtatni. A CloudShell önmagában nem helyettesíti az EC2 gépet. A B blokk elvégzése nem előfeltétel.</p>
+<ol type="1">
+<li><p>Indítsd el ugyanazt az AWS Academy labort (Start Lab), nyisd meg a konzolt, válaszd ki az A blokk régióját. Ellenőrizd, hogy a kurzus még aktív.</p></li>
+<li><p>EC2 → Instances: keresd a saját <code>cloud-business-ec2</code> gépedet. Ha <code>Stopped</code> állapotú, válaszd az <strong>Instance state → Start instance</strong> lehetőséget. Várd meg a Running állapotot és a sikeres status checks-t. Ha törölted, vagy a labor nem őrizte meg, hozd létre újra az <a href="../aws/alapfeladatok.html#a03-vpc-és-publikus-alhálózat">A03–A06</a> alapján; az Apache/Cloud Business párhuzamos működéséhez ismételd meg az A08–A09-et is.</p></li>
+<li><p>Ellenőrizd az aktuális publikus IPv4-címet. A Stop → Start után az automatikusan kiosztott publikus IP megváltozhat.</p></li>
+<li><p>A Security Group SSH (22) és HTTP (80) szabályát ellenőrizd; az otthoni publikus IP általában eltér az egyetemitől. Szükség esetén állítsd át a saját szabályok forrását <strong>My IP / saját publikus IPv4 /32</strong> értékre. A C01-ben adjuk hozzá a 8080-as portot.</p></li>
+<li><p>Saját számítógépen PowerShellből használd a megőrzött saját vagy az Academy által előírt PEM-kulcsot és az <strong>új, aktuális IP-címet</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$key</span> <span class="op">=</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\SAJAT_KULCS.pem"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$ip</span> <span class="op">=</span> <span class="st">"AKTUALIS_EC2_PUBLIC_IP"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ssh <span class="op">-</span>i <span class="st">"</span><span class="va">$key</span><span class="st">"</span> ec2-user@<span class="va">$ip</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Az SSH-kapcsolatban ellenőrizd, hogy az Amazon Linux gépeden vagy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Csak ezután add ki a Docker-telepítési és konténeres parancsokat. Az SCP (fájlátvitel) parancsokat viszont külön <strong>helyi PowerShell</strong> ablakban futtasd.</p></li>
+</ol>
+<p>Ha már elkezdted a C blokkot, az újraindított EC2-n ellenőrizd a Docker szolgáltatás és a saját konténerek állapotát: <code>sudo systemctl start docker</code>, <code>sudo docker ps -a</code>. Ha a saját <code>coffee-db</code> és <code>coffee-web</code> konténerek megmaradtak, indítsd el előbb a Redis-t, majd a webet; nem kell ismét létrehoznod azonos néven.</p>
+<p>Ha lejárt a kurzus vagy nincs megfelelő laborhozzáférésed, jelezd az oktatónak. Ne használj saját, fizetős AWS-fiókot a gyakorlathoz.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ha az A blokk EC2 példánya megvan, ne indíts új gépet, és ne töröld a meglévőt. A Cloud Business weboldal már a 80-as portot használja, ezért a konténeres alkalmazást a <strong>8080-as hostporton</strong> fogjuk publikálni. A 5000-es és 6379-es portot ne nyisd meg a Security Groupban.</p>
+</div>
+</div>
+<section id="c01-security-group-konténeres-webalkalmazás-elérése" class="level2">
+<h2 class="anchored" data-anchor-id="c01-security-group-konténeres-webalkalmazás-elérése">C01 – Security Group: konténeres webalkalmazás elérése</h2>
+<p><strong>Platform:</strong> AWS Console → EC2 → Instances → saját gép → Security.</p>
+<p>Keresd meg a saját EC2-höz tartozó Security Groupot, válaszd az <strong>Edit inbound rules</strong> lehetőséget, és adj hozzá egy új szabályt:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Beállítás</th>
+<th>Érték</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Type</td>
+<td>Custom TCP</td>
+</tr>
+<tr class="even">
+<td>Port range</td>
+<td>8080</td>
+</tr>
+<tr class="odd">
+<td>Source</td>
+<td>My IP (saját publikus IPv4 /32)</td>
+</tr>
+<tr class="even">
+<td>Description</td>
+<td>Coffee Shop</td>
+</tr>
+</tbody>
+</table>
+<p>A korábbi SSH (22) és HTTP (80) szabályok maradjanak változatlanul. A saját IP-címed változhat; ha a port a gépen működik, de kívülről nem érhető el, ellenőrizd a forráscímet.</p>
+<p><strong>Ellenőrzés:</strong> a 8080-as TCP-port saját IP-ről engedélyezett, a Redishez nincs publikus szabály.</p>
+</section>
+<section id="c02-docker-és-git-telepítése" class="level2">
+<h2 class="anchored" data-anchor-id="c02-docker-és-git-telepítése">C02 – Docker és Git telepítése</h2>
+<p><strong>Platform:</strong> meglévő EC2 Bash (SSH, A06).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> /</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install <span class="at">-y</span> docker git unzip</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> docker</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker <span class="at">--version</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">--rm</span> hello-world</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>docker</code> csomagot Amazon Linux 2023 alatt a DNF csomagkezelővel telepítjük. A Docker-parancsokhoz <code>sudo</code>-t használunk. Ha az első letöltés nem sikerül, ellenőrizd az internetkapcsolatot a VM-en, a lemez szabad helyét és a hibaüzenetet. Ne futtass teljes rendszerszintű Docker/prune takarítást egy esetleg megosztott gépen.</p>
+<p><strong>Ellenőrzés:</strong> Docker verziója megjelenik, a <code>hello-world</code> futtatása sikeres.</p>
+</section>
+<section id="c03-coffee-shop-projekt-átvitele" class="level2">
+<h2 class="anchored" data-anchor-id="c03-coffee-shop-projekt-átvitele">C03 – Coffee Shop projekt átvitele</h2>
+<p><strong>Platform:</strong> helyi PowerShell, majd az EC2 Bash.</p>
+<p>Töltsd le a <a href="../files/aws/coffee-shop-aws.zip">Coffee Shop AWS projektet (ZIP)</a>. A fájl neve legyen pontosan <code>coffee-shop-aws.zip</code> (ha a böngésző sorszámot tett a végére, a tényleges fájlnévvel dolgozz).</p>
+<p>Új helyi PowerShell ablakban:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$key</span> <span class="op">=</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\SAJAT_KULCS.pem"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">$ip</span> <span class="op">=</span> <span class="st">"SAJAT_EC2_PUBLIC_IP"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>scp <span class="op">-</span>i <span class="st">"</span><span class="va">$key</span><span class="st">"</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\coffee-shop-aws.zip"</span> <span class="st">"ec2-user@</span><span class="pp">${</span><span class="va">ip</span><span class="pp">}</span><span class="st">:~/coffee-shop-aws.zip"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>EC2 Bash:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/coffee-shop-aws</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="at">-o</span> ~/coffee-shop-aws.zip <span class="at">-d</span> ~/coffee-shop-aws</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/coffee-shop-aws</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> Dockerfile</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ha más csatlakozási módot használsz, az oktató által jóváhagyott fájlátvitellel juttasd az EC2-re a fájlokat.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fájl</th>
+<th>Funkció</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>app.py</code></td>
+<td>Flask alkalmazás, webes rendelések, Redis kapcsolat</td>
+</tr>
+<tr class="even">
+<td><code>Dockerfile</code></td>
+<td>az alkalmazás image-ének felépítése</td>
+</tr>
+<tr class="odd">
+<td><code>requirements.txt</code></td>
+<td>Python-függőségek</td>
+</tr>
+<tr class="even">
+<td><code>.dockerignore</code></td>
+<td>a buildből kizárt fájlok</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ellenőrzés:</strong> mind a négy fájl az EC2 projektmappájában található.</p>
+</section>
+<section id="c04-git-és-saját-docker-image" class="level2">
+<h2 class="anchored" data-anchor-id="c04-git-és-saját-docker-image">C04 – Git és saját Docker-image</h2>
+<p><strong>Platform:</strong> EC2 Bash, <code>~/coffee-shop-aws</code>.</p>
+<p>A Dockerfile a Python alap-image-re épül. A Gunicorn a konténeren belül az 5000-es porton fut, a Redis kapcsolatot a környezeti változó határozza meg.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> python:3.12-slim</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WORKDIR</span> /app</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> requirements.txt .</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> <span class="at">-r</span> requirements.txt</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> app.py .</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">EXPOSE</span> 5000</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">"gunicorn"</span>, <span class="st">"--bind"</span>, <span class="st">"0.0.0.0:5000"</span>, <span class="st">"app:app"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hozz létre egy helyi Git repositoryt (nincs szükség GitHub-fiókra), majd építsd fel az image-et:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/coffee-shop-aws</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">"Cloud Business Lab"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">"lab@example.com"</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial AWS Coffee Shop"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker build <span class="at">-t</span> coffee-app:v1 .</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker images coffee-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A Git csak a forráskód verzióit tárolja; a Docker build futtatható image-et állít elő. Az első build a Docker Hubról tölti le a Python-image-et és a szükséges Python-csomagokat.</p>
+<p><strong>Ellenőrzés:</strong> a <code>coffee-app:v1</code> image szerepel a listában.</p>
+</section>
+<section id="c05-docker-hálózat-volume-és-redis" class="level2">
+<h2 class="anchored" data-anchor-id="c05-docker-hálózat-volume-és-redis">C05 – Docker-hálózat, volume és Redis</h2>
+<p><strong>Platform:</strong> EC2 Bash.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker network create coffee-net</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker volume create coffee-data</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker network ls</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker volume ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A közös hálózat lehetővé teszi a konténernevek DNS-feloldását. A Redis adatait a konténer írható rétegétől elkülönített, elnevezett volume-ban tároljuk.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> coffee-db <span class="dt">\</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--network</span> coffee-net <span class="dt">\</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> coffee-data:/data <span class="dt">\</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  redis:7-alpine <span class="dt">\</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  redis-server <span class="at">--appendonly</span> yes</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker exec coffee-db redis-cli PING</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ha a Redis még csak indul, néhány másodperc múlva ismételd meg a PING-et. A Redis portját nem publikáljuk a hoston.</p>
+<p>Ha korábban már próbáltad a C blokkot, a meglévő saját hálózatot és kötetet használhatod; azonos nevű korábbi konténer esetén előbb ellenőrizd, melyik a sajátod. Ne törölj másik alkalmazáshoz tartozó konténert.</p>
+<p><strong>Ellenőrzés:</strong> a <code>coffee-net</code> és <code>coffee-data</code> létezik, a Redis válasza <code>PONG</code>.</p>
+</section>
+<section id="c06-webalkalmazás-futtatása" class="level2">
+<h2 class="anchored" data-anchor-id="c06-webalkalmazás-futtatása">C06 – Webalkalmazás futtatása</h2>
+<p><strong>Platform:</strong> EC2 Bash, majd helyi böngésző.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> coffee-web <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--network</span> coffee-net <span class="dt">\</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 8080:5000 <span class="dt">\</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> REDIS_HOST=coffee-db <span class="dt">\</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  coffee-app:v1</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker ps</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--fail</span> http://localhost:8080/health</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A Gunicorn indulása után a health check eredménye: <code>{"status":"ok"}</code>. Hiba esetén nézz meg néhány naplósort, és próbáld meg újra:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker logs <span class="at">--tail</span> 30 coffee-web</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker logs <span class="at">--tail</span> 30 coffee-db</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nyisd meg a saját EC2 publikus IP-címével a két weboldalt:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>URL</th>
+<th>Szolgáltatás</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>http://SAJAT_IP</code></td>
+<td>Cloud Business, Apache közvetlenül az EC2-n</td>
+</tr>
+<tr class="even">
+<td><code>http://SAJAT_IP:8080</code></td>
+<td>Cloud Coffee Shop, Dockerben futó Flask + Redis</td>
+</tr>
+</tbody>
+</table>
+<p>Adj le 3 Espresso és 2 Cappuccino rendelést. Üres Redis esetén a kezdőpont 0, az elvárt eredmény 3850 Ft (3 × 650 + 2 × 950).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker exec coffee-db redis-cli MGET espresso cappuccino</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Ellenőrzés:</strong> a két weboldal egyszerre működik, a két konténer fut, az új Redis-adatbázis esetében a lekérdezés 3 és 2 értéket ad. Ha korábbi saját rendeléseid vannak a kötetben, az eltérés érthető: az új rendelések számával nőnek a számlálók.</p>
+</section>
+<section id="c07-az-adatok-tartós-tárolásának-ellenőrzése" class="level2">
+<h2 class="anchored" data-anchor-id="c07-az-adatok-tartós-tárolásának-ellenőrzése">C07 – Az adatok tartós tárolásának ellenőrzése</h2>
+<p><strong>Platform:</strong> EC2 Bash.</p>
+<p>A Docker-konténer lecserélhető, az adat viszont a volume-ban maradhat. Állítsd le a webalkalmazást, majd cseréld le a saját Redis-konténert. <strong>A coffee-data volume-ot ne töröld a teszt során.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker stop coffee-web</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker stop coffee-db</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker rm coffee-db</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> coffee-db <span class="dt">\</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--network</span> coffee-net <span class="dt">\</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> coffee-data:/data <span class="dt">\</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  redis:7-alpine <span class="dt">\</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  redis-server <span class="at">--appendonly</span> yes</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker exec coffee-db redis-cli PING</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker exec coffee-db redis-cli MGET espresso cappuccino</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker start coffee-web</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ha a Redis még nem áll készen, várj néhány másodpercet, ellenőrizd újra a PING és MGET eredményét. Amikor mindkét konténer újra fut, frissítsd a Coffee Shop weboldalát. A korábbi rendelési számok megmaradnak, noha a Redis konténert töröltük és újra létrehoztuk.</p>
+<p><strong>Ellenőrzés:</strong> a rendelési számlálók és árbevétel változatlanok.</p>
+</section>
+<section id="c08-docker-ec2-n-és-menedzselt-konténerszolgáltatások" class="level2">
+<h2 class="anchored" data-anchor-id="c08-docker-ec2-n-és-menedzselt-konténerszolgáltatások">C08 – Docker EC2-n és menedzselt konténerszolgáltatások</h2>
+<p><strong>Platform:</strong> AWS Console, összehasonlítás; nem szükséges új erőforrás.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker ps</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker images</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker network ls</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker volume ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eszköz</th>
+<th>Szerepe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Docker Engine a saját EC2 gépen</td>
+<td>konténerek futtatása, a gép üzemeltetése a mi feladatunk</td>
+</tr>
+<tr class="even">
+<td>Amazon ECR</td>
+<td>konténer-image-ek tárolása és verziózása</td>
+</tr>
+<tr class="odd">
+<td>Amazon ECS</td>
+<td>konténeres feladatok és szolgáltatások koordinálása</td>
+</tr>
+<tr class="even">
+<td>AWS Fargate</td>
+<td>ECS konténerek futtatása saját EC2 gép kezelése nélkül</td>
+</tr>
+<tr class="odd">
+<td>Azure Container Registry / Container Apps</td>
+<td>hasonló célú Azure szolgáltatások, de nem pontosan azonos működés</td>
+</tr>
+</tbody>
+</table>
+<p>Gondold át: hogyan telepítenéd a saját image-et menedzselt AWS szolgáltatásra? Miért kell elkülöníteni a tartós adatokat az újraindítható alkalmazástól?</p>
+<p>Ha az oktató a Cloud Developing irányított konténerlaborját (például Lab 8.1 vagy Lab 8.2, amennyiben elérhető) is kijelöli, abban a hivatalos útmutató alapján folytasd; az adott labor környezete és IAM-jogosultságai eltérhetnek.</p>
+<p><strong>Ellenőrzés:</strong> meg tudod különböztetni az image-et, a konténert, a Docker-hálózatot, a volume-ot, egy konténerregisztert és egy menedzselt futtatási szolgáltatást.</p>
+<p><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html">AWS ECS dokumentáció</a></p>
+</section>
+<section id="lezárás-költség-és-biztonság" class="level2">
+<h2 class="anchored" data-anchor-id="lezárás-költség-és-biztonság">Lezárás – költség és biztonság</h2>
+<p>Ha végleg befejezted a Coffee Shop gyakorlatot, állítsd le és távolítsd el a saját két konténert. Ha még később folytatod, csak állítsd le a két konténert és a VM-et, ne töröld a konténereket vagy a kötetet; a labor megőrzési szabályait ellenőrizd.</p>
+<p>Végleges takarítás:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker stop coffee-web coffee-db</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker rm coffee-web coffee-db</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker network rm coffee-net</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>coffee-data</code> kötetet csak akkor töröld, ha már biztosan nincs szükséged a rendelési adatokra:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker volume rm coffee-data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A képzeletbeli vállalkozás weboldala továbbra is fut az Apache szolgáltatáson. A további használat hiányában az AWS konzolon töröld a saját C01 8080-as szabályodat, majd az <a href="../aws/alapfeladatok.html#a15-költségek-és-lezárás">A15</a> és a <a href="../aws/kiegeszito-feladatok.html">B blokk lezárása</a> szerinti erőforrásokat. Végül zárd le a labort.</p>
+<p><a href="../aws/index.html">AWS gyakorlat áttekintése →</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Felhős rendszerek · Gyakorlati tananyag</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

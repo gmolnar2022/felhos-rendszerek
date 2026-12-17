@@ -30,6 +30,7 @@ website:
         - aws/index.qmd
         - aws/alapfeladatok.qmd
         - aws/kiegeszito-feladatok.qmd
+        - aws/konteneres-feladatok.qmd
         - aws/academy-laborok.qmd
   page-footer:
     center: "Felhős rendszerek · Gyakorlati tananyag"

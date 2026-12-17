@@ -150,6 +150,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../aws/konteneres-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C – AWS konténeres feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">AWS Academy laborútvonal</span></a>
   </div>
@@ -164,7 +170,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tartalom</h2>
    
   <ul>
-  <li><a href="#a-gyakorlat-két-része" id="toc-a-gyakorlat-két-része" class="nav-link active" data-scroll-target="#a-gyakorlat-két-része">A gyakorlat két része</a></li>
+  <li><a href="#a-gyakorlat-három-része" id="toc-a-gyakorlat-három-része" class="nav-link active" data-scroll-target="#a-gyakorlat-három-része">A gyakorlat három része</a></li>
   <li><a href="#melyik-környezetben-dolgozunk" id="toc-melyik-környezetben-dolgozunk" class="nav-link" data-scroll-target="#melyik-környezetben-dolgozunk">Melyik környezetben dolgozunk?</a></li>
   <li><a href="#letölthető-fájlok" id="toc-letölthető-fájlok" class="nav-link" data-scroll-target="#letölthető-fájlok">Letölthető fájlok</a></li>
   <li><a href="#szolgáltatáspárok" id="toc-szolgáltatáspárok" class="nav-link" data-scroll-target="#szolgáltatáspárok">Szolgáltatáspárok</a></li>
@@ -194,7 +200,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="hero">
-<p>A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást is.</p>
+<p>A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást, valamint a többkonténeres alkalmazásfuttatást is.</p>
 </div>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -218,39 +224,45 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<section id="a-gyakorlat-két-része" class="level2">
-<h2 class="anchored" data-anchor-id="a-gyakorlat-két-része">A gyakorlat két része</h2>
+<section id="a-gyakorlat-három-része" class="level2">
+<h2 class="anchored" data-anchor-id="a-gyakorlat-három-része">A gyakorlat három része</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>A – <a href="../aws/alapfeladatok.html">Alapfeladatok</a></th>
 <th>B – <a href="../aws/kiegeszito-feladatok.html">Kiegészítő feladatok</a></th>
+<th>C – <a href="../aws/konteneres-feladatok.html">Konténeres feladatok</a></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>AWS Academy labor, konzol, IAM</td>
 <td>AWS CloudShell és CLI</td>
+<td>Security Group, Docker, Git</td>
 </tr>
 <tr class="even">
 <td>VPC, subnet, útvonal, Security Group</td>
 <td>S3 parancssorból, Python SDK</td>
+<td>Saját Docker-image</td>
 </tr>
 <tr class="odd">
 <td>EC2, Amazon Linux, SSH, Apache</td>
 <td>Lambda és JSON tesztesemény</td>
+<td>Docker-hálózat, Redis</td>
 </tr>
 <tr class="even">
 <td>S3, presigned URL, üzleti adatok</td>
 <td>CSV automatikus feldolgozása, S3 esemény</td>
+<td>Flask webalkalmazás, két konténer</td>
 </tr>
 <tr class="odd">
 <td>CloudWatch, költségkezelés</td>
 <td>Felhőarchitektúra: EC2 vagy serverless?</td>
+<td>Tartós tárolás, ECR/ECS/Fargate</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Becsült aktív munka:</strong> A blokk 115–140 perc, B blokk 70–90 perc. A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B blokk gyorsabban haladóknak, illetve önálló gyakorlásra szolgál.</p>
+<p><strong>Becsült aktív munka:</strong> A blokk 115–140 perc, B blokk 70–90 perc, C blokk 35–45 perc (első buildtől függően). A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B és C blokkból az oktató az óra időkeretéhez igazodva választ; a C blokk közvetlenül az A után is elvégezhető.</p>
 </section>
 <section id="melyik-környezetben-dolgozunk" class="level2">
 <h2 class="anchored" data-anchor-id="melyik-környezetben-dolgozunk">Melyik környezetben dolgozunk?</h2>
@@ -262,10 +274,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Az Azure-gyakorlat eredeti, fiktív adatait használjuk újra.</p>
 <ul>
 <li><a href="../files/azure/sales.csv">Értékesítési adatok (sales.csv)</a></li>
-<li><a href="../files/azure/cloud-business.zip">Cloud Business weboldal (ZIP)</a></li>
+<li><a href="../files/aws/cloud-business.zip">Cloud Business weboldal (ZIP)</a></li>
 <li><a href="../files/azure/report.sh">Üzleti jelentés (report.sh)</a></li>
 <li><a href="../files/aws/lambda_function.py">Lambda-függvény forráskódja</a></li>
 <li><a href="../files/aws/test-event.json">Lambda tesztesemény (JSON)</a></li>
+<li><a href="../files/aws/coffee-shop-aws.zip">Coffee Shop AWS projekt (ZIP)</a></li>
 </ul>
 </section>
 <section id="szolgáltatáspárok" class="level2">
@@ -333,6 +346,16 @@ ul.task-list li input[type="checkbox"] {
 <td>Eseményvezérelt kód</td>
 <td>Azure Functions</td>
 <td>Lambda</td>
+</tr>
+<tr class="odd">
+<td>Konténer-image tárolása</td>
+<td>Azure Container Registry</td>
+<td>Amazon ECR</td>
+</tr>
+<tr class="even">
+<td>Menedzselt konténerfuttatás</td>
+<td>Azure Container Apps / ACI</td>
+<td>Amazon ECS + Fargate (hasonló cél, eltérő működés)</td>
 </tr>
 </tbody>
 </table>

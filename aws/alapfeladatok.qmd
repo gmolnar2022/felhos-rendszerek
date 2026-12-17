@@ -7,6 +7,8 @@ sidebar: aws
 **Cél:** AWS Academy környezetben ugyanannak az üzleti rendszernek a felépítése, amelyet az Azure-gyakorlaton már megismertél. Az A blokkhoz nincs szükség programozási előképzettségre.
 :::
 
+![Az A blokk áttekintése: AWS Academy, VPC, EC2, S3, adatfeldolgozás és CloudWatch](../images/aws-a-overview.png){width=100%}
+
 ::: {.callout-important}
 A feladatok saját erőforrások létrehozását engedélyező laborban értendők. Mindig tartsd be az adott Academy labor utasításait. Ha a létrehozás jogosultsági hibát ad, ne módosíts IAM-szabályzatokat, ne próbálkozz másik fiókkal vagy régióval önállóan. Használd az oktató által kijelölt irányított laborutat. Privát kulcsot, ideiglenes AWS-hitelesítő adatot és presigned URL-t ne küldj be.
 :::
@@ -160,7 +162,7 @@ Az Azure-gyakorlat Nginx webszervere helyett most Apache HTTP Servert használun
 
 **Platform:** helyi PowerShell és EC2 Bash.
 
-Töltsd le az előző alkalommal használt [HTML-weboldalt](../files/azure/cloud-business.zip), és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az `index.html` fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.
+Töltsd le a [Cloud Business AWS HTML-weboldalt](../files/aws/cloud-business.zip), és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az `index.html` fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.
 
 ```powershell
 $key = "$env:USERPROFILE\Downloads\SAJAT_KULCS.pem"
@@ -177,7 +179,7 @@ curl -I http://localhost
 
 Frissítsd a publikus IP-címet a böngészőben. Ha a labor nem támogatja az SCP-t, a forrás HTML-jét az oktató által jóváhagyott fájlátvitellel vagy terminálos szövegszerkesztővel másold a gépre.
 
-**Ellenőrzés:** ugyanaz a Cloud Business weboldal jelenik meg, mint Azure-ban; az EC2 biztosítja a számítási környezetet.
+**Ellenőrzés:** a Cloud Business weboldal AWS-felirattal jelenik meg; az EC2 biztosítja a számítási környezetet.
 
 ## A10 – Amazon S3 bucket
 
@@ -202,7 +204,7 @@ A bucket neve globálisan egyedi az adott AWS-partíción belül. A bucket nem u
 
 **Platform:** S3 konzol.
 
-1. Töltsd le a [sales.csv](../files/azure/sales.csv) fájlt.
+1. Töltsd le a [sales.csv](../files/azure/sales.csv) fájlt. **Feltöltés előtt ellenőrizd a nevet.** Ha a böngésző például `sales (2).csv` néven mentette, nevezd vissza pontosan `sales.csv`-re. A B blokkban a pontos, kis- és nagybetűérzékeny objektumkulcsra hivatkozunk.
 2. Saját bucket → Objects → Upload → Add files → válaszd ki a CSV-t → Upload.
 3. Kattints a fájl nevére, vizsgáld meg az Object URL-t, méretet és key-t.
 4. Próbáld ki a konzol Download funkcióját. Ezután a normál Object URL-t nyisd meg inkognitóablakban, bejelentkezés nélkül.
@@ -250,7 +252,7 @@ unset S3_URL
 cat sales.csv
 ```
 
-A `read` után Enterrel válaszd le a linket; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.
+A link beillesztése után Enterrel fejezd be a beolvasást; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.
 
 ```bash
 awk -F';' 'NR>1 {s+=$2} END {print s}' sales.csv
@@ -258,17 +260,30 @@ awk -F';' 'NR>1 {s+=$3} END {print s}' sales.csv
 tail -n +2 sales.csv | sort -t';' -k3,3nr
 ```
 
-| Eredmény | Érték |
-|---|---|
-| Összmennyiség | 325 |
-| Összes árbevétel | 122 000 Ft |
-| Legnagyobb árbevételű termék | Sandwich (45 000 Ft) |
+Az első parancs kimenete `325`, a másodiké `122000`. A harmadik parancs a fejléc nélkül, árbevétel szerint csökkenően rendezi a teljes CSV-t:
+
+```text
+Sandwich;75;45000
+Coffee;120;36000
+Cake;50;25000
+Tea;80;16000
+```
+
+Ha csak a legnagyobb árbevételű terméket szeretnéd megjeleníteni:
+
+```bash
+tail -n +2 sales.csv | sort -t';' -k3,3nr | head -n 1
+```
+
+Kimenet: `Sandwich;75;45000` (75 darab, 45 000 Ft).
 
 **Ellenőrzés:** az Azure-gyakorlatban kapott eredményekkel megegyező értékeket kapsz; most az S3 tárolja az adatot, az EC2 dolgozza fel.
 
 ## A14 – CloudWatch monitorozás
 
-**Platform:** EC2 → Instances → saját gép → Monitoring, illetve CloudWatch → Metrics → All metrics → EC2 → Per-Instance Metrics.
+**Platform:** EC2 → Instances → saját gép → Monitoring, vagy CloudWatch → Metrics → **Classic metrics** (korábbi felületen All metrics) → EC2 → Per-Instance Metrics → saját Instance ID → CPUUtilization.
+
+Elsőként az EC2 Monitoring fület ajánljuk. Nem kell Dashboardot vagy Metrics Explorert létrehozni; az Explorer From mezőjének címke-lekérdezését a hallgatói szerepkör `tag:GetResources` jogosultságának hiánya korlátozhatja.
 
 Elsőként vizsgáld meg a CPUUtilization grafikont. A basic monitoring a CPU metrikáját jellemzően 5 perces felbontásban közli, ezért a rövid terhelés esetleg kevésbé látszik. Ne kapcsolj be díjköteles részletes monitorozást.
 
@@ -300,10 +315,10 @@ Ha a jogosultság engedi, nézd meg a Billing and Cost Management, Cost Explorer
 | NAT Gateway | idő és adatfeldolgozás (itt nem hozunk létre) |
 | CloudWatch | például részletes metrikák, naplózás |
 
-Ha folytatod a B blokkot, tartsd meg a szükséges saját bucketet, és az EC2-t csak akkor futtasd tovább, ha szükséges. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.
+Ha a B vagy C blokkot otthon folytatod, **ne töröld (Terminate) az EC2-t és ne ürítsd a szükséges S3 bucketet**. A B blokk CloudShell-lekérdezéseihez nem szükséges futó EC2 (a B02-höz meglévő példány kell), a C blokkhoz viszont a gépet újra el kell indítani. Az óra végén a saját EC2-t állítsd le (Stop), ha otthon folytatod. Jegyezd fel a régiót, az Instance ID-t, az S3 bucket pontos nevét és az SSH-kulcs fájlnevét. Tartsd meg a privát kulcsot biztonságos helyen; ne küldd el senkinek. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.
 
-Végleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ne feltételezd, hogy az End Lab minden erőforrást véglegesen töröl vagy hogy a munkád megmarad.
+Végleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ha később folytatod, az adott labor előírása szerint zárd az aktuális munkamenetet, de csak a végleges lezárásnál töröld a megtartandó erőforrásokat. Egyes Academy környezetek a munkamenetek között megtartják, mások törölhetik az erőforrásokat; ellenőrizd a kurzus lejáratát és mentsd az eredményeidet. Lejárt kurzus esetén a hozzáférés nem garantált.
 
 **Ellenőrzés:** a szükségtelen saját erőforrások nem maradtak aktívak, tudod, hogy a Stop és a Terminate különbözik.
 
-[Kiegészítő feladatok →](kiegeszito-feladatok.qmd)
+[B – Kiegészítő feladatok →](kiegeszito-feladatok.qmd) · [C – Konténeres feladatok →](konteneres-feladatok.qmd)

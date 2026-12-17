@@ -28,13 +28,14 @@ Az irányított VPC-labor összetettebb topológiát (privát subnetet, NAT Gate
 | S3 műveletek SDK-val | B03–B04 | objektum lekérdezése Pythonból |
 | Lambda / serverless | B05–B06 | JSON-esemény, handler, execution role |
 | S3 esemény által indított feldolgozás | B07 | trigger, aszinkron futás, napló |
+| Konténeres alkalmazás / menedzselt konténerfuttatás (Lab 8.1 / 8.2, ha elérhető) | C01–C08 | Docker, hálózat, volumen; ECS és Fargate |
 | API Gateway vagy DynamoDB | további önálló tanulás | API és adatbázis integráció; az órai alapfeladatnak nem feltétele |
 
 Az adott kurzus laborfeladatai a saját Academy kurzusodban találhatók. A jelen oldalon nem másoljuk át a zárt laborleírásokat, és nem feltételezünk minden kurzusverzióban azonos sorszámokat.
 
 ## Választható teljesítési út
 
-- **Saját sandbox esetén:** A01–A15 összefüggő Cloud Business gyakorlat, B01–B08 opcionális.
+- **Saját sandbox esetén:** A01–A15 összefüggő Cloud Business gyakorlat, B01–B08 és C01–C08 opcionális. A C blokk B nélkül is végezhető.
 - **Irányított labor esetén:** a kijelölt VPC/EC2 labor alapján teljesítsd a megfelelő célokat. Az oktató dönti el, hogy a többi feladatot melyik külön laborban, önálló sandboxban vagy bemutatóként dolgozzuk fel. A B05 helyi Python-teszt önállóan is használható.
 - **Jogosultsági hiba esetén:** jegyezd fel a szolgáltatást és a hiba rövid típusát (titkok nélkül); az oktató jelzi a helyettesítő feladatot. Ne módosíts IAM-szabályokat és ne válts fizetős fiókra.
 

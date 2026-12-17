@@ -182,6 +182,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../aws/konteneres-feladatok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C – AWS konténeres feladatok</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../aws/academy-laborok.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">AWS Academy laborútvonal</span></a>
   </div>
@@ -238,6 +244,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="hero">
 <p><strong>Cél:</strong> AWS Academy környezetben ugyanannak az üzleti rendszernek a felépítése, amelyet az Azure-gyakorlaton már megismertél. Az A blokkhoz nincs szükség programozási előképzettségre.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/aws-a-overview.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Az A blokk áttekintése: AWS Academy, VPC, EC2, S3, adatfeldolgozás és CloudWatch</figcaption>
+</figure>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -488,7 +500,7 @@ Warning
 <section id="a09-cloud-business-weboldal" class="level2">
 <h2 class="anchored" data-anchor-id="a09-cloud-business-weboldal">A09 – Cloud Business weboldal</h2>
 <p><strong>Platform:</strong> helyi PowerShell és EC2 Bash.</p>
-<p>Töltsd le az előző alkalommal használt <a href="../files/azure/cloud-business.zip">HTML-weboldalt</a>, és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az <code>index.html</code> fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.</p>
+<p>Töltsd le a <a href="../files/aws/cloud-business.zip">Cloud Business AWS HTML-weboldalt</a>, és csomagold ki a Letöltések mappába. Új helyi PowerShell ablakban töltsd fel az <code>index.html</code> fájlt. Az előző A06 változók csak az ottani ablakban léteznek, ezért itt ismét add meg őket.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$key</span> <span class="op">=</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\SAJAT_KULCS.pem"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">$ip</span> <span class="op">=</span> <span class="st">"SAJAT_EC2_PUBLIC_IP"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>scp <span class="op">-</span>i <span class="st">"</span><span class="va">$key</span><span class="st">"</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\Downloads\index.html"</span> <span class="st">"ec2-user@</span><span class="pp">${</span><span class="va">ip</span><span class="pp">}</span><span class="st">:/tmp/cloud-business.html"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -496,7 +508,7 @@ Warning
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 644 /tmp/cloud-business.html /var/www/html/index.html</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://localhost</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Frissítsd a publikus IP-címet a böngészőben. Ha a labor nem támogatja az SCP-t, a forrás HTML-jét az oktató által jóváhagyott fájlátvitellel vagy terminálos szövegszerkesztővel másold a gépre.</p>
-<p><strong>Ellenőrzés:</strong> ugyanaz a Cloud Business weboldal jelenik meg, mint Azure-ban; az EC2 biztosítja a számítási környezetet.</p>
+<p><strong>Ellenőrzés:</strong> a Cloud Business weboldal AWS-felirattal jelenik meg; az EC2 biztosítja a számítási környezetet.</p>
 </section>
 <section id="a10-amazon-s3-bucket" class="level2">
 <h2 class="anchored" data-anchor-id="a10-amazon-s3-bucket">A10 – Amazon S3 bucket</h2>
@@ -554,7 +566,7 @@ Warning
 <h2 class="anchored" data-anchor-id="a11-privát-objektum-feltöltése">A11 – Privát objektum feltöltése</h2>
 <p><strong>Platform:</strong> S3 konzol.</p>
 <ol type="1">
-<li>Töltsd le a <a href="../files/azure/sales.csv">sales.csv</a> fájlt.</li>
+<li>Töltsd le a <a href="../files/azure/sales.csv">sales.csv</a> fájlt. <strong>Feltöltés előtt ellenőrizd a nevet.</strong> Ha a böngésző például <code>sales (2).csv</code> néven mentette, nevezd vissza pontosan <code>sales.csv</code>-re. A B blokkban a pontos, kis- és nagybetűérzékeny objektumkulcsra hivatkozunk.</li>
 <li>Saját bucket → Objects → Upload → Add files → válaszd ki a CSV-t → Upload.</li>
 <li>Kattints a fájl nevére, vizsgáld meg az Object URL-t, méretet és key-t.</li>
 <li>Próbáld ki a konzol Download funkcióját. Ezután a normál Object URL-t nyisd meg inkognitóablakban, bejelentkezés nélkül.</li>
@@ -587,41 +599,28 @@ Warning
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fL</span> <span class="st">"</span><span class="va">$S3_URL</span><span class="st">"</span> <span class="at">-o</span> sales.csv</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">S3_URL</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sales.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A <code>read</code> után Enterrel válaszd le a linket; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.</p>
+<p>A link beillesztése után Enterrel fejezd be a beolvasást; a beillesztett URL nem látszik, és nem a parancs szövegeként kerül a historyba. Ha a letöltés hibás, ellenőrizd a link lejáratát és a labor állapotát, majd szükség esetén generálj új URL-t. A terminálban ne írasd ki az URL-t.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">';'</span> <span class="st">'NR&gt;1 {s+=$2} END {print s}'</span> sales.csv</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">';'</span> <span class="st">'NR&gt;1 {s+=$3} END {print s}'</span> sales.csv</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> +2 sales.csv <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-t</span><span class="st">';'</span> <span class="at">-k3,3nr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Eredmény</th>
-<th>Érték</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Összmennyiség</td>
-<td>325</td>
-</tr>
-<tr class="even">
-<td>Összes árbevétel</td>
-<td>122 000 Ft</td>
-</tr>
-<tr class="odd">
-<td>Legnagyobb árbevételű termék</td>
-<td>Sandwich (45 000 Ft)</td>
-</tr>
-</tbody>
-</table>
+<p>Az első parancs kimenete <code>325</code>, a másodiké <code>122000</code>. A harmadik parancs a fejléc nélkül, árbevétel szerint csökkenően rendezi a teljes CSV-t:</p>
+<pre class="text"><code>Sandwich;75;45000
+Coffee;120;36000
+Cake;50;25000
+Tea;80;16000</code></pre>
+<p>Ha csak a legnagyobb árbevételű terméket szeretnéd megjeleníteni:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> +2 sales.csv <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-t</span><span class="st">';'</span> <span class="at">-k3,3nr</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kimenet: <code>Sandwich;75;45000</code> (75 darab, 45 000 Ft).</p>
 <p><strong>Ellenőrzés:</strong> az Azure-gyakorlatban kapott eredményekkel megegyező értékeket kapsz; most az S3 tárolja az adatot, az EC2 dolgozza fel.</p>
 </section>
 <section id="a14-cloudwatch-monitorozás" class="level2">
 <h2 class="anchored" data-anchor-id="a14-cloudwatch-monitorozás">A14 – CloudWatch monitorozás</h2>
-<p><strong>Platform:</strong> EC2 → Instances → saját gép → Monitoring, illetve CloudWatch → Metrics → All metrics → EC2 → Per-Instance Metrics.</p>
+<p><strong>Platform:</strong> EC2 → Instances → saját gép → Monitoring, vagy CloudWatch → Metrics → <strong>Classic metrics</strong> (korábbi felületen All metrics) → EC2 → Per-Instance Metrics → saját Instance ID → CPUUtilization.</p>
+<p>Elsőként az EC2 Monitoring fület ajánljuk. Nem kell Dashboardot vagy Metrics Explorert létrehozni; az Explorer From mezőjének címke-lekérdezését a hallgatói szerepkör <code>tag:GetResources</code> jogosultságának hiánya korlátozhatja.</p>
 <p>Elsőként vizsgáld meg a CPUUtilization grafikont. A basic monitoring a CPU metrikáját jellemzően 5 perces felbontásban közli, ezért a rövid terhelés esetleg kevésbé látszik. Ne kapcsolj be díjköteles részletes monitorozást.</p>
 <p>EC2 Bash, ha az oktató engedélyezi a rövid terhelési próbát:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timeout</span> 240s yes <span class="op">&gt;</span> /dev/null <span class="kw">&amp;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">top</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">timeout</span> 240s yes <span class="op">&gt;</span> /dev/null <span class="kw">&amp;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">top</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A <code>top</code>-ból <code>q</code>-val lépj ki. A háttérterhelés négy perc után megszűnik. Válassz körülbelül egyórás időtartományt, 5 perces periódust, Average vagy Maximum statisztikát a grafikonon. Térj vissza pár perccel később, ha még nem érkezett metrika. Burstable instance esetén a CPU-kreditek is befolyásolják a teljesítményt.</p>
 <p><strong>Ellenőrzés:</strong> a <code>top</code> mutatja az aktív folyamatot; a CloudWatch-ban azonosítottad a saját instance metrikáját. A CPU-csúcs megjelenése nem feltétel, ha a metrika késve érkezik.</p>
 <p><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch-new.html">AWS dokumentáció: EC2 alap- és részletes monitorozás</a></p>
@@ -664,10 +663,10 @@ Warning
 </tr>
 </tbody>
 </table>
-<p>Ha folytatod a B blokkot, tartsd meg a szükséges saját bucketet, és az EC2-t csak akkor futtasd tovább, ha szükséges. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.</p>
-<p>Végleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ne feltételezd, hogy az End Lab minden erőforrást véglegesen töröl vagy hogy a munkád megmarad.</p>
+<p>Ha a B vagy C blokkot otthon folytatod, <strong>ne töröld (Terminate) az EC2-t és ne ürítsd a szükséges S3 bucketet</strong>. A B blokk CloudShell-lekérdezéseihez nem szükséges futó EC2 (a B02-höz meglévő példány kell), a C blokkhoz viszont a gépet újra el kell indítani. Az óra végén a saját EC2-t állítsd le (Stop), ha otthon folytatod. Jegyezd fel a régiót, az Instance ID-t, az S3 bucket pontos nevét és az SSH-kulcs fájlnevét. Tartsd meg a privát kulcsot biztonságos helyen; ne küldd el senkinek. Ha befejezted, mentsd a munkádat. A Stop megszünteti a normál EC2 számítási díjat, de EBS és más erőforrások költsége fennmaradhat. Az automatikus publikus IPv4 újraindításkor megváltozhat.</p>
+<p>Végleges lezáráskor a saját, már nem szükséges EC2 példányt Terminate művelettel töröld, ellenőrizd a hozzá tartozó saját EBS-lemez törlését, majd ürítsd és töröld a saját S3 bucketet. Ha létrehoztál saját Security Groupot, VPC-t és kulcspárt, a függőségek megszűnése után töröld azokat is. Előkészített Academy erőforrást ne törölj. A B blokk után annak saját erőforrásait is takarítsd ki. Végül End Lab, illetve a kijelölt labor lezárási lépése. Ha később folytatod, az adott labor előírása szerint zárd az aktuális munkamenetet, de csak a végleges lezárásnál töröld a megtartandó erőforrásokat. Egyes Academy környezetek a munkamenetek között megtartják, mások törölhetik az erőforrásokat; ellenőrizd a kurzus lejáratát és mentsd az eredményeidet. Lejárt kurzus esetén a hozzáférés nem garantált.</p>
 <p><strong>Ellenőrzés:</strong> a szükségtelen saját erőforrások nem maradtak aktívak, tudod, hogy a Stop és a Terminate különbözik.</p>
-<p><a href="../aws/kiegeszito-feladatok.html">Kiegészítő feladatok →</a></p>
+<p><a href="../aws/kiegeszito-feladatok.html">B – Kiegészítő feladatok →</a> · <a href="../aws/konteneres-feladatok.html">C – Konténeres feladatok →</a></p>
 
 
 </section>

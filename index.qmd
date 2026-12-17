@@ -11,11 +11,12 @@ Két oktatási alkalom, két felhőplatform. A cél, hogy önállóan tudj egysz
 | Alkalom | Platform | Tartalom |
 |---|---|---|
 | 1. | [Microsoft Azure](azure/index.qmd) | Virtuális gép, hálózat, web, objektumtárolás, monitorozás; Git és Docker kiegészítés |
-| 2. | [Amazon Web Services](aws/index.qmd) | AWS Academy, EC2, VPC, S3, CloudWatch; AWS CLI, SDK és Lambda kiegészítés |
+| 2. | [Amazon Web Services](aws/index.qmd) | AWS Academy, EC2, VPC, S3, CloudWatch; AWS CLI, SDK, Lambda és Docker kiegészítés |
 
 ## Munkamódszer
 
 - Az **A blokk** az órai alapfeladatokat tartalmazza; a **B blokk** gyorsabban haladóknak, illetve otthoni gyakorlásra szolgál.
+- Az AWS **C blokk** többkonténeres alkalmazásfuttatást gyakorol.
 - A feladatoknál mindig jelöljük, melyik felületen dolgozunk. A kódblokkok másolhatók; a hosszabb kódok letölthetők.
 - Saját fiókot és saját virtuális gépet használj. Ha nem tudsz erőforrást létrehozni, szólj az oktatónak.
 - Csak fiktív adatokat használj, jelszót és hozzáférési tokent ne ossz meg.

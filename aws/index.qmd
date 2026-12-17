@@ -4,7 +4,7 @@ sidebar: aws
 ---
 
 ::: {.hero}
-A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást is.
+A Cloud Business vállalkozás felhős környezetét most AWS-ben építjük fel. Az Azure-ban már megismert weboldal és értékesítési adatok segítségével összehasonlítjuk a két platformot, majd kipróbáljuk a felhőprogramozást és a szerver nélküli feldolgozást, valamint a többkonténeres alkalmazásfuttatást is.
 :::
 
 ```{mermaid}
@@ -21,17 +21,17 @@ flowchart LR
   L -.-> M2["CloudWatch Logs"]
 ```
 
-## A gyakorlat két része
+## A gyakorlat három része
 
-| A – [Alapfeladatok](alapfeladatok.qmd) | B – [Kiegészítő feladatok](kiegeszito-feladatok.qmd) |
-|---|---|
-| AWS Academy labor, konzol, IAM | AWS CloudShell és CLI |
-| VPC, subnet, útvonal, Security Group | S3 parancssorból, Python SDK |
-| EC2, Amazon Linux, SSH, Apache | Lambda és JSON tesztesemény |
-| S3, presigned URL, üzleti adatok | CSV automatikus feldolgozása, S3 esemény |
-| CloudWatch, költségkezelés | Felhőarchitektúra: EC2 vagy serverless? |
+| A – [Alapfeladatok](alapfeladatok.qmd) | B – [Kiegészítő feladatok](kiegeszito-feladatok.qmd) | C – [Konténeres feladatok](konteneres-feladatok.qmd) |
+|---|---|---|
+| AWS Academy labor, konzol, IAM | AWS CloudShell és CLI | Security Group, Docker, Git |
+| VPC, subnet, útvonal, Security Group | S3 parancssorból, Python SDK | Saját Docker-image |
+| EC2, Amazon Linux, SSH, Apache | Lambda és JSON tesztesemény | Docker-hálózat, Redis |
+| S3, presigned URL, üzleti adatok | CSV automatikus feldolgozása, S3 esemény | Flask webalkalmazás, két konténer |
+| CloudWatch, költségkezelés | Felhőarchitektúra: EC2 vagy serverless? | Tartós tárolás, ECR/ECS/Fargate |
 
-**Becsült aktív munka:** A blokk 115–140 perc, B blokk 70–90 perc. A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B blokk gyorsabban haladóknak, illetve önálló gyakorlásra szolgál.
+**Becsült aktív munka:** A blokk 115–140 perc, B blokk 70–90 perc, C blokk 35–45 perc (első buildtől függően). A várakozás, jogosultsági hibák és az Academy laborok terjedelme módosíthatja ezt. A B és C blokkból az oktató az óra időkeretéhez igazodva választ; a C blokk közvetlenül az A után is elvégezhető.
 
 ## Melyik környezetben dolgozunk?
 
@@ -44,10 +44,11 @@ Ha csak irányított laborok állnak rendelkezésre, az [AWS Academy laborútvon
 Az Azure-gyakorlat eredeti, fiktív adatait használjuk újra.
 
 - [Értékesítési adatok (sales.csv)](../files/azure/sales.csv)
-- [Cloud Business weboldal (ZIP)](../files/azure/cloud-business.zip)
+- [Cloud Business weboldal (ZIP)](../files/aws/cloud-business.zip)
 - [Üzleti jelentés (report.sh)](../files/azure/report.sh)
 - [Lambda-függvény forráskódja](../files/aws/lambda_function.py)
 - [Lambda tesztesemény (JSON)](../files/aws/test-event.json)
+- [Coffee Shop AWS projekt (ZIP)](../files/aws/coffee-shop-aws.zip)
 
 ## Szolgáltatáspárok
 
@@ -63,5 +64,7 @@ Az Azure-gyakorlat eredeti, fiktív adatait használjuk újra.
 | Időkorlátos megosztás | SAS | Presigned URL |
 | Monitorozás | Azure Monitor | CloudWatch |
 | Eseményvezérelt kód | Azure Functions | Lambda |
+| Konténer-image tárolása | Azure Container Registry | Amazon ECR |
+| Menedzselt konténerfuttatás | Azure Container Apps / ACI | Amazon ECS + Fargate (hasonló cél, eltérő működés) |
 
 [Alapfeladatok indítása →](alapfeladatok.qmd)

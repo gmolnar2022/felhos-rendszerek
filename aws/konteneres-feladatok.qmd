@@ -1,0 +1,295 @@
+---
+title: "C – AWS konténeres feladatok"
+sidebar: aws
+---
+
+::: {.hero}
+**Cél:** a korábbi IT-Architektúra AWS Sandbox gyakorlat mintájára saját Docker-image készítése, többkonténeres webalkalmazás futtatása és az adatok megőrzése. A meglévő Amazon Linux EC2 virtuális gépet használjuk, így nincs szükség új virtuális gépre.
+:::
+
+A teljes blokk becsült aktív ideje 35–45 perc, a letöltések és az első image build idején felül. Az A blokk meglévő gépe és az SSH-kapcsolat elegendő; a B blokk (S3 és Lambda) nem előfeltétel. A forráskódot készen kapod, nem kell Python-programot írni.
+
+![A C blokk áttekintése: saját EC2, Apache, Docker-image, két konténer és Redis volume](../images/aws-c-overview.png){width=100%}
+
+::: {.callout-note title="Előfeltételek – otthoni folytatás"}
+A C blokk Linux-parancsait **a saját, futó EC2 virtuális gép SSH-termináljában (Bash)** kell futtatni. A CloudShell önmagában nem helyettesíti az EC2 gépet. A B blokk elvégzése nem előfeltétel.
+
+1. Indítsd el ugyanazt az AWS Academy labort (Start Lab), nyisd meg a konzolt, válaszd ki az A blokk régióját. Ellenőrizd, hogy a kurzus még aktív.
+2. EC2 → Instances: keresd a saját `cloud-business-ec2` gépedet. Ha `Stopped` állapotú, válaszd az **Instance state → Start instance** lehetőséget. Várd meg a Running állapotot és a sikeres status checks-t. Ha törölted, vagy a labor nem őrizte meg, hozd létre újra az [A03–A06](alapfeladatok.qmd#a03-vpc-és-publikus-alhálózat) alapján; az Apache/Cloud Business párhuzamos működéséhez ismételd meg az A08–A09-et is.
+3. Ellenőrizd az aktuális publikus IPv4-címet. A Stop → Start után az automatikusan kiosztott publikus IP megváltozhat.
+4. A Security Group SSH (22) és HTTP (80) szabályát ellenőrizd; az otthoni publikus IP általában eltér az egyetemitől. Szükség esetén állítsd át a saját szabályok forrását **My IP / saját publikus IPv4 /32** értékre. A C01-ben adjuk hozzá a 8080-as portot.
+5. Saját számítógépen PowerShellből használd a megőrzött saját vagy az Academy által előírt PEM-kulcsot és az **új, aktuális IP-címet**:
+
+   ```powershell
+   $key = "$env:USERPROFILE\Downloads\SAJAT_KULCS.pem"
+   $ip = "AKTUALIS_EC2_PUBLIC_IP"
+   ssh -i "$key" ec2-user@$ip
+   ```
+
+6. Az SSH-kapcsolatban ellenőrizd, hogy az Amazon Linux gépeden vagy:
+
+   ```bash
+   whoami
+   hostname
+   cat /etc/os-release
+   ```
+
+   Csak ezután add ki a Docker-telepítési és konténeres parancsokat. Az SCP (fájlátvitel) parancsokat viszont külön **helyi PowerShell** ablakban futtasd.
+
+Ha már elkezdted a C blokkot, az újraindított EC2-n ellenőrizd a Docker szolgáltatás és a saját konténerek állapotát: `sudo systemctl start docker`, `sudo docker ps -a`. Ha a saját `coffee-db` és `coffee-web` konténerek megmaradtak, indítsd el előbb a Redis-t, majd a webet; nem kell ismét létrehoznod azonos néven.
+
+Ha lejárt a kurzus vagy nincs megfelelő laborhozzáférésed, jelezd az oktatónak. Ne használj saját, fizetős AWS-fiókot a gyakorlathoz.
+:::
+
+::: {.callout-important}
+Ha az A blokk EC2 példánya megvan, ne indíts új gépet, és ne töröld a meglévőt. A Cloud Business weboldal már a 80-as portot használja, ezért a konténeres alkalmazást a **8080-as hostporton** fogjuk publikálni. A 5000-es és 6379-es portot ne nyisd meg a Security Groupban.
+:::
+
+## C01 – Security Group: konténeres webalkalmazás elérése
+
+**Platform:** AWS Console → EC2 → Instances → saját gép → Security.
+
+Keresd meg a saját EC2-höz tartozó Security Groupot, válaszd az **Edit inbound rules** lehetőséget, és adj hozzá egy új szabályt:
+
+| Beállítás | Érték |
+|---|---|
+| Type | Custom TCP |
+| Port range | 8080 |
+| Source | My IP (saját publikus IPv4 /32) |
+| Description | Coffee Shop |
+
+A korábbi SSH (22) és HTTP (80) szabályok maradjanak változatlanul. A saját IP-címed változhat; ha a port a gépen működik, de kívülről nem érhető el, ellenőrizd a forráscímet.
+
+**Ellenőrzés:** a 8080-as TCP-port saját IP-ről engedélyezett, a Redishez nincs publikus szabály.
+
+## C02 – Docker és Git telepítése
+
+**Platform:** meglévő EC2 Bash (SSH, A06).
+
+```bash
+cat /etc/os-release
+df -h /
+sudo dnf install -y docker git unzip
+sudo systemctl enable --now docker
+sudo docker --version
+git --version
+sudo docker run --rm hello-world
+```
+
+A `docker` csomagot Amazon Linux 2023 alatt a DNF csomagkezelővel telepítjük. A Docker-parancsokhoz `sudo`-t használunk. Ha az első letöltés nem sikerül, ellenőrizd az internetkapcsolatot a VM-en, a lemez szabad helyét és a hibaüzenetet. Ne futtass teljes rendszerszintű Docker/prune takarítást egy esetleg megosztott gépen.
+
+**Ellenőrzés:** Docker verziója megjelenik, a `hello-world` futtatása sikeres.
+
+## C03 – Coffee Shop projekt átvitele
+
+**Platform:** helyi PowerShell, majd az EC2 Bash.
+
+Töltsd le a [Coffee Shop AWS projektet (ZIP)](../files/aws/coffee-shop-aws.zip). A fájl neve legyen pontosan `coffee-shop-aws.zip` (ha a böngésző sorszámot tett a végére, a tényleges fájlnévvel dolgozz).
+
+Új helyi PowerShell ablakban:
+
+```powershell
+$key = "$env:USERPROFILE\Downloads\SAJAT_KULCS.pem"
+$ip = "SAJAT_EC2_PUBLIC_IP"
+scp -i "$key" "$env:USERPROFILE\Downloads\coffee-shop-aws.zip" "ec2-user@${ip}:~/coffee-shop-aws.zip"
+```
+
+EC2 Bash:
+
+```bash
+mkdir -p ~/coffee-shop-aws
+unzip -o ~/coffee-shop-aws.zip -d ~/coffee-shop-aws
+cd ~/coffee-shop-aws
+ls -la
+cat Dockerfile
+cat requirements.txt
+```
+
+Ha más csatlakozási módot használsz, az oktató által jóváhagyott fájlátvitellel juttasd az EC2-re a fájlokat.
+
+| Fájl | Funkció |
+|---|---|
+| `app.py` | Flask alkalmazás, webes rendelések, Redis kapcsolat |
+| `Dockerfile` | az alkalmazás image-ének felépítése |
+| `requirements.txt` | Python-függőségek |
+| `.dockerignore` | a buildből kizárt fájlok |
+
+**Ellenőrzés:** mind a négy fájl az EC2 projektmappájában található.
+
+## C04 – Git és saját Docker-image
+
+**Platform:** EC2 Bash, `~/coffee-shop-aws`.
+
+A Dockerfile a Python alap-image-re épül. A Gunicorn a konténeren belül az 5000-es porton fut, a Redis kapcsolatot a környezeti változó határozza meg.
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+```
+
+Hozz létre egy helyi Git repositoryt (nincs szükség GitHub-fiókra), majd építsd fel az image-et:
+
+```bash
+cd ~/coffee-shop-aws
+git init -b main
+git config user.name "Cloud Business Lab"
+git config user.email "lab@example.com"
+git add .
+git commit -m "Initial AWS Coffee Shop"
+git log --oneline
+sudo docker build -t coffee-app:v1 .
+sudo docker images coffee-app
+```
+
+A Git csak a forráskód verzióit tárolja; a Docker build futtatható image-et állít elő. Az első build a Docker Hubról tölti le a Python-image-et és a szükséges Python-csomagokat.
+
+**Ellenőrzés:** a `coffee-app:v1` image szerepel a listában.
+
+## C05 – Docker-hálózat, volume és Redis
+
+**Platform:** EC2 Bash.
+
+```bash
+sudo docker network create coffee-net
+sudo docker volume create coffee-data
+sudo docker network ls
+sudo docker volume ls
+```
+
+A közös hálózat lehetővé teszi a konténernevek DNS-feloldását. A Redis adatait a konténer írható rétegétől elkülönített, elnevezett volume-ban tároljuk.
+
+```bash
+sudo docker run -d \
+  --name coffee-db \
+  --network coffee-net \
+  -v coffee-data:/data \
+  redis:7-alpine \
+  redis-server --appendonly yes
+
+sudo docker exec coffee-db redis-cli PING
+```
+
+Ha a Redis még csak indul, néhány másodperc múlva ismételd meg a PING-et. A Redis portját nem publikáljuk a hoston.
+
+Ha korábban már próbáltad a C blokkot, a meglévő saját hálózatot és kötetet használhatod; azonos nevű korábbi konténer esetén előbb ellenőrizd, melyik a sajátod. Ne törölj másik alkalmazáshoz tartozó konténert.
+
+**Ellenőrzés:** a `coffee-net` és `coffee-data` létezik, a Redis válasza `PONG`.
+
+## C06 – Webalkalmazás futtatása
+
+**Platform:** EC2 Bash, majd helyi böngésző.
+
+```bash
+sudo docker run -d \
+  --name coffee-web \
+  --network coffee-net \
+  -p 8080:5000 \
+  -e REDIS_HOST=coffee-db \
+  coffee-app:v1
+
+sudo docker ps
+curl --fail http://localhost:8080/health
+```
+
+A Gunicorn indulása után a health check eredménye: `{"status":"ok"}`. Hiba esetén nézz meg néhány naplósort, és próbáld meg újra:
+
+```bash
+sudo docker logs --tail 30 coffee-web
+sudo docker logs --tail 30 coffee-db
+```
+
+Nyisd meg a saját EC2 publikus IP-címével a két weboldalt:
+
+| URL | Szolgáltatás |
+|---|---|
+| `http://SAJAT_IP` | Cloud Business, Apache közvetlenül az EC2-n |
+| `http://SAJAT_IP:8080` | Cloud Coffee Shop, Dockerben futó Flask + Redis |
+
+Adj le 3 Espresso és 2 Cappuccino rendelést. Üres Redis esetén a kezdőpont 0, az elvárt eredmény 3850 Ft (3 × 650 + 2 × 950).
+
+```bash
+sudo docker exec coffee-db redis-cli MGET espresso cappuccino
+```
+
+**Ellenőrzés:** a két weboldal egyszerre működik, a két konténer fut, az új Redis-adatbázis esetében a lekérdezés 3 és 2 értéket ad. Ha korábbi saját rendeléseid vannak a kötetben, az eltérés érthető: az új rendelések számával nőnek a számlálók.
+
+## C07 – Az adatok tartós tárolásának ellenőrzése
+
+**Platform:** EC2 Bash.
+
+A Docker-konténer lecserélhető, az adat viszont a volume-ban maradhat. Állítsd le a webalkalmazást, majd cseréld le a saját Redis-konténert. **A coffee-data volume-ot ne töröld a teszt során.**
+
+```bash
+sudo docker stop coffee-web
+sudo docker stop coffee-db
+sudo docker rm coffee-db
+
+sudo docker run -d \
+  --name coffee-db \
+  --network coffee-net \
+  -v coffee-data:/data \
+  redis:7-alpine \
+  redis-server --appendonly yes
+
+sudo docker exec coffee-db redis-cli PING
+sudo docker exec coffee-db redis-cli MGET espresso cappuccino
+sudo docker start coffee-web
+```
+
+Ha a Redis még nem áll készen, várj néhány másodpercet, ellenőrizd újra a PING és MGET eredményét. Amikor mindkét konténer újra fut, frissítsd a Coffee Shop weboldalát. A korábbi rendelési számok megmaradnak, noha a Redis konténert töröltük és újra létrehoztuk.
+
+**Ellenőrzés:** a rendelési számlálók és árbevétel változatlanok.
+
+## C08 – Docker EC2-n és menedzselt konténerszolgáltatások
+
+**Platform:** AWS Console, összehasonlítás; nem szükséges új erőforrás.
+
+```bash
+sudo docker ps
+sudo docker images
+sudo docker network ls
+sudo docker volume ls
+```
+
+| Eszköz | Szerepe |
+|---|---|
+| Docker Engine a saját EC2 gépen | konténerek futtatása, a gép üzemeltetése a mi feladatunk |
+| Amazon ECR | konténer-image-ek tárolása és verziózása |
+| Amazon ECS | konténeres feladatok és szolgáltatások koordinálása |
+| AWS Fargate | ECS konténerek futtatása saját EC2 gép kezelése nélkül |
+| Azure Container Registry / Container Apps | hasonló célú Azure szolgáltatások, de nem pontosan azonos működés |
+
+Gondold át: hogyan telepítenéd a saját image-et menedzselt AWS szolgáltatásra? Miért kell elkülöníteni a tartós adatokat az újraindítható alkalmazástól?
+
+Ha az oktató a Cloud Developing irányított konténerlaborját (például Lab 8.1 vagy Lab 8.2, amennyiben elérhető) is kijelöli, abban a hivatalos útmutató alapján folytasd; az adott labor környezete és IAM-jogosultságai eltérhetnek.
+
+**Ellenőrzés:** meg tudod különböztetni az image-et, a konténert, a Docker-hálózatot, a volume-ot, egy konténerregisztert és egy menedzselt futtatási szolgáltatást.
+
+[AWS ECS dokumentáció](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)
+
+## Lezárás – költség és biztonság
+
+Ha végleg befejezted a Coffee Shop gyakorlatot, állítsd le és távolítsd el a saját két konténert. Ha még később folytatod, csak állítsd le a két konténert és a VM-et, ne töröld a konténereket vagy a kötetet; a labor megőrzési szabályait ellenőrizd.
+
+Végleges takarítás:
+
+```bash
+sudo docker stop coffee-web coffee-db
+sudo docker rm coffee-web coffee-db
+sudo docker network rm coffee-net
+```
+
+A `coffee-data` kötetet csak akkor töröld, ha már biztosan nincs szükséged a rendelési adatokra:
+
+```bash
+sudo docker volume rm coffee-data
+```
+
+A képzeletbeli vállalkozás weboldala továbbra is fut az Apache szolgáltatáson. A további használat hiányában az AWS konzolon töröld a saját C01 8080-as szabályodat, majd az [A15](alapfeladatok.qmd#a15-költségek-és-lezárás) és a [B blokk lezárása](kiegeszito-feladatok.qmd) szerinti erőforrásokat. Végül zárd le a labort.
+
+[AWS gyakorlat áttekintése →](index.qmd)
